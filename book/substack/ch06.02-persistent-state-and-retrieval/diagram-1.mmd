@@ -1,0 +1,19 @@
+flowchart TD
+ W[Validated source write]:::system --> S[Authoritative records]:::source
+ S -- asynchronous indexing --> I[Derived candidate index]:::source
+ Q[Trusted scope and typed query]:::neutral --> C[Scoped candidate selection]:::system
+ I --> C
+ C --> V[Check current version and eligibility]:::focus
+ S --> V
+ V -- current and allowed --> A[Bounded context]:::ok
+ V -- stale / revoked / deleted --> X[Exclude and record reason]:::denied
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

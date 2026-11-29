@@ -1,0 +1,17 @@
+line  uses  def?  term  —  first-use context
+  14     1    -   `memory`  —  The storage product does not answer those questions for you. A table named `memory` is especially unhelpful. I
+  18     1   yes  principal  —  A **principal** is the authenticated person or service acting in the system. **User state** is retained inform
+  18     1    -   User state  —  A **principal** is the authenticated person or service acting in the system. **User state** is retained inform
+  20     1    -   Session state  —  **Session state** supports a bounded interaction: selected tabs, recent messages, partial forms, and temporary
+  22     1    -   Workflow state  —  **Workflow state** records the progress of one execution: validated inputs, approvals, attempted operations, c
+  22     1   yes  checkpoint  —  **Workflow state** records the progress of one execution: validated inputs, approvals, attempted operations, c
+  30     1    -   Long  —  “Long-term” is a retention horizon, not another owner. A preference and a submission receipt can both persist
+  36     1    -   promotion  —  Call that a **promotion**: a named operation that moves an observation into a representation with different au
+  48     1   yes  Idempotency  —  A workflow should have a stable execution ID. Its state should name the approved report version, operation ide
+  50     1    -   `submitting`  —  If a process crashes after submission but before saving the receipt, local state may still say `submitting`. R
+  52     1   yes  Compare-and-set  —  A different failure happens when two workers read the same checkpoint and both try to advance it. **Compare-an
+  54     1    -   the host  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.03-user-sessio
+  69     1    -   IDs  —  The tests expire a session and verify that its workflow receipt remains. They also reject a stale worker, a ch
+  71     1    -   the example  —  This store is in memory, so the example does not prove crash durability. Its mutex, a lock that admits one upd
+  86     1    -   Make promotions explicit  —  2. **Make promotions explicit.** Test that “this answer” does not become an enduring user preference without t
+  89     1    -   Enforce atomic versioned transitions  —  5. **Enforce atomic versioned transitions.** Reject stale workers and transitions out of completed states.

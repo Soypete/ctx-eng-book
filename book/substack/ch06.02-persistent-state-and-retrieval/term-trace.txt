@@ -1,0 +1,14 @@
+line  uses  def?  term  —  first-use context
+  20     1   yes  access pattern  —  An **access pattern** is a concrete operation the application must support, such as fetching a current prefere
+  24     1   yes  derived index  —  Authority is specific to a fact, rather than a property of every record in a store. A **derived index** is a s
+  32     1    -   proposed state change  —  A **proposed state change** is information offered for persistence before the application accepts it. Model-ge
+  36     1    -   projection  —  Then name each derived representation: index, cache, summary, or projection. A **projection** is state compute
+  46     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.02-persist
+  46     1    -   SQLite  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.02-persist
+  46     2    -   the example  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.02-persist
+  62     1   yes  `allowed`  —  Here, `allowed` is a small fixture standing in for current access policy. It is not a general authorization sy
+  72     1   yes  A state trajectory  —  **A state trajectory** is the sequence of changes a record and its representations undergo. Testing that seque
+  76     1    -   Orogat  —  [Orogat and Mansour's governed evolving memory framing](https://arxiv.org/abs/2605.26252) puts state evolution
+  76     1    -   Mansour  —  [Orogat and Mansour's governed evolving memory framing](https://arxiv.org/abs/2605.26252) puts state evolution
+  86     1    -   Apply authorization during candidate generation  —  3. **Apply authorization during candidate generation.** Test that another tenant's records never enter the can
+  89     1    -   Test rebuilds and deletion propagation  —  6. **Test rebuilds and deletion propagation.** Verify that rebuilding an index does not resurrect records the

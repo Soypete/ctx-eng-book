@@ -1,0 +1,16 @@
+line  uses  def?  term  —  first-use context
+  16     1   yes  tool  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  16     1   yes  agent  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  16     1    -   trace  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  20     1    -   trajectory  —  The unit I care about is the **trajectory**: the ordered sequence of states, decisions, and results in one tas
+  28     1    -   task slice  —  A **task slice** groups comparable runs, such as customer resolution under one tool-contract version. The **co
+  28     1    -   contract version  —  A **task slice** groups comparable runs, such as customer resolution under one tool-contract version. The **co
+  42     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.04-tool-us
+  42     1    -   SQLite  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.04-tool-us
+  63     1    -   the example  —  The example checks that searches on opposite sides of a run boundary are never joined into a pattern. It also
+  75     1    -   Ritter  —  There is a useful representation analogy in [Ritter and colleagues' TwiCal work](https://homes.cs.washington.e
+  75     1    -   TwiCal  —  There is a useful representation analogy in [Ritter and colleagues' TwiCal work](https://homes.cs.washington.e
+  75     1    -   Twitter  —  There is a useful representation analogy in [Ritter and colleagues' TwiCal work](https://homes.cs.washington.e
+  82     1    -   Inspect successful and failed trajectories  —  4. **Inspect successful and failed trajectories.** Check identity correctness and downstream effects before ca
+  83     1    -   Turn patterns into bounded hypotheses  —  5. **Turn patterns into bounded hypotheses.** Evaluate a candidate interface change before making it the defau
+  84     1    -   Version and monitor the change  —  6. **Version and monitor the change.** Define a rollback condition and keep sensitive payloads out of general

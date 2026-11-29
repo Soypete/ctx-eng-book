@@ -1,0 +1,22 @@
+line  uses  def?  term  —  first-use context
+  12     1    -   tool  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  12     1    -   Tests Every Tool Needs Before  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  12     1    -   Agent Can Call It  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  18     1   yes  agent  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  18     1   yes  host  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  18     1   yes  Routing  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  22     1    -   state machine  —  I want a **state machine** here: named states with allowed transitions enforced by software. That can be a sma
+  24     1    -   clarification`, `ready  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   transfer`, `transfer  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   `needs_clarification`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   `ready_to_transfer`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   `transfer_unknown`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   `notification_pending`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  24     1    -   `completed`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
+  34     1    -   idempotency key  —  An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect.
+  34     2    -   the host  —  An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect.
+  48     1    -   `w`  —  The workflow holds an operation key, a confirmed receipt, and a notification-attempt count. In this excerpt, `
+  48     1   yes  `notify`  —  The workflow holds an operation key, a confirmed receipt, and a notification-attempt count. In this excerpt, `
+  68     1    -   the example  —  The example keeps state in memory to isolate routing. A real crash can erase that state, so this is not a dura
+  74     1   yes  Provenance  —  Each transition should receive the fields it needs: the resolved recipient, approved amount, operation identit
+  84     1    -   Define terminal states in code  —  1. **Define terminal states in code.** Test that completed, denied, and permanently failed workflows cannot dr

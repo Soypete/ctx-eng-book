@@ -1,0 +1,15 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   the pipeline  —  This is an invented failure, but the false claim was manufactured before the model answered. The application e
+  18     1   yes  Invocation context  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
+  18     1    -   tool observation  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
+  28     1    -   source contract  —  A **source contract** states what a contributor can support and the conditions under which the application may
+  39     1    -   Provenance  —  Each inventory row also needs temporal meaning and a budget. **Provenance** identifies the source record and t
+  39     1    -   Effective time  —  Each inventory row also needs temporal meaning and a budget. **Provenance** identifies the source record and t
+  68     1    -   the example  —  The example's order-status policy stops when the required order source fails and allows an explicitly limited
+  72     1    -   IDs  —  I would test the actual integrations separately with wrong-tenant IDs, malformed responses, stale timestamps,
+  80     1    -   projection  —  Event streams describe changes under particular ordering and delivery guarantees. A **projection** computes a
+  89     1    -   Bind identity scope before selection  —  2. **Bind identity scope before selection.** Test that a model-supplied identifier cannot broaden tenant or us
+  90     1    -   Preserve typed absence and failure  —  3. **Preserve typed absence and failure.** Assert that timeout, denial, and successful empty results remain di
+  91     1    -   Define authority and temporal meaning  —  4. **Define authority and temporal meaning.** Keep retrieval time separate from effective time and historical
+  92     1    -   Bound each source's contribution  —  5. **Bound each source's contribution.** Test selected fields, record limits, and the response when required e
+  93     1    -   Trace the supplied view  —  6. **Trace the supplied view.** Record source versions, transformations, exclusions, and missing inputs alongs

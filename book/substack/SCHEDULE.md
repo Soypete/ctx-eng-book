@@ -2,7 +2,17 @@
 
 One post per module, mon,wed,fri cadence. Regenerate with
 `python3 .opencode/skills/substack-prep/scripts/build_schedule.py` — statuses and notes are kept;
-dates of unscheduled posts shift to stay gap-free.
+dates of unscheduled posts shift to stay gap-free. Use `--start 2026-11-30` to reproduce this plan.
+
+Author confirmation received 2026-11-29: all posts through ch05.02 are published;
+the latest was **5 Tests Every Tool Needs Before an Agent Can Call It**, published
+November 27. No new publication IDs were supplied or inferred. Earlier row dates
+are retained planning/history dates, not newly verified publication timestamps;
+existing notes may record different actual dates.
+
+Dates from ch05.03 onward are **tentative local editorial targets**, not actual
+Substack scheduling. This pass does not access or change Substack. Local raw-GitHub
+asset links will become usable after these files are pushed to the main branch.
 
 Statuses: planned → drafted → awaiting-notes → rewriting → ready → scheduled → published
 
@@ -14,22 +24,22 @@ Statuses: planned → drafted → awaiting-notes → rewriting → ready → sch
 | 4 | 2026-10-30 | `ch01.03-context-failure-case-studies` | Every Context Failure Has an Address | published | published 2026-10-31 (post 222948294); Astra rewrite 2026-10-31 without notes (author OK); code covers freshness only by design; Rashidi stat dropped; thumbnail + diagram |
 | 5 | 2026-11-02 | `ch01.04-personalization-failures` | Your Model Doesn't Know Your Users. Your Retrieval Does. | published | published 2026-11-02 (post 223170664); Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
 | 6 | 2026-11-04 | `ch02.01-ai-marketing` | Stop Saying "The AI Failed" | published | published 2026-11-08 (post 224039847, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 7 | 2026-11-06 | `ch02.02-production-ai-stack` | The Model Is Only One Layer | scheduled | scheduled for 2026-11-09 (post 224039855, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 8 | 2026-11-09 | `ch02.03-future-ai-engineering` | Engineering the Context Boundaries | scheduled | scheduled for 2026-11-10 (post 224039423, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 9 | 2026-11-11 | `ch03.01-tokens-embeddings-attention` | Attention Cannot Choose Your Sources | scheduled | scheduled for 2026-11-11 (post 224039866, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 10 | 2026-11-13 | `ch03.02-context-windows` | Your Context Window Is Not a Memory | scheduled | scheduled for 2026-11-13 (post 224039876, paid); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 11 | 2026-11-16 | `ch03.03-compaction-scaffolding-tax` | Your Summary Is Not the Source of Truth | ready | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 12 | 2026-11-18 | `ch04.01-in-context-learning` | Your Examples Are Hiding a Specification | ready | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 13 | 2026-11-20 | `ch04.02-computational-pragmatics` | Resolve the Meaning Before You Grant the Action | ready | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 14 | 2026-11-23 | `ch04.03-examples-instructions-structured-outputs` | Valid JSON Is Still Only a Proposal | ready | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example |
-| 15 | 2026-11-25 | `ch05.01-toolformer-and-react` | ch05.01 Toolformer and ReAct | planned |  |
-| 16 | 2026-11-27 | `ch05.02-tool-schemas-and-function-calling` | ch05.02 Tool Schemas and Function Calling | planned |  |
-| 17 | 2026-11-30 | `ch05.03-tool-selection-routing-validation` | ch05.03 Tool Selection, Routing, and Validation | planned |  |
-| 18 | 2026-12-02 | `ch05.04-tool-usage-pattern-detection` | Tool Usage Patterns Are Design Evidence | planned |  |
-| 19 | 2026-12-04 | `ch06.01-the-myth-of-model-memory` | ch06.01 The Myth of Model Memory | planned |  |
-| 20 | 2026-12-07 | `ch06.02-persistent-state-and-retrieval` | ch06.02 Persistent State and Retrieval | planned |  |
-| 21 | 2026-12-09 | `ch06.03-user-session-workflow-state` | ch06.03 User, Session, and Workflow State | planned |  |
-| 22 | 2026-12-11 | `ch07.01-sources-of-context` | ch07.01 Sources of Context | planned |  |
+| 7 | 2026-11-06 | `ch02.02-production-ai-stack` | The Model Is Only One Layer | published | scheduled for 2026-11-09 (post 224039855, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 8 | 2026-11-09 | `ch02.03-future-ai-engineering` | Engineering the Context Boundaries | published | scheduled for 2026-11-10 (post 224039423, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 9 | 2026-11-11 | `ch03.01-tokens-embeddings-attention` | Attention Cannot Choose Your Sources | published | scheduled for 2026-11-11 (post 224039866, free subscribers); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 10 | 2026-11-13 | `ch03.02-context-windows` | Your Context Window Is Not a Memory | published | scheduled for 2026-11-13 (post 224039876, paid); drafted locally 2026-11-08; Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 11 | 2026-11-16 | `ch03.03-compaction-scaffolding-tax` | Your Summary Is Not the Source of Truth | published | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 12 | 2026-11-18 | `ch04.01-in-context-learning` | Your Examples Are Hiding a Specification | published | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 13 | 2026-11-20 | `ch04.02-computational-pragmatics` | Resolve the Meaning Before You Grant the Action | published | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 14 | 2026-11-23 | `ch04.03-examples-instructions-structured-outputs` | Valid JSON Is Still Only a Proposal | published | Astra 2026-10-31 (no notes; author OK); fact-checked; custom thumbnail + diagram + tested example; publication confirmed by author 2026-11-29; no new publication ID supplied |
+| 15 | 2026-11-25 | `ch05.01-toolformer-and-react` | ch05.01 Toolformer and ReAct | published | publication confirmed by author 2026-11-29; no new publication ID supplied; published title not supplied, module title retained |
+| 16 | 2026-11-27 | `ch05.02-tool-schemas-and-function-calling` | 5 Tests Every Tool Needs Before an Agent Can Call It | published | publication confirmed by author 2026-11-29; no new publication ID supplied; latest post published 2026-11-27 per author |
+| 17 | 2026-11-30 | `ch05.03-tool-selection-routing-validation` | A Failed Notification Is Not a Failed Transfer | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
+| 18 | 2026-12-02 | `ch05.04-tool-usage-pattern-detection` | Your Most Popular Tool Might Be Your Worst Interface | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
+| 19 | 2026-12-04 | `ch06.01-the-myth-of-model-memory` | The Model Forgot Is Not a Diagnosis | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
+| 20 | 2026-12-07 | `ch06.02-persistent-state-and-retrieval` | Your Search Index Is Not the Source of Truth | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
+| 21 | 2026-12-09 | `ch06.03-user-session-workflow-state` | Your Chat Session Is Not a Workflow Checkpoint | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
+| 22 | 2026-12-11 | `ch07.01-sources-of-context` | An Empty Result Is Not a Failed Query | awaiting-notes | Phase 1 complete 2026-11-29; tentative date only; draft + tested example + PNG diagram + local HTML thumbnail + editor + 3 independent persona reviews; annotate Miriah’s notes; no final rewrite or publishing |
 | 23 | 2026-12-14 | `ch07.02-context-assembly-pipelines` | ch07.02 Context Assembly Pipelines | planned |  |
 | 24 | 2026-12-16 | `ch07.03-freshness-consistency-and-partial-failure` | ch07.03 Freshness, Consistency, and Partial Failure | planned |  |
 | 25 | 2026-12-18 | `ch07.04-hydration-coverage-and-retrieval-success` | ch07.04 Hydration Coverage and Retrieval Success | planned |  |
