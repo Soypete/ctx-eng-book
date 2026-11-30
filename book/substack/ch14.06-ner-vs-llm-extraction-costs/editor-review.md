@@ -1,58 +1,54 @@
-## Editor Review — ch14.06-ner-vs-llm-extraction-costs/draft.md (Post mode)
+## Editor Review — ch14.06-ner-vs-llm-extraction-costs/post.md (Post mode, Phase 3)
 
 ### Verdict
 
-**ship** (for persona review). Four cohesion findings were fixed in the draft (below). Nothing open except one evidence note. Line numbers refer to the current `draft.md`.
+**ship.** The Astra rewrite holds one argument: price the accepted assertion over a lifecycle, against one shared contract. One accuracy finding (the post described a bug in the companion code) is fixed in both the code and the post. Nothing else is open. Line numbers refer to the current `post.md`. The earlier draft-stage review is replaced by this one.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`; the raw candidates are in `term-trace.txt`. I added the manual review below. No cold-read subagent was available in this run, so the trace is from my own read only.
+I ran `.claude/skills/editor/scripts/term_trace.py post.md` and saved the raw candidates to `term-trace.txt`. The table below is my manual review of them.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| LLM | L10 | L10 ("large language models (LLMs)") | fixed (was an unexpanded acronym) |
-| accepted assertion | L14 | L14 (one-clause gloss), expanded at L22 | fixed (was used at L14, explained at L22) |
-| NER vs. LLM | L14 | L14 gloss, full definition L18 | fixed (was used before explained) |
-| information extraction / NER | L18 | L18 | explained at introduction |
-| provenance | L22 | L22 (inline) | explained at introduction |
-| assertion contract / assertion | L22 | L22 | explained at introduction |
-| trained extractor | L30 | L30 | fixed (L30 said "supervised extractor" and L71 said "trained extractor", two names for one thing) |
-| abstain / abstention | L32 (diagram L34) | L32 | fixed (the diagram label "Review or abstain" came before any explanation; abstention was only defined at L80) |
-| lifecycle | L14 | L28–32 | acceptable; plain-English word, made concrete at L28 |
-| horizon | L53 | L53 | explained at introduction |
-| companion Go example, `c`, `h`, `TotalCost`, `Rank` | L55–72 | L55, L68, L72 | explained in context |
-| versioned evaluation set | L78 | L78 | explained in context |
-| drift | L88 | L88 ("the documents themselves drift") | acceptable for the audience |
+| accepted assertion | L15 | L15 | explained at introduction |
+| information extraction, NER, LLM | L19 | L19 | each one is expanded and defined when it first appears |
+| relation extractor | L21 | L21 (by contrast with the tagger) | acceptable |
+| assertion contract | L23 | L23 | explained at introduction |
+| provenance | L23 | L23 | explained at introduction |
+| trained extractor | L11 ("Train a model"), L38 | L38 | plain English at L11, defined at L38 |
+| abstain | L40 | L40 | defined before the diagram uses it |
+| horizon | L48 | L48 | explained at introduction |
+| `c`, `h`, `AcceptRate`, `ReviewRate`, `ErrorRate`, `ChangeCost` | L56 | L56 | glossed before the excerpt |
+| `Rank`, `PerAccepted` | L70, L72 | L70, L72 | explained in context |
+| regression testing | L84 | L84 (em-dash gloss) | explained at introduction |
+| distribution drift | L86 | L86 | explained at introduction |
 
-Introduction order: the per-call slide (hook) → LLM → accepted assertion (gloss) → NER vs. information extraction → assertion contract / assertion / provenance → lifecycle → abstention → diagram → cost model → horizon → companion example → evaluation set and slices → change and drift → guidelines.
+Introduction order: the cleanup-cost hook, then the unit question, the bridge, and the accepted assertion. Next come extraction/NER/LLM, the assertion contract and provenance, the trained extractor, abstention, the diagram, the horizon, the code, the evaluation set, change and drift, and the guidelines. Every term of art is introduced before it is used.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L14: "accepted assertion" and "NER vs. LLM" carried the thesis paragraph before L18–22 defined them. L14 now glosses both in a clause.
-2. [cohesion, fixed] L34/L80: the diagram's "Review or abstain" arrived before abstention was explained. L32 now defines abstaining ("declines to answer").
-3. [cohesion, fixed] L30/L71: "supervised extractor" and "trained extractor" named the same thing. Both now say "trained extractor".
-4. [cohesion, fixed] L10: "LLMs" was not expanded. Expanded on first use.
-5. [evidence, note] L8, L55–74: the two-cents vs. tenth-of-a-cent slide and all example figures are invented. The post says so at L10 and L55, and the example README repeats it. The module has no numbers; the post adds no citations or measured claims. The "no universal break-even" claim and the lifecycle cost list come straight from the module. Keep the "invented" framing if anyone edits these lines.
+1. [accuracy, fixed] L72: the rewrite told readers that the companion `PerAccepted` "returns zero when no assertions are accepted" and that "the source needs that guard." The post was describing a known bug in its own example. I fixed the example: `PerAccepted` now returns `+Inf` when nothing is accepted, `Rank` sorts that candidate last, and the new `TestZeroAcceptedRanksLast` covers it. L72 now describes the guard as behavior worth copying. Guideline 2 ("never rank zero accepted output as free") is unchanged and is now backed by a test.
+2. [evidence, note] The post contains no prices, percentages, or citations. The "no universal break-even" list (prices, batching, document length, label stability, review rates, error consequences, change frequency) and the change/drift/provenance claims match module L37 and L47. The example's figures are labeled as invented at L54 and in the README.
 
 ### Neighbor check
 
-- Series: L12 names the series and bridges from ch14.05 (context efficiency is constrained multi-objective comparison, not one number) in one sentence. The post does not depend on that post. The ch14.05 draft did not exist at drafting time, so the bridge came from its outline. Its hook is not reused here.
-- Next: L101 points to ch14.07 (route each assertion type to the cheapest safe method), matching that module's outline.
-- Stands alone: there are no chapter references and no internal artifacts ("the ledger", "the curriculum").
+- Previous (ch14.05, "Fewer Tokens Is Not the Goal"): L13 bridges in one sentence: efficiency means comparing costs within the task's constraints. That matches the ch14.05 argument, and its hook is not reused.
+- Next (ch14.07, extraction method selection): the closing line points to routing each assertion type to the cheapest safe method, which matches that outline's argument.
+- Stands alone: there are no chapter references or internal artifacts. The series link is absolute.
 
 ### Code and diagram
 
-- The excerpt (L57–65) is 9 lines and matches `book/examples/ch14.06-ner-vs-llm-extraction-costs/cost.go` verbatim apart from the added comment. `gofmt -l` is clean and `go vet .`, `go test .`, and `go run .` all pass.
-- The three bullets at L70–72 each map to a test: `TestCheapCallIsNotCheapContext`, `TestRankingFlipsWithHorizon`, and `TestRankRejectsMixedContracts`.
-- `diagram-1.mmd` is the module's lifecycle flow with role classes; `diagram-1.png` is exported, and the caption says what to notice.
+- The excerpt (L58–68) is 9 code lines plus a comment. It matches `TotalCost` in `book/examples/ch14.06-ner-vs-llm-extraction-costs/cost.go` exactly. `gofmt -l` is clean, and `go vet`, `go test` (4 tests), and `go run .` all pass. The example has its own `go.mod`.
+- `diagram-1.png` is embedded by its absolute raw GitHub URL, with alt text and an italic caption. The post has no Mermaid block. `diagram-1.mmd` and the PNG are both committed, and Astra left them unchanged.
 
-### What's working
+### Phase 3 checklist
 
-- The post holds one argument from hook to close: price the accepted assertion over a lifecycle against a shared contract.
-- The ruler-vs-surveyor line makes the contract point concrete.
-- The example proves the "no universal break-even" claim by flipping the ranking, rather than just asserting it.
-- There are six imperative, testable guidelines, each traceable to a section.
-
-### Next step
-
-Persona reviews (step 5).
+- [x] Front matter (title, subtitle, module, mood, scheduled). The body is about 1,420 words.
+- [x] Diagram: absolute raw URL, caption, and committed `.mmd` and `.png`
+- [x] Code excerpt is 15 lines or fewer, matches the example, and links to the folder
+- [x] `## Guidelines` with 6 imperative rules
+- [x] All links are absolute, and no new numbers or claims were added
+- [x] Miriah's notes: all three sections are empty (author OK'd the rewrite without notes)
+- [x] Astra changed only `post.md` and `astra-summary.md`
+- [x] Thumbnail title matches the post title ("Price the Assertion, Not the Call"), so no re-render was needed
+- [x] `scripts/substack_draft.py --dry-run` succeeds and produces a non-empty body

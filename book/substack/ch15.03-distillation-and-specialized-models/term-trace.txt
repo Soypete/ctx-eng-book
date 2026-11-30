@@ -1,29 +1,30 @@
 line  uses  def?  term  —  first-use context
-   8     3    -   Portuguese  —  The small model beat the big one on the eval average. It also missed almost four in ten Portuguese support tic
-  12     2   yes  LoRA  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). The last one was abou
-  18     1    -   Knowledge distillation  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  18     1    -   student  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  18     1    -   teacher  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  18     1    -   Hinton  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  18     1    -   Vinyals  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  18     1    -   Dean  —  **Knowledge distillation** trains a smaller **student** model on targets produced by a larger **teacher** mode
-  22     1    -   workflow  —  It also matters what "the teacher" actually is. In production it is rarely a bare model. It is a **workflow**:
-  28     1    -   system contract  —  Here is the comparison I want. Call it the **system contract**: the measurable requirements the product needs 
-  30     1    -   slice  —  - a success floor on every important **slice** of traffic (a slice is a subset you evaluate separately: a lang
-  31     1    -   tail latency  —  - a budget for **tail latency**, the slow end of response times (I use p95, the time 95% of requests finish wi
-  32     1    -   cost per success  —  - **cost per success**: what you pay per correctly handled request, not per call, so a cheap model that fails 
-  34     1    -   held-out  —  Every candidate runs on the same **held-out** set, examples kept out of any training data. That includes the t
-  36     1    -   shadow  —  A passing candidate doesn't go straight to production. It goes to a **shadow** run (it sees live traffic, but 
-  36     1   yes  canary  —  A passing candidate doesn't go straight to production. It goes to a **shadow** run (it sees live traffic, but 
-  36     1    -   abstains  —  A passing candidate doesn't go straight to production. It goes to a **shadow** run (it sees live traffic, but 
-  44     1    -   English  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.03-distillatio
-  64     1   yes  `k`  —  Here `k` is the contract and `bySlice` holds one candidate's results by slice name. The `!ok` branch matters a
-  64     1    -   `bySlice`  —  Here `k` is the contract and `bySlice` holds one candidate's results by slice name. The `!ok` branch matters a
-  64     1    -   `!ok`  —  Here `k` is the contract and `bySlice` holds one candidate's results by slice name. The `!ok` branch matters a
-  64     2    -   the example  —  Here `k` is the contract and `bySlice` holds one candidate's results by slice name. The `!ok` branch matters a
-  68     1   yes  Small  —  ## "Small" is a deployment property
-  70     1   yes  quantization  —  Parameter count does not predict task reliability on its own. Architecture, tokenizer, training data, **quanti
-  80     1    -   Specialized  —  "Specialized model" covers a lot: a classifier, a reranker (which reorders retrieved results), an extractor, a
-  86     1    -   May  —  When you promote, record the teacher version, how targets were generated, a fingerprint of the student's train
-  95     1    -   Try the narrowest component first  —  6. **Try the narrowest component first.** Test a classifier or reranker before training a language model for t
-  98     1    -   Sometimes  —  The useful question is never "is the small model good?" It is "which candidate meets this contract for the lea
+   9     1    -   Portuguese  —  The small model beat the big one on average. It still failed the Portuguese support tickets badly enough to bl
+  11     1    -   LoRA  —  The previous post treated fine-tuning, which changes model weights, and LoRA adapters, which train small add-o
+  17     1    -   Knowledge distillation  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Hinton  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Vinyals  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Dean  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  19     1    -   target distribution  —  The useful boundary is the behavior you want to transfer. Before generating training examples, define the **ta
+  19     1    -   Route  —  The useful boundary is the behavior you want to transfer. Before generating training examples, define the **ta
+  21     1    -   teacher workflow  —  The teacher's errors and omissions can enter the student's training data. That makes the comparison baseline i
+  27     1   yes  system contract  —  A **system contract** is the set of measurable requirements a replacement must satisfy. For ticket routing, I 
+  29     1    -   slice  —  - A success floor for each required **slice**, a subset evaluated separately, such as a language or a rare tic
+  30     1    -   tail latency  —  - A budget for **tail latency**, the slow end of response times. This post uses p95, the response time at the 
+  31     1    -   Cost per success  —  - **Cost per success**, the expense per correctly handled request, including serving, rather than the price of
+  33     1    -   held-out evaluation set  —  Use the same **held-out evaluation set**, examples excluded from training, for every candidate. The contract a
+  39     1    -   shadow run  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   bounded canary  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   fallback  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   abstains  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  41     1    -   release record  —  Promotion also needs a **release record**: the evidence and configuration stored together for that version.
+  49     1    -   classifier  —  The [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.03-distillatio
+  60     1    -   pooled success rate  —  The distilled student is the small model from the opening. Its **pooled success rate**, the average across all
+  62     1    -   `k`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   `bySlice`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   `v.Reasons`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   the gate  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  80     1    -   `go run .`  —  The full program also rejects candidates over the p95 budget, then ranks passing candidates by cost per succes
+  80     1    -   `go test .`  —  The full program also rejects candidates over the p95 budget, then ranks passing candidates by cost per succes
+  88     1    -   quantization  —  Measure the deployed configuration. For a hosted workflow, that includes its model, prompt, retrieval, tools, 
+  90     1    -   the example  —  Abstention belongs in that measurement. If the deployed candidate sends declined requests to the teacher, eval

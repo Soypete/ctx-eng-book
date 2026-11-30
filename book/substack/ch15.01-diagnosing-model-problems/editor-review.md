@@ -1,56 +1,49 @@
-## Editor Review — ch15.01-diagnosing-model-problems/draft.md (Post mode)
+## Editor Review — ch15.01-diagnosing-model-problems/post.md (Post mode)
 
 ### Verdict
 
-**ship** (for persona review) — Phase 1 pass, 2026-11-29. Four cohesion findings were fixed in the draft; nothing open beyond minor notes.
+**ship** — Phase 3 pass on Astra's `post.md`, 2026-11-30. No open cohesion findings; nothing needed fixing. (Phase 1 pass on `draft.md` was 2026-11-29; its four fixes carried through.)
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`; raw candidates are in `term-trace.txt`. Manual review below. Line numbers refer to `draft.md` (front matter is L1–6). No cold-read subagent was available in this run; the trace is from a single read.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`; raw candidates are in `term-trace.txt`. Line numbers refer to `post.md` (front matter is L1–7).
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| fine-tune / fine-tuning | L8 (ticket title) | L10 ("retraining the model's weights … on examples") | fixed (was never explained); L8 use is in quoted ticket text, explained two sentences later |
-| weights | L10 | L10 ("the learned parameters") | fixed (was never explained) |
-| context engineering | L12 | L12 | explained at introduction |
-| evaluation unit | L20 | L20 | explained at introduction |
-| slices | L20 | L20 ("the subsets of traffic you care about") | fixed (was examples only) |
-| run manifest | L22 | L22 | explained at introduction |
-| ablation | L26 | L26 | explained at introduction |
-| Lexicon / Semantics / Pragmatics | L28–30 | L28–30 | explained at introduction |
-| evaluator | L32 | L32 ("the check that scores the output") | explained at introduction |
-| oracle | L46 | L46 ("a reference solution") | explained at introduction |
-| held-out | L49 | L49 | explained at introduction |
-| companion example, `Intervention` | L53 | L53 | explained at introduction |
-| provenance | L77 | L77 | explained at introduction |
-| constrained decoding | L79 | L79 | explained at introduction |
-| shadow evaluation | L95 | L95 | explained at introduction |
-| LoRA | L108 | L108 ("training a small add-on to frozen weights") | fixed (was never explained) |
+| fine-tuning / weights | L13 | L13 ("retraining a model's weights, its learned parameters") | explained at introduction |
+| context engineering | L17 | L17 | explained at introduction |
+| slices | L23 | L23 ("the subsets of cases that matter") | explained at introduction |
+| run manifest | L25 | L25 | explained at introduction |
+| evaluator | L25 | L25 ("the verdict from the check that scores the answer") | explained at introduction |
+| ablation | L42 | L42 | explained at introduction |
+| Lexicon / Semantics / Pragmatics | L44–46 | L44–46 (paired with plain labels: Evidence, Meaning, Purpose and policy) | explained at introduction |
+| provenance | L44 | L44 | explained at introduction |
+| orchestration, deterministic steps | L48 | L48 | explained at introduction |
+| typed schema, oracle demonstration | L57–61 (table) | same cells | explained at introduction |
+| held-out examples | L66 | L66 | explained at introduction |
+| companion program, `Question.Keys`, `Doc`, `current` | L70–72 | L70–72 | explained before the excerpt |
+| knowledge / behavior / capability | L93 | L93 | explained at introduction |
+| constrained decoding | L93 | L93 | explained at introduction |
+| shadow evaluation | L97 | L97 | explained at introduction |
+| LoRA | L108 | L108 ("trains a smaller update while keeping the original weights fixed") | explained at introduction |
 
-Introduction order: failure scene → fine-tuning/weights → context engineering → evaluation unit/slices → run manifest → ablation → Lexicon/Semantics/Pragmatics → retrieval/orchestration/evaluator → diagram → intervention table (oracle, held-out) → code → knowledge/behavior/capability (provenance, constrained decoding) → enforcement → escalation (shadow evaluation) → guidelines → bridge to fine-tuning/LoRA.
+Introduction order: refund scene → fine-tuning/weights → bridge from previous post → context engineering → reproducible failure (slices, run manifest, evaluator) → ablation and the six boundaries → diagram → intervention table (held-out) → code → knowledge/behavior/capability → enforcement → escalation (shadow evaluation) → guidelines → bridge to LoRA.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L10: "weights" and "training" carried the hook's argument with no definition for a non-ML reader. L10 now defines fine-tuning as retraining weights (learned parameters).
-2. [cohesion, fixed] L108: LoRA named in the close with no gloss. Now defined in one parenthetical.
-3. [cohesion, fixed] L12: "survives all of that tuning" collided with "fine-tuning" (two meanings of tune). Changed to "engineering".
-4. [cohesion, fixed] L53: "the manifest" — normalized to "the run manifest" so one name is used throughout.
-5. [evidence, note] No numbers or citations beyond the module. The $250/$500 refund scene is explicitly invented and matches the companion fixtures. Every intervention, escalation item, and the knowledge/behavior/capability/enforcement split come from the module.
-6. [voice, minor] The intervention table and escalation list are close to the module's wording. Fine for persona review; Astra/Miriah may loosen them.
-7. [altitude, minor] The diagram is tall (eight nodes, one column). It reads on mobile but is long; if a persona flags it, collapse Lexicon/Semantics/Pragmatics into one node.
+1. [flow, minor] L15: the bridge from the previous post sits between the fine-tuning definition and the context-engineering definition, a slight detour in the intro. Acceptable; left as written.
+2. [evidence, verified] Every boundary, intervention, escalation item, and the knowledge/behavior/capability/enforcement split appear in the module (Lexicon/Semantics/Pragmatics, abstentions, oracle, typed schema, known-good tool result, deterministic workflow, constrained decoding, shadow evaluation, rollback). No numbers or citations added. The refund scene is labeled invented and matches the companion fixtures.
+3. [code, verified] The 8-line excerpt matches `authoritativeOnly` in `book/examples/ch15.01-diagnosing-model-problems/main.go` verbatim. Post's description of the fakes (small model trusts first match; larger model picks newest version) and of `Diagnose` (first passing system intervention wins over a passing model swap) matches the code. gofmt clean, `go vet`, `go test` pass.
+4. [standalone, verified] No "as we saw in Chapter N"; series links are absolute.
 
 ### Evidence and neighbor check
 
-- Bridges: opens from ch14.08 (cost-aware extraction pipeline design; the previous draft did not exist yet, so the bridge is from that module's outline/close: "a replaceable policy proven against explicit outcome constraints") without repeating its hook; closes pointing to ch15.02 (full fine-tuning vs LoRA, spec becomes the training/evaluation contract), matching that module's outline.
-- Code: 13-line excerpt matches `book/examples/ch15.01-diagnosing-model-problems/main.go` L91–103 verbatim; gofmt clean, `go vet .`, `go test .` (5 tests), `go run .` pass.
-- Length: ~1,460 words. Diagram exported (`diagram-1.png`), six guidelines, each traceable to a section.
-
-### What's working
-
-- One argument from hook to close: model change is the residual decision.
-- The hook's trap (a larger model also "fixes" it) is the exact thing the code test proves.
-- Three exits (system fix, model comparison, suspect evaluator) are consistent across diagram, code, and tests.
+- Bridges: opens from ch14.08 (extraction pipeline chosen against explicit requirements) and closes to ch15.02 (full fine-tuning vs LoRA, diagnosis as the training/evaluation contract).
+- Diagram: `diagram-1.png` embedded via absolute raw GitHub URL with an italic caption; no Mermaid block in the post; `.mmd` unchanged by Astra.
+- Length: ~1,500 words (in range). Six guidelines, all imperative and traceable.
+- Miriah's notes: none in any review file; rewrite ran without notes (author OK).
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body; title matches `thumbnail.html`.
 
 ### Next step
 
-Run the three persona reviews (step 5).
+Mark `ready`.

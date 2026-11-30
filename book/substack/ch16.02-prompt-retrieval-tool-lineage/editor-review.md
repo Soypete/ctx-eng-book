@@ -61,3 +61,46 @@ Every beat in the module outline is covered: manifests and transformations (L34�
 ### Next step
 
 Persona reviews (step 5).
+
+---
+
+## Phase 3 Editor Review — post.md (Astra rewrite), 2026-11-30
+
+### Verdict
+
+**ship** — one cohesion finding fixed in place; no open findings.
+
+### Concept trace (post.md)
+
+| term | explained at | status |
+|---|---|---|
+| tool | hook, para 2 ("an application operation the model can ask to run") | ok |
+| trace / span | para 3, before any argument depends on them | ok |
+| lineage | para 3 | ok |
+| retrieval; five absence outcomes; context budget | "The same gap exists on the input side" | ok |
+| candidate generation / admission | same section | ok |
+| compaction, manifest | "Record what the model was actually sent" | ok |
+| transformation, digest | same section | ok |
+| proposal, schema, provider receipt | "Follow the operation to the receipt" | ok (receipt now distinguishes acceptance vs completion) |
+| idempotency key, worker, rolling deployment | same section | ok |
+| effect classes, ambiguous, compensated | same section | ok |
+| companion example, `Admit`, `Explain`, `Classify`, `ByKey` | "Make the record testable" | ok |
+| counterfactual evaluation, incident drill | same section | ok |
+| tail latency | closing line | ok |
+
+### Findings
+
+1. [cohesion] Astra dropped the bridge from the previous post (ch16.01, tracing the pipeline). → Added one standalone sentence before the trace/span definitions. → **resolved**.
+2. [evidence] Phase 1 finding 8 (invented timings) is moot: the rewrite has no numbers; the incident is labeled invented. → closed.
+
+### Phase 3 checklist
+
+- Front matter (title, subtitle, module, mood, scheduled) present; ~1,560 words; standalone, no chapter references.
+- Diagram: absolute raw GitHub URL with caption; no mermaid block; `diagram-1.mmd` and `diagram-1.png` present and tracked; Astra did not change the diagram.
+- Code excerpt: 12 lines, matches `ByKey` in `book/examples/ch16.02-prompt-retrieval-tool-lineage/lineage.go`; gofmt clean, `go vet` and `go test` pass; post links to the folder.
+- `## Guidelines`: 6 imperative rules.
+- All links absolute; no numbers or citations; claims (receipt as effect boundary, rolling deployment, digest limits, exact replay, incident drills, counterfactual replay) trace to the module.
+- Miriah's notes: none in any review (author OK to proceed).
+- Thumbnail title matches post title; no re-render needed.
+- `substack_draft.py --dry-run` succeeds with a non-empty body.
+- Git: only `post.md` (new) and `astra-summary.md` changed in the module folder.

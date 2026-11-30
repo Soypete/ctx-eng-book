@@ -1,67 +1,59 @@
-## Editor Review — ch14.08-cost-aware-extraction-pipeline-design/draft.md (Post mode)
+## Editor Review — ch14.08-cost-aware-extraction-pipeline-design/post.md (Post mode)
 
 ### Verdict
 
-**ship** (for persona review). Phase 1 step 4, 2026-11-29. Cohesion findings 1–6 below were fixed in `draft.md`. No cohesion findings remain open. Two minor notes (7, 8) are left for the author and Astra.
+**ship**. Phase 3, 2026-11-30, rerun against Astra's `post.md`. No cohesion findings. Two minor notes remain for the author (4, 5 below). The Phase 1 review of `draft.md` is superseded by this one.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`. The raw candidates are in `term-trace.txt`. The manual review is below. Line numbers refer to `draft.md` after the fixes.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`. The raw candidates are in `term-trace.txt`. The manual review is below. Line numbers refer to `post.md`.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| knowledge graph | L8 (hook) | not explained | common enough for the audience; the hook needs only "a graph of companies", and L20 shows a duplicate company |
-| LLM | L12 | not explained | common vocabulary |
-| assertion / accepted assertion | L12 (thesis) | L12 gloss ("a fact that survived validation"), full definition L16 | fixed (was used before explained) |
-| extraction pipeline | L16 | L16 | explained at introduction |
-| entity resolution | L20 | L20 | explained at introduction |
-| validation, schema, policy | L21 | L21 (schema and policy now glossed) | fixed (schema and policy were unexplained) |
-| grounding | L21 | L21 | explained at introduction |
-| promotion | L22 | L22 | explained at introduction |
-| stage ledger / the ledger | L28 | L28 ("I call this a stage ledger") plus the table | explained at introduction |
-| lineage | L40 | L40 (next sentence walks evidence back to its source) | explained in context |
-| stable content identifier | L50 | L50 (lets you skip unchanged inputs) | explained in context |
-| cache key versions | L52 | L52 | explained at introduction |
-| backpressure, per-tenant limits | L54 | L54 (in context) | acceptable for engineers |
-| lifecycle cost per accepted assertion | L58 | L58 | explained at introduction |
-| evaluation set, slice, recall, constraint | L62 | L62, in that order | fixed (slice and evaluation set were used before the parenthetical that explained them; recall was never explained) |
-| companion example, `Run`, `cs`, `ok`, `d` | L64 | L64 | fixed (excerpt variables were unexplained) |
-| frontier | L79 (code identifier) | L82 | explained right after the excerpt |
-| release record | L69 (code comment) | L90 | minor: a code comment uses it before the prose explains it; the comment is still readable |
-| ablation | L88 | L88 | explained at introduction |
-| reranking, chunking | L88 | L88 | fixed (reranking was in the table unexplained; the table now says "ranking", and L88 explains both) |
-| contract (from the previous post) | L12 | n/a | fixed (replaced with "accuracy requirements"; the reader can't be expected to know the previous post's term) |
+| extraction configuration / dashboard (hook) | L9 | L13 (the unit the post wants on the dashboard) | fine for a hook |
+| cost per accepted assertion | L13 | L13 ("a structured claim that survived validation and was approved for use") | explained at introduction |
+| extraction pipeline, assertion | L17 | L17 | explained at introduction |
+| entity resolution | L19 | L19 ("Acme Corp" vs "ACME") | explained at introduction |
+| validation, schema, policy, grounding | L19 | L19 | explained at introduction |
+| promotion | L19 | L19 | explained at introduction |
+| stage ledger / the ledger | L25 | L25 plus table | explained at introduction; "the ledger" at L45 refers back to it |
+| lineage | L39 | L39 | explained at introduction, two lines before the diagram |
+| lifecycle cost, accounting window | L47 | L47 | explained in context |
+| evaluation set, slice, recall, precision | L55 | L55, in that order | explained at introduction |
+| release record | L59 | L59 | explained before the code comment at L72 uses it (was a minor ordering note in Phase 1; now resolved) |
+| companion Go program, `Run`, constraints | L63 | L63 ("constraints are recall floors") | explained at introduction |
+| frontier | L65 | L65 (dominance defined in plain words) | explained before the excerpt uses it |
+| `cs`, `ok`, `d` | L67 | L67 | explained before the excerpt |
+| stable content identifier, cache key versions | L91 | L91 | explained in context |
+| backpressure, per-tenant limits | L95 | L95 | explained at introduction |
+| ablation, reranking | L97 | L97 | explained at introduction; the table's "result ranking" (L35) is plain English |
+| LLM | L97 | not explained | common vocabulary |
 
-Introduction order: invented hook → bridge + thesis (accepted assertion) → extraction pipeline and assertion → resolution / validation / grounding / promotion → stage ledger → lineage + diagram → caching and versioned keys → cost per accepted assertion → evaluation set / slice / recall / constraint → code (constraints filter, cost ranks, frontier) → ablations and release record → evolve from evidence → guidelines → close.
+Introduction order: invented hook (labeled) → thesis unit (cost per accepted assertion) → extraction pipeline and assertion → resolution / validation / grounding / promotion → stage ledger → lineage + diagram → accounting caveat → evaluation set / slice / recall / precision → release record → companion program and constraints → frontier → excerpt → caching and versioned keys → backpressure → ablation → guidelines → close and bridge.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L12: the thesis used "accepted assertion" four lines before L16 defined an assertion. A short gloss was added at L12.
-2. [cohesion, fixed] L60–62: "slices of an evaluation set" came before the definition, and "recall" was never defined. These are now a separate paragraph in the order evaluation set → slice → recall → constraint.
-3. [cohesion, fixed] L21: "the schema, the policy" were used as if the reader knew this pipeline's schema and policy. Each now has a parenthetical gloss.
-4. [cohesion, fixed] L37/L88: "reranking" and "chunking" were AI jargon with no explanation. The table now says "ranking", and the ablation sentence explains both.
-5. [cohesion, fixed] L64: the excerpt used `cs`, `ok`, and `d` with no introduction. One sentence before the code now names them.
-6. [cohesion, fixed] L12: "meets its contract" depended on the previous post's framing. It now says "accuracy requirements".
-7. [argument, fixed] L82: "Cost breaks ties" misdescribed the code. Cost ranks every feasible run; it doesn't only break ties. Now reads "Cost then ranks only the configurations that are allowed to ship."
-8. [evidence, note] L60: the example contrasting a search-snippet date with a compliance relation is mine, not the module's. The module states the principle ("accuracy is not interchangeable across classes"). The example is illustrative and has no numbers. I deliberately didn't reuse ch14.07's "date used to release funds" example, so the post doesn't repeat the previous one.
-9. [voice, minor] L8: "someone spent a weekend rebuilding indexes" is invented color in the hook, and L10 labels the story as invented. Keep the label if Astra edits the hook.
+1. [evidence, checked] Every claim maps to `ch14.08-cost-aware-extraction-pipeline-design.md`: the seven-stage ledger, lineage and reconciliation for corrections/deletions/schema or policy changes, versioned cache keys, backpressure and per-tenant limits, the lifecycle cost components (false positives, missed assertions, resolution errors, review, rebuilds), "accuracy is not interchangeable", release-record contents, ablations, and "report the frontier rather than hiding judgment inside a blended score". No numbers or citations were added.
+2. [evidence, note] L47–49: the accounting-window and shared-work attribution caveat, and the precision definition at L55, are Astra's additions, not module text. Both are worded as the author's method, carry no numbers, and follow from the module's "accounts for failure and maintenance". Acceptable.
+3. [argument, checked] L63–65 and L81: the post now states honestly that the example's constraints are recall floors only and that a frontier is not permission to ship. This matches `ledger.go`.
+4. [flow, minor] L49: "The example below" points to a program introduced two sections later (L63). Readable as is; "The companion example later in this post" would be more precise. Author's call.
+5. [voice, minor] L11: the "That story is invented" label is kept, as the Phase 1 review asked.
 
 ### Evidence and neighbor check
 
-- Module support: stage ledger and its seven stages, artifact lineage, reprocessing for corrections, deletions, and schema/policy changes, stable content identifiers, cache keys with source/extractor/schema/policy versions, backpressure and per-tenant limits, cost per accepted assertion including review/false positives/rebuilds, ablations (reranking, chunking, routing away from the LLM, review threshold), release records, frontier instead of a blended score, evolving from evidence, and the closing "versioned policy" line. All of these come from `ch14.08-cost-aware-extraction-pipeline-design.md`.
-- No real numbers or citations. The code's costs and recall values are invented, and the README says so.
-- Bridges: opens from ch14.07 (routing each assertion type to the cheapest method that meets its requirements). The ch14.07 draft doesn't exist yet, so the bridge was written from the module and its outline, and doesn't reuse its hook or example. The post closes pointing to ch15.01 (diagnosing whether a failure is really a model problem before reaching for fine-tuning), which matches that module's outline.
-- Code: the 13-line excerpt matches `Decide` in `book/examples/ch14.08-cost-aware-extraction-pipeline-design/ledger.go` verbatim, including the two why-comments. `gofmt -l .` is clean, and `go vet .`, `go test .` (4 tests), and `go run .` pass.
-- Cold-read subagent: not run, because this batch agent can't spawn subagents. The persona reviewers in step 5 act as the cold read.
+- Bridges: L13 sets the unit without depending on ch14.07; L108 points to the next post (diagnosing whether a failure is really a model problem before fine-tuning), which matches ch15.01. The series link is absolute.
+- Code: the 13-line excerpt (L69–83) matches `Decide` in `book/examples/ch14.08-cost-aware-extraction-pipeline-design/ledger.go` (L78–90) verbatim. `gofmt -l .` is clean; `go vet ./...` and `go test ./...` pass.
+- Diagram: `diagram-1.mmd` and `diagram-1.png` are unchanged and committed; the post embeds the PNG by raw GitHub URL with a caption (L41–43). No mermaid block.
+- Miriah's notes: all three sections are empty by design (the author approved a rewrite without notes; see `astra-prompt.md`).
+- Cold-read subagent: not run (batch agent cannot spawn subagents).
 
 ### What's working
 
-- One argument from hook to close: price the accepted assertion across the whole pipeline, not the extractor.
-- The tests prove the post's claims: the cheapest extract stage gives the worst cost per accepted assertion, the cheapest config per accepted assertion is still rejected for a missed slice, and conflicting constraints produce a frontier.
-- The diagram caption makes the reprocessing loop the thing to notice.
+- One argument throughout: price the accepted assertion across the lifecycle, and keep acceptance requirements fixed while you compare.
+- Every term of art is defined at or before first use, including the excerpt's variables.
 - Six imperative, testable guidelines, each traceable to a section.
-- 1,509 words, within the 900–1,600 range.
+- 1,458 words, within 900–1,600.
 
 ### Next step
 
-Hand `draft.md` to the three persona reviewers (Phase 1 step 5).
+Mark `ready`; Miriah may optionally take note 4.

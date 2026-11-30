@@ -1,27 +1,27 @@
 line  uses  def?  term  —  first-use context
-  12     4    -   LLM  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), I argued for routi
-  16     1    -   extraction pipeline  —  An **extraction pipeline** turns documents into structured facts that an AI system can later retrieve as conte
-  16     1    -   assertion  —  An **extraction pipeline** turns documents into structured facts that an AI system can later retrieve as conte
-  16     2    -   Company  —  An **extraction pipeline** turns documents into structured facts that an AI system can later retrieve as conte
-  20     1    -   Entity resolution  —  - **Entity resolution** decides whether "Acme Corp" and "ACME" are the same company, so the graph doesn't hold
-  20     1    -   Acme Corp  —  - **Entity resolution** decides whether "Acme Corp" and "ACME" are the same company, so the graph doesn't hold
-  20     1    -   ACME  —  - **Entity resolution** decides whether "Acme Corp" and "ACME" are the same company, so the graph doesn't hold
-  21     1    -   Validation  —  - **Validation** checks the assertion against the schema (which assertion types and fields are allowed), the p
-  21     1    -   grounding  —  - **Validation** checks the assertion against the schema (which assertion types and fields are allowed), the p
-  22     1   yes  Promotion  —  - **Promotion** is the moment an assertion is accepted and written into the store that retrieval reads from.
-  28     1    -   stage ledger  —  The fix is boring, which is how you know it works. For every document version, record work and outcomes at eve
-  40     3    -   the ledger  —  The ledger is also a lineage record. A reviewer should be able to start from a piece of evidence the system se
-  46     2    -   the pipeline  —  If you can't trace served evidence back to where it came from, you've optimized away the information you need 
-  58     1    -   lifecycle cost per accepted assertion  —  Here's the metric I want on the dashboard instead of documents per second: **lifecycle cost per accepted asser
-  62     1    -   evaluation set  —  To measure that, you need an **evaluation set**: a fixed set of documents with known correct assertions. A **s
-  62     1   yes  slice  —  To measure that, you need an **evaluation set**: a fixed set of documents with known correct assertions. A **s
-  62     1    -   Recall  —  To measure that, you need an **evaluation set**: a fixed set of documents with known correct assertions. A **s
-  62     1    -   constraints  —  To measure that, you need an **evaluation set**: a fixed set of documents with known correct assertions. A **s
-  64     1    -   `Run`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.08-cost-aware-
-  64     1    -   `cs`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.08-cost-aware-
-  64     1    -   `ok`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.08-cost-aware-
-  64     1    -   `d`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.08-cost-aware-
-  82     1    -   highest  —  Constraints filter first. Cost then ranks only the configurations that are allowed to ship. The tests check th
-  82     1    -   frontier  —  Constraints filter first. Cost then ranks only the configurations that are allowed to ship. The tests check th
-  88     1    -   ablations  —  To find a cheaper configuration, run **ablations**: change one thing and measure what breaks. Remove the reran
-  97     1    -   Report cost per accepted assertion  —  2. **Report cost per accepted assertion.** Divide lifecycle cost by promoted assertions, never by documents pr
+  13     1    -   cost per accepted assertion  —  I want a different unit on the dashboard: **cost per accepted assertion**, meaning a structured claim that sur
+  17     1    -   extraction pipeline  —  An **extraction pipeline** turns documents into structured claims, or assertions, that a system can retrieve a
+  19     1    -   entity resolution  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  19     1    -   Validation  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  19     1    -   grounding  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  19     1   yes  Promotion  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  19     1    -   Acme Corp  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  19     1    -   ACME  —  Before that assertion becomes usable, **entity resolution** decides whether names such as “Acme Corp” and “ACM
+  25     1    -   stage ledger  —  I would start with a **stage ledger**: a record of work and outcomes for each document version, broken down by
+  39     1    -   lineage  —  That connection is **lineage**: the path from served evidence back through its acceptance decision to the sour
+  45     2    -   the ledger  —  Lineage also makes maintenance inspectable. When a source is corrected or deleted, you need to find the accept
+  45     2    -   the pipeline  —  Lineage also makes maintenance inspectable. When a source is corrected or deleted, you need to find the accept
+  49     1    -   the example  —  The example below demonstrates the decision rule with supplied stage costs. It does not solve cost attribution
+  55     1    -   evaluation set  —  Start with an **evaluation set**: documents with known correct assertions. A **slice** is a subset, such as re
+  55     1   yes  slice  —  Start with an **evaluation set**: documents with known correct assertions. A **slice** is a subset, such as re
+  55     1   yes  Recall  —  Start with an **evaluation set**: documents with known correct assertions. A **slice** is a subset, such as re
+  55     1    -   Precision  —  Start with an **evaluation set**: documents with known correct assertions. A **slice** is a subset, such as re
+  59     1    -   release record  —  A **release record** preserves the evaluation-set identity, stage versions, failure counts, and the reason a c
+  63     1    -   `Run`  —  The [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.08-cost-aware-
+  65     1    -   frontier  —  When no configuration meets every constraint, the program returns a **frontier**: configurations for which no 
+  67     1    -   `cs`  —  In this excerpt, `cs` contains the constraints, `ok` collects qualifying runs, and `d` is the release decision
+  67     1    -   `ok`  —  In this excerpt, `cs` contains the constraints, `ok` collects qualifying runs, and `d` is the release decision
+  67     1    -   `d`  —  In this excerpt, `cs` contains the constraints, `ok` collects qualifying runs, and `d` is the release decision
+  95     1    -   backpressure  —  More workers have a similar limit: they improve throughput until a dependency or review queue saturates. Use *
+  97     1    -   ablation  —  To test a cheaper design, run an **ablation**: change one component and measure the effect. Route an assertion
+  97     1    -   LLM  —  To test a cheaper design, run an **ablation**: change one component and measure the effect. Route an assertion

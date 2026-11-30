@@ -1,60 +1,53 @@
-## Editor Review — ch15.04-context-engineering-as-the-research-phase/draft.md (Post mode)
+## Editor Review — ch15.04-context-engineering-as-the-research-phase/post.md (Post mode, Phase 3)
 
 ### Verdict
 
-**ship** (for persona review) — Phase 1 pass, 2026-11-29. Seven cohesion findings and one flow finding were fixed in the draft (below). No open cohesion, argument, or evidence findings.
+**ship**. This is the Phase 3 pass on Astra's `post.md`, run 2026-11-30. One cohesion finding (the missing bridge from the previous post) and two small term-order findings are fixed in `post.md`. No cohesion, argument, or evidence findings are open.
+
+(The Phase 1 review of `draft.md` was on 2026-11-29: it fixed seven cohesion findings and one flow finding. That history is replaced by this pass.)
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`; raw candidates are in `term-trace.txt`. Manual review below. Line numbers refer to `draft.md` after the fixes. No subagent was available for the cold read, so the manual trace read the draft top to bottom as a reader who has not seen the book.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`. The raw candidates are in `term-trace.txt`. Line numbers refer to `post.md` after the fixes.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| fine-tune | L8 | L8 ("trains it further on its own examples") | fixed (was never explained) |
-| base model | L8 | context ("a better base model ships") | common enough for the audience |
-| distilled / specialized models | L12 | L12 ("smaller models trained to imitate a larger one") | fixed (was never explained; "students" dropped) |
-| context engineering | L12 (link text) | L16 | explained at first real use |
-| Lexicon / Semantics / Pragmatics | L18–20 | L18–20 | explained at introduction |
-| provenance | L18 | L18 ("where each value came from") | explained at introduction |
-| orchestration | L22 | L22 | explained at introduction |
-| boundary | L22 | L22 ("a place where the system, not the model, decides what gets through") | fixed (was used at L28, L38, code, and the heading at L58 without definition) |
-| evaluator | L26 | L26 | explained at introduction |
-| ablation / held-out | L28 | L28 | explained at introduction |
-| tool | L28 | L28 ("an application operation the model can ask to call") | fixed (was never explained) |
-| evidence packet | L32 | L32 | explained at introduction |
-| companion example, `Experiment`, `tol`, `Moved` | L40–53 | L40 (`Experiment`), code comment (`Moved`); `tol` reads as a tolerance in context | acceptable |
-| slices | L60 | L60 ("subsets such as one customer tier or language") | fixed (was never explained) |
-| adapted model | L62 | L62 ("one you've trained further for your task") | fixed (was never explained) |
-| weights | L70 | L70 ("the learned parameters that training changes") | fixed (was never explained; heading L68 uses it one line earlier, acceptable for a heading) |
-| governed state | L72 | L72 ("with freshness and provenance") | explained in context |
-
-Introduction order: fine-tuning → (bridge: distillation) → context engineering → Lexicon/Semantics/Pragmatics + provenance → orchestration → boundary → evaluator → ablation/held-out → tool → evidence packet → diagram → code → slices → adapted model → weights → governed state → guidelines.
+| fine-tune | L9 | L9 ("trains it further on its own examples") | explained at first use |
+| context engineering | L13 | L13 | explained at first use |
+| distilled / specialized models | L15 | L15 ("smaller models trained to imitate a larger one") | fixed (the bridge was restored) |
+| evaluator | L21 | L21 | explained at first use |
+| boundaries | L25 | L25 ("places where application code controls what the model receives or may do") | explained at first use |
+| provenance | L27 | L27 ("where it came from") | explained at first use |
+| ablation / held-out cases / evidence packet | L36 | L36 | explained at first use |
+| typed tool | L46 | L46 | explained at first use |
+| run manifest | L50 | L50 | explained at first use |
+| `Boundary` / `Lexicon`… | L62 | L62 (mapped to sources, meaning, permissions, workflow) | fixed (the linked code uses names the post never mentioned) |
+| slice | L71 (code comment) | L62 | fixed (the definition came after the code block that uses it) |
+| `tol` | L79 | L79 | explained at first use |
+| regression suite | L85 | L85 | explained at first use |
+| weights / governed state | L89 | L89 | explained at first use |
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L22: "boundary" carried the argument (L28, the diagram, the code's `Boundary` type, L58 heading) and was never defined. Added a one-sentence definition after the list of layers.
-2. [cohesion, fixed] L8, L12, L28, L60, L62, L70: fine-tune, distilled students, tool, slices, adapted model, and weights were AI or book jargon with no explanation. Each now gets a short gloss at first use; "students" was replaced with "distilled models" to avoid a second unexplained term.
-3. [flow, fixed] L26–28: the evaluator check came after the ablation paragraph but opened with "Before any of that," so the order on the page contradicted the order of the work. Moved it ahead of the ablations ("First, check the grader") and rewrote the ablation lead-in to name the three candidate causes from L24.
-4. [evidence, note] All failure rates live only in the companion code and are labeled invented; the hook is labeled invented at L10. The post adds no numbers or citations. Every claim (decision gate not build order; training does not grant authority; distillation does not make claims authoritative; extractor output stays derived; keep prices, permissions, customer records, policy versions out of weights) is in the module.
-5. [argument, note] The module's "Reversibility, expected information gained, consequence, and lifecycle cost" ordering is compressed at L38 into plain words. Keep it if edited; it is outline beat 3.
+1. [cohesion, fixed] The rewrite dropped the bridge from ch15.03 ("Promote the Cheapest Model That Passes"). I added a two-sentence bridge after the thesis (L15), based on that post's argument. It does not reuse that post's hook.
+2. [cohesion, fixed] L62/L71: "slice" appeared in the code comment before its definition at the old L75. I moved the definition ahead of the code block.
+3. [cohesion, fixed] L62: the post renamed the boundaries for readability (sources, meaning, permissions, workflow), but the linked code calls them `Lexicon`, `Semantics`, `Pragmatics`, and `Orchestration`. I added the mapping in one parenthetical.
+4. [evidence, note] The hook and the table are labeled invented or illustrative, and the post adds no numbers. Every claim appears in the module: the decision gate is not a build order; a narrow classifier or model switch may be the smaller intervention; experiments are ordered by reversibility, information gained, consequence, and cost; training does not grant authority; weights should not store prices, permissions, records, or policy versions; and models are released with held-out slices, injected failures, versioning, rollback, and monitoring.
 
 ### Neighbor check
 
-- Bridge from ch15.03 (distillation and specialized models): no draft exists yet (parallel run), so L12 was written from the outline ("compare all candidates against the same production contract") in one sentence, without depending on it. The hook (a fine-tune that is lost when the base model changes) does not reuse the ch15.03 subject.
-- Bridge to ch16.01 (tracing the context-to-outcome pipeline): the close points to tracing context assembly from source to outcome to see which boundary a failure crossed, which matches that module's argument.
-- The post names its series and stands alone.
+- Bridge from ch15.03: restored at L15.
+- Bridge to ch16.01 ("Trace the Pipeline, Not the Model's Mind"): the close points to tracing context assembly from source to outcome, which matches that post.
+- The post stands alone and never says "as we saw in Chapter N".
 
 ### Code check
 
-The 11-line excerpt matches `book/examples/ch15.04-context-engineering-as-the-research-phase/main.go` (`Decide`), with one elision comment marking the omitted missing-boundary check. `gofmt -l .` is clean; `go vet .`, `go test .` (5 tests), and `go run .` pass.
+The 10-line excerpt matches `book/examples/ch15.04-context-engineering-as-the-research-phase/main.go` (the `Experiment` type, lines 24–33). The description of the gate matches `Decide`. `gofmt -l .` is clean, and `go vet .` and `go test .` pass. `go.mod` is present.
 
-### What's working
+### Phase 3 checklist
 
-- One argument from hook to close: the diagnosis, not the weights, is the durable asset.
-- The hook is concrete and comes back at L70 to motivate keeping facts out of weights.
-- The diagram caption makes the "model is one exit, not the start" point visually.
-- Six imperative, testable guidelines, each traceable to a section.
-
-### Next step
-
-Persona reviews (step 5).
+- Front matter is present (title, subtitle, module, mood, scheduled). The body is about 1,500 words. The title matches `thumbnail.html`.
+- The diagram is an absolute raw GitHub image with a caption, and there is no mermaid block. `diagram-1.mmd` and `diagram-1.png` are both committed and unchanged.
+- The `## Guidelines` section has 6 imperative rules.
+- All links are absolute. No Miriah's notes existed (the author approved a rewrite without them).
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.

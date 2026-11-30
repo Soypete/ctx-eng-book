@@ -1,31 +1,38 @@
 line  uses  def?  term  —  first-use context
-  14     1    -   eval  —  My argument: the result of an AI evaluation (an **eval**, defined properly below) is a bounded claim. It says 
-  18     1    -   benchmark  —  Concretely, an eval is a set of cases you run your own system against, with a way to judge each result. A **be
-  18     1    -   baseline  —  Concretely, an eval is a set of cases you run your own system against, with a way to judge each result. A **be
-  18     1    -   candidate  —  Concretely, an eval is a set of cases you run your own system against, with a way to judge each result. A **be
-  20     1    -   Context  —  **Context** is everything the model sees when it answers: the instructions, retrieved documents, user data, an
-  26     1    -   Lexical coverage and authority  —  1. **Lexical coverage and authority.** Did the system find the required sources and facts, and did it pick the
-  26     1    -   authorized  —  1. **Lexical coverage and authority.** Did the system find the required sources and facts, and did it pick the
-  27     1    -   Semantic correctness  —  2. **Semantic correctness.** Did it keep identity, relationships, qualifiers, and time intact as information m
-  28     1    -   Pragmatic authorization and action validity  —  3. **Pragmatic authorization and action validity.** Was the result appropriate for this user and purpose? If i
-  29     1    -   Model quality  —  4. **Model quality.** Given the context it was allowed to use, did the model interpret, extract, summarize, or
-  30     1    -   Outcome reliability  —  5. **Outcome reliability.** Did the user-visible result or state change actually happen, at acceptable latency
-  36     1    -   release gate  —  What you need instead is a **release gate**: code that turns per-checkpoint results into one of three decision
-  40     2    -   the gate  —  *Notice that the gate sits after all five checkpoints, and a hard failure goes straight to reject no matter ho
-  44     1   yes  slices  —  Start with the production decision: what outcome must happen, which failures matter, and for whom. Then write 
-  48     1   yes  LLM judge  —  An **LLM judge** (a model grading another model's output) is useful only after you compare it with trusted hum
-  48     2    -   LLM  —  An **LLM judge** (a model grading another model's output) is useful only after you compare it with trusted hum
-  48     1    -   API  —  An **LLM judge** (a model grading another model's output) is useful only after you compare it with trusted hum
-  54     1    -   paired comparison  —  A **paired comparison** runs baseline and candidate on the same inputs with the same recorded dependency respo
-  56     1    -   before  —  Write the acceptance thresholds and the hard constraints down *before* you look at the results. After you've s
-  56     1    -   Hard constraints  —  Write the acceptance thresholds and the hard constraints down *before* you look at the results. After you've s
-  58     2    -   `Policy`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.01-evals-and-b
-  58     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.01-evals-and-b
-  58     1    -   `d`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.01-evals-and-b
-  80     1   yes  construct  —  A benchmark measures a defined **construct** (the capability it was designed to test) under its own dataset an
-  82     1   yes  contamination  —  Before you lean on one, ask whether its task, data distribution, metric, risk of **contamination** (test data 
-  84     1    -   guarded rollout  —  So, how do you prove an improvement? Define the claim. Validate the judge. Compare against a baseline on versi
-  88     1    -   Score the five checkpoints separately  —  1. **Score the five checkpoints separately.** Fail a trial at its first failed checkpoint and don't count late
-  92     1    -   Check deterministically wherever you can  —  5. **Check deterministically wherever you can.** Before trusting an LLM judge, measure its agreement with huma
-  93     1    -   Treat benchmark gains as hypotheses  —  6. **Treat benchmark gains as hypotheses.** Validate in the full system, then release behind a guarded rollout
-  95     1    -   the pipeline  —  An eval doesn't prove your system is reliable everywhere. It gives you bounded evidence that one version beats
+  15     1    -   evaluation  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   eval  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   baseline  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   candidate  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  17     1   yes  Context  —  **Context** is the information the model sees: instructions, retrieved documents, user data, and tool results.
+  23     1   yes  Found the right, permitted sources?  —  1. **Found the right, permitted sources?** (*Lexical coverage and authority.*) Check required sources and fact
+  23     1    -   Lexical coverage and authority  —  1. **Found the right, permitted sources?** (*Lexical coverage and authority.*) Check required sources and fact
+  24     1   yes  Kept the facts intact?  —  2. **Kept the facts intact?** (*Semantic correctness.*) Check identity, relationships, qualifiers, uncertainty
+  24     1    -   Semantic correctness  —  2. **Kept the facts intact?** (*Semantic correctness.*) Check identity, relationships, qualifiers, uncertainty
+  25     1    -   Pragmatic authorization and action validity  —  3. **Allowed for this user and purpose?** (*Pragmatic authorization and action validity.*) Check whether the r
+  26     1   yes  Produced a good answer?  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   Model quality  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   rubric  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   Given  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  27     1   yes  Actually delivered the result?  —  5. **Actually delivered the result?** (*Outcome reliability.*) Check whether the intended user-visible result 
+  27     1    -   Outcome reliability  —  5. **Actually delivered the result?** (*Outcome reliability.*) Check whether the intended user-visible result 
+  33     1    -   release gate  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1    -   Hard constraints  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1    -   trial  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1   yes  guarded rollout  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  35     1    -   slice  —  The gate should name the failing case and its **slice**: a subset sharing a risk or concern, such as billing o
+  35     4    -   the gate  —  The gate should name the failing case and its **slice**: a subset sharing a risk or concern, such as billing o
+  53     1   yes  LLM judge  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  53     1    -   LLM  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  53     1    -   API  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  57     1    -   paired comparison  —  A **paired comparison** gives baseline and candidate the same cases, inputs, and captured dependencies: record
+  78     2    -   `Lexical`  —  Here `Lexical` through `Outcome` are the checkpoint names introduced above. This method orders checkpoint resu
+  78     2    -   `Outcome`  —  Here `Lexical` through `Outcome` are the checkpoint names introduced above. This method orders checkpoint resu
+  80     1    -   `investigate`  —  The gate first checks whether enough trials exist under its predefined policy. If not, it returns `investigate
+  80     1    -   `reject`  —  The gate first checks whether enough trials exist under its predefined policy. If not, it returns `investigate
+  82     2    -   the example  —  In the example's invented data, the candidate's better answers still earn a rejection naming the security case
+  88     1    -   benchmark  —  A **benchmark** measures a defined capability under its own dataset and scoring protocol. It can screen models
+  94     1    -   Report each checkpoint separately  —  1. **Report each checkpoint separately.** Identify earlier failures that invalidate later scores before aggreg
+  96     1    -   Define the comparison boundary  —  3. **Define the comparison boundary.** Use paired cases and identify whether recorded dependencies actually ex
+  97     1    -   Predefine thresholds and hard constraints  —  4. **Predefine thresholds and hard constraints.** Reject blocking failures even when answer quality improves.
+  98     1    -   Characterize variation and validate judgment  —  5. **Characterize variation and validate judgment.** Report uncertainty and slice results; compare model judge
+  99     1    -   Confirm improvements under guarded rollout  —  6. **Confirm improvements under guarded rollout.** Treat benchmark gains and offline gate decisions as bounded

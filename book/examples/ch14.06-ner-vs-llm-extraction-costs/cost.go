@@ -6,6 +6,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 )
 
@@ -51,10 +52,12 @@ func (c Candidate) TotalCost(h Horizon) float64 {
 }
 
 // PerAccepted is the comparison unit: lifecycle cost per accepted assertion.
+// With no accepted assertions the unit cost is undefined, not free, so it
+// returns +Inf and Rank sorts that candidate last.
 func (c Candidate) PerAccepted(h Horizon) float64 {
 	accepted := h.Volume * c.AcceptRate
-	if accepted == 0 {
-		return 0
+	if accepted <= 0 {
+		return math.Inf(1)
 	}
 	return c.TotalCost(h) / accepted
 }

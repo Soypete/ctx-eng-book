@@ -51,3 +51,16 @@ func TestRankRejectsMixedContracts(t *testing.T) {
 		t.Fatalf("err = %v, want ErrMixedContracts", err)
 	}
 }
+
+// Zero accepted output is not free output: it must rank last, not first.
+func TestZeroAcceptedRanksLast(t *testing.T) {
+	nothing := cheapCall
+	nothing.Name, nothing.AcceptRate = "accepts-nothing", 0
+	r, err := Rank([]Candidate{nothing, prompted, trained}, pilot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r[len(r)-1].Name != nothing.Name {
+		t.Fatalf("zero-acceptance candidate ranked %v, want last", r)
+	}
+}

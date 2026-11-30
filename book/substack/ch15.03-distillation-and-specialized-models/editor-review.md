@@ -1,61 +1,59 @@
-## Editor Review — ch15.03-distillation-and-specialized-models/draft.md (Post mode)
+## Editor Review — ch15.03-distillation-and-specialized-models/post.md (Post mode, Phase 3)
 
 ### Verdict
 
-**ship** (for persona review). Phase 1 pass, 2026-11-29. Five cohesion findings were fixed in place in `draft.md` (listed below). No open cohesion, argument, or evidence findings. No cold-read subagent was available in this run, so the trace below is a single-reader trace; the persona reviews are the next cold read.
+**ship.** Phase 3 pass on Astra's `post.md`, 2026-11-30. Four mechanical findings were fixed in place in `post.md` (listed below). No open cohesion, argument, or evidence findings. The Phase 1 review of `draft.md` is superseded by this one; its fixes (LoRA gloss, diagram after the shadow/canary definitions, hook tied to the pooled rate) all survived the rewrite.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`; raw candidates are in `term-trace.txt`. Manual review below. Line numbers refer to the fixed `draft.md`.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`; raw candidates are in `term-trace.txt`. Line numbers refer to the fixed `post.md`.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| small model / eval average (hook) | L8 | L46 ties the hook's small model to the distilled student; "average" = pooled rate at L46 | fixed (hook and example used different names) |
-| fine-tuning / LoRA | L12 | L12, now with a one-clause gloss of LoRA | fixed (LoRA was never explained) |
-| knowledge distillation, student, teacher | L18 | L18 | explained at introduction |
-| workflow (teacher workflow) | L22 | L22 | explained at introduction |
-| target distribution, acceptance tests | L24 | L24 ("which requests the student will serve") | explained at introduction |
-| system contract | L28 | L28 | explained at introduction |
-| slice, floor | L30 | L30 | explained at introduction |
-| tail latency, p95 | L31 | L31 | explained at introduction |
-| cost per success | L32 | L32 | explained at introduction |
-| held-out set | L34 | L34 | explained at introduction |
-| shadow, canary, abstain, fallback | L36 | L36 | fixed (diagram and caption used them before L36; diagram moved after the explanation) |
-| companion example, `k`, `bySlice`, `!ok` | L44, L64 | L44, L64 | explained in context |
-| pooled success rate | L46 | L46, now glossed as the average across all tickets | fixed (was a second name for the hook's "average" with no link) |
-| quantization | L70 | L70 | explained at introduction |
-| tokenizer | L70 | never | acceptable: one item in a list; audience-standard AI vocabulary |
-| reranker, adapter | L80 | L80, now glossed (reranker reorders retrieved results; adapter like the LoRA weights) | fixed (reranker reappears in Guideline 6) |
-| release record | L86 | L86 | explained at introduction |
+| small model / average (hook) | L9 | L60 ties the hook to the distilled student and defines the pooled rate as the average | explained |
+| fine-tuning / LoRA | L11 | L11 | explained at introduction |
+| distilled student, routing classifier (candidate list) | L13 | L17 (distillation), L49 (classifier) | acceptable: plain-language names, defined before the table depends on them |
+| knowledge distillation, teacher, student | L17 | L17 | explained at introduction |
+| target distribution, acceptance tests | L19 | L19 | explained at introduction |
+| teacher workflow | L21 | L21 | explained at introduction |
+| system contract, slice, tail latency, p95, cost per success | L27–31 | L27–31 | explained at introduction |
+| "the example" (p95 sentence) | L30 | L49 | fixed: now "This post uses p95" so the example is not referenced before it is introduced |
+| held-out evaluation set | L33 | L33 | explained at introduction |
+| "the module" (release evidence) | L35, L94 | never | fixed: internal reference leaked to readers; reworded both sentences |
+| shadow run, bounded canary, fallback, abstains | L39 | L39 | explained at introduction; diagram follows at L43 |
+| release record | L41 | L41 | explained at introduction |
+| companion program, classifier | L49 | L49 | explained at introduction |
+| pooled success rate | L60 | L60 | explained at introduction |
+| `k`, `bySlice`, `v.Reasons` | L62 | L62 | explained before the excerpt |
+| quantization | L88 | L88 | explained at introduction |
 
-Introduction order: hook (small model fails a slice) → series bridge (fine-tuning/LoRA) → distillation, teacher, student → teacher as workflow → target distribution → system contract (slice, tail latency, cost per success) → held-out set → shadow/canary/fallback → diagram → companion example and code → "small" as deployment property (quantization) → narrowest specialized component → release record → guidelines → bridge to next post.
+Introduction order: hook → bridge from the LoRA post → candidates → distillation and teacher workflow → target distribution → system contract (slice, tail latency, cost per success) → held-out set → shadow/canary/fallback → release record → diagram → companion example, table, and code → deployed-configuration pricing → release record contents → guidelines → bridge to next post.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L38 (was L36): the diagram and its caption used shadow, canary, and fallback one paragraph before they were explained. Moved the diagram after the paragraph that defines them and reworded the caption to say "keeping the teacher (or another fallback)".
-2. [cohesion, fixed] L12: "LoRA" appeared with no explanation in the bridge. Added a one-clause gloss.
-3. [cohesion, fixed] L8/L46: the hook says "the small model" and "the eval average"; the example says "distilled student" and "pooled success rate". L46 now says the student plays the opening's small model and defines pooled rate as the average across every ticket.
-4. [cohesion, fixed] L80/L95: "reranker" and "adapter" were listed without explanation, and Guideline 6 relies on "reranker". Added short glosses.
-5. [evidence, note] L8, L46: "almost four in ten Portuguese tickets", 0.61, and the 0.85 floor come from the invented example (`main.go`, Portuguese 61/100). L10 and L44 say the scenario and data are invented. Keep that framing in any rewrite; these are not measurements.
-6. [evidence, note] L18: the Hinton, Vinyals, and Dean (2015) citation and its description match the module. "A student can beat its teacher on a narrow evaluation" (L76) is worded as possibility, matching the module. No new numbers or citations beyond the module.
+1. [cohesion, fixed] L35 and L94: "The module calls for…" and "the module's concrete provenance fields" leaked the book's working context into a standalone post. Reworded to "Keep versioned examples…" and "the concrete provenance fields."
+2. [cohesion, fixed] L30: "The example uses p95" referred to the companion example 19 lines before it is introduced. Now "This post uses p95."
+3. [clarity, fixed] L56–57: the table's "Average across evaluated tickets" column held non-average entries for the small local model ("Omits an unevaluated category") and the routing classifier ("Clears the contract"). Replaced with the comparisons the example actually produces: small local model 0.912 is below the teacher's 0.929; the classifier's 0.947 is the highest of the four.
+4. [evidence, verified] All factual claims trace to the module: Hinton, Vinyals, and Dean (2015) and its softened-output description (module L7); teacher errors entering the student data (L7); comparing against the complete teacher workflow (L23, L25); a student outperforming its teacher on a narrow evaluation (L25); parameter count, quantization, and local-serving obligations (L29, L31); narrowest component and the classifier example (L35); provenance fields (L39); least expensive candidate that meets the constraints (L41). The Portuguese 0.61 failure, the missing account-takeover slice, and the classifier win come from the invented example, and the post says so (L9, L49, L82).
 
 ### Neighbor check
 
-- From: ch15.02 (Fine-Tuning and LoRA). No draft existed at review time, so the bridge (L12) was written from its outline (stable behavior, representative data, held-out evaluation). It does not depend on the reader having read that post. If ch15.02's final title differs, consider naming it in L12 the way ch05.03 names its predecessor.
-- To: ch15.04 (Context Engineering as the Research Phase). The close (L98) points to context engineering as the research phase that decides whether a model change is worth making, matching that module's argument.
-- Series: L12 names the context engineering series with a link.
+- From: ch15.02 ("A LoRA Adapter Is a Release, Not a Shortcut"). L11 bridges by restating its claim (fine-tuning and LoRA as releases that need evaluation) without depending on the reader having read it.
+- To: ch15.04 ("Your Diagnosis Should Outlive the Model"). The close points to context building as the research phase that decides whether a model change is worth making, matching that post.
+- Series: the close links the context engineering series.
 
 ### Code check
 
-The 11-line excerpt (L51–61) matches `book/examples/ch15.03-distillation-and-specialized-models/main.go` verbatim. `gofmt -l .` is clean, and `go vet .`, `go test .` (5 tests) and `go run .` all pass.
+The 11-line excerpt matches `book/examples/ch15.03-distillation-and-specialized-models/main.go` L67–77 verbatim (with the leading tab). `go.mod` present; `gofmt -l .` clean; `go vet .`, `go test .`, and `go run .` pass, and `go run .` prints the decisions the table describes (student fails Portuguese at 0.61, local model fails account-takeover as not evaluated, classifier promoted).
 
-### What's working
+### Phase 3 checklist
 
-- The hook lands the argument in two sentences, and the code proves exactly that failure.
-- The `!ok` branch ("an unmeasured slice is not a pass") is a concrete, testable idea the reader can copy.
-- The classifier winning turns "specialize the smallest layer" from advice into a result.
-- The guidelines map one-to-one to sections of the post.
-
-### Next step
-
-Run the three persona reviews (step 5) on `draft.md`.
+- Front matter present (title, subtitle, module, mood, scheduled); 1,470 words; no "as we saw in Chapter N" and no remaining module references.
+- One diagram as an absolute raw GitHub image link with a caption; no mermaid block; `diagram-1.mmd` and `diagram-1.png` are committed and unchanged by Astra.
+- Code excerpt is 11 lines, matches the example, and the post links to the example folder.
+- `## Guidelines` has six imperative rules.
+- All links absolute; no new numbers or citations beyond the module and the labeled invented example.
+- Miriah's notes sections are empty in all three reviews; nothing to apply (author OK to rewrite without notes).
+- `git diff --stat` on the module folder: Astra changed only `post.md` (new) and `astra-summary.md`.
+- Title unchanged from `thumbnail.html`; no thumbnail re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a 37-node body.

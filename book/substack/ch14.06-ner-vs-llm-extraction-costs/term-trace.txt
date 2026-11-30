@@ -1,23 +1,27 @@
 line  uses  def?  term  —  first-use context
-   8     1    -   the slide  —  The slide has two bars. One extraction method costs two cents per document; the other costs a tenth of a cent.
-  10     1    -   LLMs  —  That slide is invented, but I have watched versions of that argument go both ways: "large language models (LLM
-  10     1    -   Both  —  That slide is invented, but I have watched versions of that argument go both ways: "large language models (LLM
-  14     1    -   accepted assertion  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
-  14     5    -   NER  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
-  14     4   yes  LLM  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
-  18     1    -   Information extraction  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
-  18     1    -   Named entity recognition (NER)  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
-  18     1   yes  Acme Corp  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
-  18     1   yes  Rotterdam  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
-  20     1    -   supplies  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
-  20     1   yes  used to  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
-  20     3    -   Acme  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
-  22     1    -   assertion contract  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
-  22     1    -   assertion  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
-  22     1    -   Globex  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
-  53     1   yes  horizon  —  The **horizon** is the period the decision has to pay for: how many documents and how many schema or distribut
-  55     1    -   `c`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.06-ner-vs-llm-
-  55     1    -   `h`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.06-ner-vs-llm-
-  68     2    -   `TotalCost`  —  `TotalCost` adds development, annotation, inference, review, error recovery, and the cost of absorbing each ch
-  72     2    -   `Rank`  —  - `Rank` refuses to compare a span-only NER tagger with the relation extractors. Different contracts return an
-  96     1    -   State the horizon  —  3. **State the horizon.** Every cost estimate names its document volume and expected number of schema or distr
+  11     1    -   Train  —  I keep coming back to the same question: what are we actually buying? “Train a model” and “just prompt it” are
+  15     1    -   accepted assertion  —  My unit of comparison is an **accepted assertion**: an extracted fact that passes the required schema and evid
+  19     1    -   Information extraction  —  **Information extraction** turns unstructured text into structured records. **Named entity recognition (NER)**
+  19     1    -   Named entity recognition (NER)  —  **Information extraction** turns unstructured text into structured records. **Named entity recognition (NER)**
+  19     1    -   large language model (LLM)  —  **Information extraction** turns unstructured text into structured records. **Named entity recognition (NER)**
+  19     3    -   NER  —  **Information extraction** turns unstructured text into structured records. **Named entity recognition (NER)**
+  19     4    -   LLM  —  **Information extraction** turns unstructured text into structured records. **Named entity recognition (NER)**
+  21     4    -   Acme  —  Consider this invented sentence: “Acme previously supplied Globex.” A tagger might identify Acme and Globex as
+  21     4    -   Globex  —  Consider this invented sentence: “Acme previously supplied Globex.” A tagger might identify Acme and Globex as
+  21     1    -   Drop  —  Consider this invented sentence: “Acme previously supplied Globex.” A tagger might identify Acme and Globex as
+  23     1    -   assertion contract  —  I call the required output the **assertion contract**. It defines which entities, relations, qualifiers, evide
+  23     1   yes  Provenance  —  I call the required output the **assertion contract**. It defines which entities, relations, qualifiers, evide
+  38     1    -   trained extractor  —  A **trained extractor**, learned from labeled examples, may need annotation guidelines, labels, training, depl
+  40     1    -   abstain  —  After extraction, validate the schema and evidence. Route results requiring judgment to review. A method may a
+  44     1    -   the loop  —  *Notice that acceptance comes after evidence checks and review, while monitoring sends the work back around th
+  46     1    -   Accepted  —  “Accepted” describes a decision under those checks; it is not a guarantee of permanent correctness. Keep quali
+  48     1   yes  horizon  —  The **horizon** is the period your decision must pay for, including document volume and expected schema or doc
+  56     1    -   `c`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  56     1    -   `h`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  56     2   yes  `AcceptRate`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  56     2   yes  `ReviewRate`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  56     2   yes  `ErrorRate`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  56     2    -   `ChangeCost`  —  In this excerpt, `c` is a candidate method and `h` is the horizon. `AcceptRate` is the share of processed item
+  70     4    -   `Rank`  —  The program’s `Rank` function orders candidates by cost per accepted assertion and rejects candidates with dif
+  72     2    -   `PerAccepted`  —  One edge case is worth copying if you reuse it: when no assertions are accepted, `PerAccepted` treats the unit
+  74     1    -   the example  —  The example’s tests check arithmetic under invented assumptions. They do not establish which method will win o

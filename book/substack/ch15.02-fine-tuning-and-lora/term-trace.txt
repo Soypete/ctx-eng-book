@@ -1,20 +1,24 @@
 line  uses  def?  term  —  first-use context
-  12     1    -   context engineering  —  This is part of my [context engineering series](https://substack.com/@soypetetech). By **context engineering**
-  18     1    -   Fine-tuning  —  **Fine-tuning** changes model behavior by updating its parameters, the learned numbers inside the model, from 
-  20     3   yes  LoRA  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
-  20     1    -   adapter  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
-  20     1    -   base model  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
-  22     1    -   in the paper's evaluated settings  —  Read that sentence carefully: *in the paper's evaluated settings*. Those results apply to particular models, o
-  26     1    -   route  —  So I treat each option as a **route**: a versioned path a request can take, such as base model, base plus adap
-  32     1    -   versioned task specification  —  Start with a **versioned task specification**: the written contract for the behavior you want, including the o
-  34     1    -   leak  —  Next comes the step my opening story skipped. Split training, development, and held-out test data (examples th
-  40     1    -   slice  —  An adapter that wins in a training notebook hasn't won anything yet. Compare the adapted system and the base s
-  40     1    -   release gate  —  An adapter that wins in a training notebook hasn't won anything yet. Compare the adapted system and the base s
-  42     1    -   shadow traffic  —  If it passes, deploy it through a versioned route. Start with **shadow traffic**, where the adapter runs on re
-  42     1    -   canary  —  If it passes, deploy it through a versioned route. Start with **shadow traffic**, where the adapter runs on re
-  48     1    -   the gate  —  ## Make the gate executable
-  50     2    -   `InvalidEval`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
-  50     2    -   `RetainBase`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
-  50     1    -   `e`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
-  50     1    -   `tolerance`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
-  50     1   yes  `minGain`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
+  11     1    -   Fine-tuning  —  That's an invented scenario, but it's the failure I'd investigate first in a fine-tuning win. **Fine-tuning** 
+  17     2    -   LoRA  —  Full fine-tuning updates model parameters directly. **LoRA**, short for low-rank adaptation, freezes the pretr
+  17     1    -   adapter  —  Full fine-tuning updates model parameters directly. **LoRA**, short for low-rank adaptation, freezes the pretr
+  17     1    -   base model  —  Full fine-tuning updates model parameters directly. **LoRA**, short for low-rank adaptation, freezes the pretr
+  21     1    -   quantization  —  The exact configuration matters: the base model, training data, training settings, and **quantization**, which
+  25     1    -   versioned route  —  I treat each candidate as a **versioned route**: a named path a request takes through a particular model confi
+  31     1    -   versioned task specification  —  Start with a **versioned task specification**: a written contract describing the desired behavior, output form
+  35     1    -   held-out test data  —  Then separate training, development, and **held-out test data**, meaning examples reserved for evaluation rath
+  35     1    -   leakage unit  —  Then separate training, development, and **held-out test data**, meaning examples reserved for evaluation rath
+  41     1    -   release record  —  A **release record** ties together the adapter, base model, training data fingerprint, optimizer configuration
+  41     1    -   training data fingerprint  —  A **release record** ties together the adapter, base model, training data fingerprint, optimizer configuration
+  49     1    -   slice  —  Report results by **slice**, a named subset of cases such as refund requests or requests with missing account 
+  51     1    -   release gate  —  This comparison becomes a **release gate**: the checks a candidate must pass before receiving real traffic. Sp
+  57     1    -   Shadow traffic  —  Passing the gate earns a controlled rollout. **Shadow traffic** runs the candidate on real requests without sh
+  57     3    -   canary  —  Passing the gate earns a controlled rollout. **Shadow traffic** runs the candidate on real requests without sh
+  57     1    -   rollback  —  Passing the gate earns a controlled rollout. **Shadow traffic** runs the candidate on real requests without sh
+  57     2    -   the gate  —  Passing the gate earns a controlled rollout. **Shadow traffic** runs the candidate on real requests without sh
+  63     2    -   `Decide`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g
+  63     1    -   `e`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g
+  63     2    -   `InvalidEval`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g
+  63     2    -   `RetainBase`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g
+  63     1   yes  `tolerance`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g
+  63     1   yes  `minGain`  —  In its `Decide` function, `e` contains the system evaluation. Earlier checks return `InvalidEval` for leaked g

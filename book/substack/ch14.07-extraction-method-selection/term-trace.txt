@@ -1,31 +1,41 @@
 line  uses  def?  term  —  first-use context
-   8     2    -   PDF  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
-   8     5    -   XML  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
-   8     6    -   LLM  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
-  16     1    -   Information extraction  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
-  16     1    -   assertion  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
-  16     1    -   INV  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
-  16     1   yes  Acme Widgets  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
-  20     1    -   assertion contract  —  Before choosing anything, write the **assertion contract** for each type:
-  22     1    -   source span  —  - the **source span**: the exact text the value must come from;
-  25     1    -   provenance  —  - **provenance**: which method, version, and policy produced it;
-  26     1    -   abstention  —  - **abstention**: what the extractor does when it can't tell;
-  33     1    -   route  —  With a contract in hand, list the candidate methods. I call each one a **route**. I start from the simplest cr
-  35     1    -   A parser  —  1. **A parser**, when the field exists in a real structured format. If the invoice number is in XML, read the 
-  36     1    -   Rules  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
-  36     1    -   ISO  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
-  36     1    -   Payment  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
-  37     1    -   A trained model  —  3. **A trained model**, for a repeated statistical labeling task with enough examples to learn from.
-  38     1    -   An LLM  —  4. **An LLM**, for ambiguous or changing language where its *evaluated* quality earns the cost.
-  38     1    -   evaluated  —  4. **An LLM**, for ambiguous or changing language where its *evaluated* quality earns the cost.
-  39     1    -   Human review  —  5. **Human review**, when the consequence exceeds what any automated route has shown it can handle.
-  47     1   yes  router  —  A **router** is the code that picks a route for each assertion type and records why. Pipelines that mix method
-  47     1    -   promoted  —  A **router** is the code that picks a route for each assertion type and records why. Pipelines that mix method
-  53     2    -   `Contract`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
-  53     2    -   `AutoCeiling`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
-  53     2    -   `Choose`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
-  53     2    -   `Decision`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
-  76     2    -   the example  —  Shared validation means separate, named checks: syntax, allowed labels, grounding (the span really appears in 
-  82     2    -   `Reconcile`  —  Disagreement isn't something to average away either. If rules say the 15th and the LLM says the 5th, the answe
-  86     1    -   LLMs  —  Each route needs its own evaluation, and so does the router that chooses between them. For each assertion type
-  95     1    -   JSON  —  2. **Parse structured fields instead of prompting for them.** If a field exists in XML, JSON, or a table, no m
+   9     1    -   PDF  —  A supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into an LLM prompt: 
+   9     6    -   XML  —  A supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into an LLM prompt: 
+   9     6    -   LLM  —  A supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into an LLM prompt: 
+  13     1    -   Cheapest  —  I want to choose the cheapest method that meets each field's definition of correctness. “Cheapest” means cost 
+  17     1    -   Information extraction  —  **Information extraction** turns documents into structured facts a system can use. I call each extracted fact 
+  17     3    -   assertion  —  **Information extraction** turns documents into structured facts a system can use. I call each extracted fact 
+  19     1    -   assertion contract  —  Before choosing an extractor, write an **assertion contract**: what counts as a correct result for that type. 
+  21     1    -   source span  —  - The **source span**, the exact source text supporting the assertion.
+  23     1    -   Provenance  —  - **Provenance**, the record of where the assertion came from and which method and policy produced it.
+  24     1    -   Abstention  —  - **Abstention**, what the extractor returns when it cannot supply an acceptable answer.
+  31     3    -   route  —  I call each candidate extraction method a **route**. Start with the simplest credible baseline: a parser for f
+  37     1   yes  router  —  A **router** is the code that chooses a route and records why. A **hybrid pipeline** combines these methods. M
+  37     1    -   hybrid pipeline  —  A **router** is the code that chooses a route and records why. A **hybrid pipeline** combines these methods. M
+  39     3    -   promoted  —  A passing assertion is **promoted**, meaning accepted for downstream use. An invalid or uncertain assertion is
+  39     1    -   escalated  —  A passing assertion is **promoted**, meaning accepted for downstream use. An invalid or uncertain assertion is
+  47     2    -   `Contract`  —  The [full Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-metho
+  47     2    -   `Choose`  —  The [full Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-metho
+  47     2    -   `Decision`  —  The [full Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-metho
+  49     2   yes  `Consequence`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     2    -   `Display`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     2    -   `Automated`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     4    -   `Payment`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     2   yes  `AutoCeiling`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     4    -   `Structured`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  49     4    -   `LLMMeets`  —  `Consequence` is an integer-backed enum ordered as `Display`, `Automated`, and `Payment`. `AutoCeiling` is the
+  70     7    -   the example  —  The consequence check comes first deliberately. It sends even a structured field to review if the consequence 
+  72     2    -   `ModelMeets`  —  The important limitation is that `ModelMeets` and `LLMMeets` are hardcoded booleans here. There is no evaluati
+  74     2    -   `StablePattern`  —  `Structured` and `StablePattern` also assume their prerequisites hold. The example does not detect a missing X
+  74     1    -   Usually  —  `Structured` and `StablePattern` also assume their prerequisites hold. The example does not detect a missing X
+  78     2    -   `Type`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     4    -   `Value`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     4    -   `Span`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     2    -   `Reason`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     2    -   `ExtractorVersion`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     2    -   `PolicyVersion`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     2    -   `Outcome`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  78     2    -   `Problems`  —  The example stores an `Assertion` with `Type`, `Value`, `Span`, `Route`, `Reason`, `ExtractorVersion`, and `Po
+  80     1    -   `escalated: span not found in source`  —  Run it and the invoice number, due date, and party role pass. The penalty obligation is queued for review. The
+  88     2    -   `Reconcile`  —  Agreement cannot replace these checks. Two extractors can share the same broken upstream parse and agree on th
+ 102     1    -   Check consequence before cost  —  3. **Check consequence before cost.** Escalate beyond evaluated automated capability, even when extraction loo

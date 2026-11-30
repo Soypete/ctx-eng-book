@@ -1,78 +1,66 @@
-## Editor Review — ch14.05-context-efficiency-metrics/draft.md (Post mode)
+## Editor Review — ch14.05-context-efficiency-metrics/post.md (Post mode)
 
 ### Verdict
 
-**ship** (for persona review). Phase 1 step 4, 2026-11-29. I found six cohesion and evidence problems and fixed all of them in `draft.md`. None are still open. Line numbers below refer to the fixed `draft.md`.
+**ship**. Phase 3 rerun on the Astra rewrite, 2026-11-30. Two cohesion findings were fixed in `post.md` (see Findings 1 and 2); nothing is still open. Line numbers refer to the fixed `post.md`.
 
 ### Concept trace
 
-I ran `.claude/skills/editor/scripts/term_trace.py draft.md` and saved the raw candidates in `term-trace.txt`. I then read the draft top to bottom and added terms the script can't see, such as ordinary words used as terms of art. I could not run the cold-read subagent here because this session can't spawn one. Persona reviewers will be the first real cold readers.
+`term_trace.py post.md` output is saved in `term-trace.txt`; I added ordinary words used as terms of art by reading top to bottom. No cold-read subagent was available in this run.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| context | L12 | L12 ("everything the application puts in front of the model for one request") | explained at introduction |
-| context policy | L14 | L18 | used one paragraph early in the thesis line. Acceptable, because the name explains itself and L18 defines it right away |
-| context window ("the window") | L18 (before fix) | never | **fixed**: now "the model's input" |
-| task class | L20 | L20 | explained at introduction |
-| success contract | L22 | L22 | explained at introduction |
-| hard constraints | L14 ("a hard rule") / L24 | L24 | explained at introduction |
-| resource vector | L26 | L26 | explained at introduction |
-| context efficiency | L34 | L34 | explained at introduction |
-| versioned evaluation set | L40 | L40 | explained at introduction ("evaluation" at L8 is plain language) |
-| infeasible | L44 | L44 | explained at introduction |
-| dominated | L45 | L45 | explained at introduction |
-| frontier / Pareto frontier | L47 | L47 | explained at introduction |
-| companion example, four policy names | L55 | L55 | explained at introduction |
-| p95 latency | L55 | L55 | explained at introduction |
-| `ms`, `c`, `Infeasible` | L59–64 | L59 | **fixed**: `Infeasible` was used in the excerpt without explanation. L59 now says what it returns |
-| success floor | L72 (before fix, "0.90 success floor") | L72 | **fixed**: now defined as "the minimum acceptable success rate" |
-| task slices | L74 (before fix) | L88 (before fix) | **fixed** (was used before explained): now defined at L74, and L88 refers back to it |
-| "that table" | L78 (before fix) | never | **fixed**: the post had no table. Changed to "that comparison" / "the same measurements" |
-| time to first token | L80 | in context | fine for this audience |
-| DSPy | L86 | L86 | explained at introduction, with a link |
-| held-out evaluation | L86 | L86 | explained at introduction |
-| lifecycle cost | L99 | not explained | minor. The rest of the post (review, recovery work, cost per run) makes the meaning clear |
+| context | L15 | L15 | explained at introduction |
+| context policy | L15 | L15 | explained at introduction |
+| context engineering series | L13 | L13 (link) | **fixed**: Astra dropped the series line; restored |
+| task class | L21 | L21 | explained at introduction |
+| success contract | L21 | L21 | explained at introduction |
+| hard constraints | L17 (thesis, "the task's rules") / L23 | L23 | explained at introduction |
+| success floor | L23 | L23 | explained at introduction |
+| resource vector | L25 | L25 | explained at introduction |
+| context efficiency | L27 | L27 | explained at introduction |
+| versioned evaluation set | L31 | L31 | explained at introduction |
+| task slices | L31 | L31 | explained at introduction |
+| held-out tasks, confidence intervals | L33 | L33 | explained at introduction |
+| infeasible | L37 | L37 | explained at introduction |
+| dominated | L38 | L38 | explained at introduction |
+| Pareto frontier | L40 | L40 | explained at introduction |
+| companion Go program, policy names | L48 / L54–57 | L48, table | explained at introduction |
+| p95 latency | L50 | L50 | explained at introduction |
+| `ms`, `c`, `Infeasible`, `removed`, `feasible` | L61 | L61 | explained before the excerpt |
+| "the module's measurements" | L84 | never | **fixed**: internal reference leaking to readers; now "the measurements" |
+| time to first token | L92 | in context | common vocabulary for the audience |
 
-Introduction order: context → context policy → task class → success contract → hard constraints → resource vector → context efficiency → versioned evaluation set → infeasible → dominated → frontier → diagram → companion example → `Infeasible` excerpt → success floor → task slices → instrumentation → optimizers and held-out evaluation → guidelines.
+Introduction order: hook → series/bridge → context → context policy → thesis → task class → success contract → hard constraints → success floor → resource vector → context efficiency → evaluation set → slices → held-out tasks → infeasible → dominated → Pareto frontier → diagram → companion example → excerpt → per-run evidence → guidelines → close.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L74/L88: "task slices" was used at L74 and only explained at L88. It is now defined where it first appears.
-2. [cohesion, fixed] L59–64: the code excerpt called `Infeasible` without saying what it returns. One sentence now explains it.
-3. [cohesion, fixed] L78/L82: "that table" pointed to a table the post never showed. It now refers to the comparison and the measurements.
-4. [cohesion, fixed] L18: "the window" assumed the reader knows what a context window is. Changed to "the model's input".
-5. [cohesion, fixed] L72: "success floor" arrived without a definition. It is now defined inline.
-6. [evidence, fixed] L10: "Most teams I talk to have one number…" was an unsupported generalization. It now says only that the dashboard is "a familiar one".
-7. [evidence, note] L8 and the example: "more than two thirds", "three runs", 0.90/0.93, and the policy measurements are all invented. The post says so twice (L10 and L55), and the numbers match `book/examples/ch14.05-context-efficiency-metrics/frontier.go`: 12,000 → 3,500 tokens is a 71% drop, which the thumbnail card also shows. Keep the "invented" framing if Astra rewrites the hook.
-8. [argument, note] L99: the close says "no other feasible option dominates". This matches the module's "nondominated design that satisfies the task's hard constraints". The first draft said "not beaten on every dimension", which is not the dominance definition, and was fixed.
+1. [cohesion, fixed] L13: the rewrite removed the series line and the bridge from the previous post (ch14.04, "Cheap Routes Need Acceptance Tests"). Restored one sentence on series membership and one bridging sentence that stands alone without the earlier post.
+2. [cohesion, fixed] L84: "the module's measurements" leaked the book's working context. Now "the measurements".
+3. [evidence, note] Hook numbers (more than two thirds, three runs), the table, 0.90/0.93 floors, and 3000 ms are invented and the post says so (L11, L48, L80). They match `book/examples/ch14.05-context-efficiency-metrics/frontier.go` (12,000 → 3,500 tokens is a 71% drop).
+4. [argument, note] L74: "compares exactly the six numeric columns" matches `Dominates` in `frontier.go` (success, authorization violations, p95, cost, input tokens, review minutes). `scoped-retrieval` really does tie on authorization and beat `full-context` on the other five.
+5. [evidence, note] The rewrite dropped the DSPy paragraph and added per-run measurement levels, freshness, and review/recovery attribution. All of those (critical-path instrumentation, time to first token, queue time, cache age, rerank, precompute vs lazy, recovery cost, held-out evaluation, confidence intervals, slices) appear in the ch14.05 module. No new claims.
 
-### Evidence and neighbor check
+### Checklist (Phase 3)
 
-- Module support. Every claim below comes from ch14.05:
-  - token count is a resource measure, not an objective
-  - success and hard constraints come first, then the resource vector (the vector is copied verbatim)
-  - no universal scalar, and ratios can hide a reliability floor
-  - infeasible policies are excluded even when their weighted average looks better
-  - dominance and the practical Pareto frontier
-  - keep raw dimensions and slices so a later decision can be made without a rerun
-  - the critical-path instrumentation list
-  - the precompute-versus-lazy factors
-  - DSPy ([Khattab et al., 2023](https://arxiv.org/abs/2310.03714)) and "the optimizer will exploit a weak metric"
-  - versioned sets, confidence intervals or repeated runs, failure injection, slices, and baseline before optimizing
-  - the closing line
-- New material: the examples of slices ("rare task types") and of injected failures ("a slow or empty source") are mine. They are illustrations, not claims.
-- Bridges: L12 bridges from ch14.04 using that module's outline, since the ch14.04 draft did not exist during this parallel run. The bridge restates the routing argument ("routing … only pays off when you can observe whether its output was accepted") and does not reuse its hook, which is local models removing the invoice but not the cost. L99 points to ch14.06 ("the useful unit of cost is an accepted assertion, not an API call"), which matches beat 3 of that module's outline. Recheck L12 once the ch14.04 draft exists.
-- Code: the 8-line excerpt at L62–69 matches `frontier.go` verbatim. `gofmt -l .` is clean, and `go vet .`, `go test .` (5 tests) and `go run .` all pass.
-- Diagram: `diagram-1.mmd` has role classes appended: one `focus` (the frontier), two `denied` (infeasible, dominated), `ok` (the choice), and `system`, `source` and `neutral` elsewhere. `diagram-1.png` was exported with the brand theme and checked visually.
-- Length: about 1,460 body words, inside the 900–1,600 range.
+- Front matter: title, subtitle, module, mood, scheduled — present. Title matches `thumbnail.html`, so the thumbnail needs no re-render.
+- Length: about 1,480 body words (900–1,600).
+- Stands alone; no "as we saw in Chapter N".
+- Diagram: `diagram-1.png` embedded via absolute raw GitHub URL with an italic caption; no ```mermaid block; `diagram-1.mmd` and `.png` exist and are unchanged since the last commit.
+- Code: 8-line excerpt matches `frontier.go` L65–72 verbatim; `go.mod` present; `gofmt -l .` clean, `go vet .` and `go test .` pass, `go run .` prints the decisions the post describes. Post links to the example folder.
+- `## Guidelines`: six imperative, testable rules, each traced to a section.
+- Links all absolute.
+- Miriah's notes: all three review files have empty notes sections, so there was nothing to apply.
+- `git diff`: before this pass Astra changed only `post.md` (new) and `astra-summary.md`; `term-trace.txt` and this file are editor outputs.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
 
 ### What's working
 
-- One argument runs from hook to close: hard constraints are a gate, and the remaining choice is a documented tradeoff, not a score.
-- The hook, the code, and the thumbnail all show the same failure: the cheapest policy is the one that leaked.
-- Raising the success floor from 0.90 to 0.93 shows "keep the raw dimensions" in action instead of only asserting it.
-- All six guidelines are imperative and testable, and each one maps to a section of the post.
+- The hook, table, and code show the same failure: the cheapest policy is the one that leaked.
+- The table makes the dominance and gate steps checkable by hand.
+- The honesty paragraph (L80) clearly separates selection logic from statistical evidence and from an authorization test.
+- The close states the thesis in one line and points to the next post (extraction, accepted assertions).
 
 ### Next step
 
-Persona reviews (step 5).
+Mark `ready`.

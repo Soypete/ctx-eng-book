@@ -1,4 +1,52 @@
-## Editor Review — ch14.04-local-models-and-model-routing/draft.md (Post mode)
+## Editor Review — ch14.04-local-models-and-model-routing/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship.** Phase 3 pass, 2026-11-30, on the Astra rewrite. One cohesion fix was applied in `post.md` (below). Nothing else is open.
+
+### Concept trace (post.md)
+
+Run: `.claude/skills/editor/scripts/term_trace.py post.md`, plus a manual read from top to bottom. Line numbers count from the top of `post.md`, front matter included, after the fix.
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| inference / lifecycle cost | L19 | L19 | explained at introduction |
+| total cost per successful outcome | L21 | L21 | explained at introduction |
+| router / cascade / acceptance test / host | L23 | L23 | explained at introduction |
+| calibrated | L27 | L27 | explained at introduction |
+| eligibility / endpoint / data residency | L31 | L31 | explained at introduction |
+| context | L33 | L33 | explained at introduction (the bridge at L15 uses "context engineering series" only as the series name) |
+| escalate | L35 | L35 | explained at introduction |
+| `Route`, `t`, `chain`, `rec`, `Eligible`, `Protected`, `AllowsProtected` | L45 | L45 | explained before the excerpt |
+| `Accept`, `accepted`, `failed` | L66–68 | L66–68 | explained at introduction |
+| slice | L72 | L72 | explained at introduction |
+| quantization | L76 | L76 | explained at introduction |
+| cold-start latency / tail latency | L80 | L80 | explained at introduction |
+| `Record`, `Attempt` fields | L84 | L84 | explained at introduction |
+
+Astra removed "frontier model", "checkpoint", and "routing regret" from the body, so they need no definition. There are no doubled names for one concept: "acceptance test", "check", and `Accept` are used consistently, and the text says that `Accept` is only a narrow instance of the check.
+
+### Findings
+
+1. [cohesion, fixed] Astra dropped the bridge from the previous post (ch14.03, "The Next Call Has to Earn Its Cost"). A two-sentence bridge was restored at L15. It links the series and carries over that post's rule (an extra call has to earn its cost) to the question of which model gets the call. Word count is now 1,423.
+2. [evidence, note] Every substantive claim traces to the module: lifecycle cost items, the API tradeoffs, cost per success, the slices (rare-language, malformed, abstention), quantization at deployed precision, eligibility before routing, fail-closed behaviour, the cascade with its acceptance test, calibration, escalation with the original evidence, cold-start and tail latency, a single-model baseline, metrics by route, and the conditional close. The cost numbers come from the example's fake fixtures and are labeled as invented. The hook is labeled as invented, and "Friday afternoon" is a voice line, not a claim.
+3. [argument, note] The rewrite is stronger on the limits of the format check (`accepted` means the check passed, not that the extraction is correct). This answers the persona reviews' main concern.
+
+### Neighbor check
+
+- From the previous post (ch14.03): bridged at L15 (fixed).
+- To the next post (ch14.05): the close points to why cost, latency, quality, and risk can't be collapsed into one efficiency score.
+- Standalone: there are no "as we saw" references, and all links are absolute.
+
+### Code check
+
+The excerpt (14 lines) matches `Route` in `book/examples/ch14.04-local-models-and-model-routing/main.go` except for the early return for `ineligible`, which the post says it leaves out. Results: `gofmt -l .` is clean, and `go vet .`, `go test -count=1 .`, and `go run .` all pass. The output matches the post: on the mostly-English batch the cascade costs 1.30 per success against 3.00 for the API alone; on the rare-language batch it costs 3.40 against 3.00; the protected task ends as `failed`.
+
+---
+
+## Phase 1 review (draft.md), kept for history
+
+### Editor Review — draft.md (Post mode)
 
 ### Verdict
 

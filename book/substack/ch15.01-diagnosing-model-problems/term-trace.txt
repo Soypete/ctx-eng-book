@@ -1,24 +1,33 @@
 line  uses  def?  term  —  first-use context
-  10     1    -   Fine-tuning  —  This is an invented failure, but the shape is real. The current policy was in the context the whole time. So w
-  10     1   yes  weights  —  This is an invented failure, but the shape is real. The current policy was in the context the whole time. So w
-  12     1    -   Context engineering  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context engineering
-  20     1   yes  evaluation unit  —  So start by defining the failure. Name the **evaluation unit** (one question, one extraction, one workflow run
-  20     1    -   slices  —  So start by defining the failure. Name the **evaluation unit** (one question, one extraction, one workflow run
-  22     1    -   run manifest  —  Keep a **run manifest** for every attempt: a record of the input, the evidence the run was eligible to see, th
-  26     1   yes  ablation  —  An **ablation** is an experiment that changes exactly one part of the system and measures the result. Run them
-  28     1   yes  Lexicon  —  - **Lexicon** is the evidence itself: is the source eligible, authoritative, fresh, and actually available to 
-  29     1    -   Semantics  —  - **Semantics** is meaning: are schemas, identifiers, relationships, and definitions explicit, or is the model
-  30     1    -   Pragmatics  —  - **Pragmatics** is purpose: who is acting, what output contract applies, and where does a model's proposal en
-  32     1    -   evaluator  —  After those come retrieval and assembly (ranking, filters, placement, what got cut), orchestration (state, seq
-  46     1    -   oracle  —  | Give an **oracle** demonstration (a reference solution) | instructions or representation |
-  49     1    -   held-out  —  These are signals, not proofs. Change one variable at a time and confirm on **held-out** examples, ones you di
-  53     2    -   `Intervention`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.01-diagnosing-
-  71     1    -   possible  —  The tests cover the three exits. In the buried-passage case, the larger model passes too, and the verdict stil
-  77     1    -   Knowledge  —  **Knowledge**, meaning facts that are missing or change over time, belongs in retrieval or tools. Weights are 
-  79     1    -   Behavior  —  **Behavior**, meaning a repeated output style, terminology, or narrow format, can be a candidate for adaptatio
-  79     1   yes  constrained decoding  —  **Behavior**, meaning a repeated output style, terminology, or narrow format, can be a candidate for adaptatio
-  81     1    -   Capability  —  **Capability**, a bounded skill the model cannot perform, is a model problem only when oracle context, valid i
-  95     1    -   shadow evaluation  —  - a rollback plan and a **shadow evaluation** plan (running the new model beside the old one without serving i
- 101     1    -   Reproduce before you assign  —  1. **Reproduce before you assign.** Require a failure to repeat across runs and named slices before anyone fil
- 103     1    -   Change one boundary per experiment  —  3. **Change one boundary per experiment.** Reject any ablation that swaps both the context and the model in th
- 108     1   yes  LoRA  —  The refund-limit ticket should have been closed with a ranking fix, not a training job. Next in the [series](h
+  13     1   yes  Fine-tuning  —  **Fine-tuning** means retraining a model's **weights**, its learned parameters, on examples. Before I pay for 
+  13     1    -   weights  —  **Fine-tuning** means retraining a model's **weights**, its learned parameters, on examples. Before I pay for 
+  17     1   yes  Context engineering  —  **Context engineering** means deciding what information and instructions a model receives and what the surroun
+  23     1    -   slices  —  Start with the unit you're evaluating: one question, one extraction, or one workflow run. Write down the expec
+  25     1   yes  run manifest  —  A **run manifest** is the record that lets you reconstruct what happened in an attempt. Keep the input, eligib
+  25     1    -   evaluator  —  A **run manifest** is the record that lets you reconstruct what happened in an attempt. Keep the input, eligib
+  42     1   yes  ablation  —  An **ablation** is a controlled experiment that changes one part of the system and measures the result. I use 
+  44     1    -   Evidence, or Lexicon  —  1. **Evidence, or Lexicon:** check eligibility, authority, freshness, identity, and **provenance**, the record
+  44     1    -   provenance  —  1. **Evidence, or Lexicon:** check eligibility, authority, freshness, identity, and **provenance**, the record
+  44     1    -   Lexicon  —  1. **Evidence, or Lexicon:** check eligibility, authority, freshness, identity, and **provenance**, the record
+  45     1    -   Meaning, or Semantics  —  2. **Meaning, or Semantics:** check that identifiers, relationships, definitions, and expected data structures
+  45     1    -   Semantics  —  2. **Meaning, or Semantics:** check that identifiers, relationships, definitions, and expected data structures
+  46     1    -   Purpose and policy, or Pragmatics  —  3. **Purpose and policy, or Pragmatics:** identify who is acting, the required output, and what actions softwa
+  46     1    -   Pragmatics  —  3. **Purpose and policy, or Pragmatics:** identify who is acting, the required output, and what actions softwa
+  47     1    -   Retrieval and assembly  —  4. **Retrieval and assembly:** inspect selection, ranking, filters, formatting, placement, and anything lost o
+  48     1    -   Orchestration  —  5. **Orchestration:** check the software that sequences steps, manages state, retries, and calls tools. Substi
+  49     1    -   Evaluation  —  6. **Evaluation:** verify the scoring check against authoritative or human judgments. Check withheld cases, de
+  66     1    -   held-out examples  —  These are signals, not proofs in isolation. Confirm improvements on **held-out examples**, cases you did not u
+  72     1    -   `Question.Keys`  —  The baseline supplies stale records before current ones. This replacement supplies only authoritative records.
+  72     2    -   `Doc`  —  The baseline supplies stale records before current ones. This replacement supplies only authoritative records.
+  72     1    -   `current`  —  The baseline supplies stale records before current ones. This replacement supplies only authoritative records.
+  72     1    -   Question  —  The baseline supplies stale records before current ones. This replacement supplies only authoritative records.
+  87     1    -   the example  —  The program records each intervention separately against the baseline and selects the first passing system int
+  93     1    -   knowledge  —  After those checks, distinguish the failure you're left with. Missing or changing **knowledge** belongs in ret
+  93     1    -   behavior  —  After those checks, distinguish the failure you're left with. Missing or changing **knowledge** belongs in ret
+  93     1    -   constrained decoding  —  After those checks, distinguish the failure you're left with. Missing or changing **knowledge** belongs in ret
+  93     1    -   capability  —  After those checks, distinguish the failure you're left with. Missing or changing **knowledge** belongs in ret
+  97     1    -   shadow evaluation  —  Before changing weights, write down the baseline, required threshold, failing slices, error categories, interv
+ 101     1    -   Define and reproduce the failure  —  1. **Define and reproduce the failure.** Record the evaluation unit, expected behavior, tolerance, consequence
+ 105     1    -   Verify the evaluator  —  5. **Verify the evaluator.** Compare its judgments with authoritative or human judgments before treating persi
+ 106     1    -   Document escalation before training  —  6. **Document escalation before training.** Include data provenance, regression checks, rollback, and shadow e
+ 108     1    -   LoRA  —  I want the refund ticket to end with evidence about the failing boundary. A model change earns its place when 

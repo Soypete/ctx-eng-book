@@ -1,37 +1,27 @@
 line  uses  def?  term  —  first-use context
-  12     2   yes  retrieval  —  The example is invented and small on purpose. In the previous post in my [context engineering series](https://
-  12     1   yes  operations  —  The example is invented and small on purpose. In the previous post in my [context engineering series](https://
-  12     6    -   the example  —  The example is invented and small on purpose. In the previous post in my [context engineering series](https://
-  16     2    -   Recall  —  ## "Recall" has more than one meaning
-  18     1    -   candidates  —  **Retrieval** is the step that searches your documents, tables, or APIs and returns **candidates**: passages t
-  18     1    -   route  —  **Retrieval** is the step that searches your documents, tables, or APIs and returns **candidates**: passages t
-  18     1    -   APIs  —  **Retrieval** is the step that searches your documents, tables, or APIs and returns **candidates**: passages t
-  22     1    -   Candidate recall  —  - **Candidate recall:** did any route return the required evidence?
-  23     1    -   Admission recall  —  - **Admission recall:** did that evidence actually make it into the prompt the model read?
-  25     1    -   admission  —  Between those two sits **admission**, the decision about which candidates fit in the prompt's limited space. U
-  37     1    -   Authorization  —  **Authorization** asks whether this user may see the passage. In the example, the vector route's highest-scori
-  39     1    -   Authority  —  **Authority** asks whether this passage is the source of truth. The old wiki copy of the refund policy is rele
-  41     1   yes  relevance judgment  —  Your relevance labels are incomplete too. A **relevance judgment** is a person (or a checked process) labeling
-  41     1    -   unjudged  —  Your relevance labels are incomplete too. A **relevance judgment** is a person (or a checked process) labeling
-  47     1    -   ablation  —  An **ablation** runs the same questions with one part of the system swapped out or removed. For retrieval, the
-  49     1    -   Oracle evidence  —  - **Oracle evidence:** hand the model exactly the required passages. If this fails, your problem is the model 
-  50     1    -   No retrieval  —  - **No retrieval:** what does the model do with nothing?
-  51     1    -   Each route alone  —  - **Each route alone**, then **the combination**, then **the production policy**.
-  51     1    -   the combination  —  - **Each route alone**, then **the combination**, then **the production policy**.
-  51     1    -   the production policy  —  - **Each route alone**, then **the combination**, then **the production policy**.
-  57     1    -   operation  —  The same thing happens at the other end. An **operation** is anything the system does outside the model: a ref
-  57     1    -   tool  —  The same thing happens at the other end. An **operation** is anything the system does outside the model: a ref
-  57     1    -   API  —  The same thing happens at the other end. An **operation** is anything the system does outside the model: a ref
-  59     1   yes  `issue_refund`  —  "The model picked `issue_refund`" is a selection score. It does not tell you whether the order ID was right, w
-  61     1    -   Selection and arguments  —  - **Selection and arguments:** right operation, right values.
-  62     1    -   Authorization and scope  —  - **Authorization and scope:** this user may do this, to this record.
-  63     1    -   Idempotency  —  - **Idempotency:** an **idempotency key** names one intended effect, so a retry with the same key doesn't refu
-  63     1    -   idempotency key  —  - **Idempotency:** an **idempotency key** names one intended effect, so a retry with the same key doesn't refu
-  64     1    -   Postcondition  —  - **Postcondition:** after the call, read the state back. The **provider** (the external system that performs 
-  64     1   yes  provider  —  - **Postcondition:** after the call, read the state back. The **provider** (the external system that performs 
-  66     1   yes  trace  —  The example's fake order system has an injected failure: it acknowledges the refund and changes nothing. Every
-  70     1    -   `c`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-a
-  70     1    -   `t`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-a
-  70     1    -   `a`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-a
-  97     1    -   Count blocked and unjudged candidates  —  2. **Count blocked and unjudged candidates.** Never fold unauthorized or unlabeled results into "irrelevant."
-  99     1    -   Score operations past selection  —  4. **Score operations past selection.** Check arguments, authorization, idempotency key, and postcondition on 
+  17     1    -   Retrieval  —  **Retrieval** searches for information and returns **candidates**: passages that might help answer a question.
+  17     1    -   candidates  —  **Retrieval** searches for information and returns **candidates**: passages that might help answer a question.
+  17     1   yes  route  —  **Retrieval** searches for information and returns **candidates**: passages that might help answer a question.
+  21     1   yes  Recall  —  **Recall** is the share of that required evidence you found. I want separate measurements for separate boundar
+  23     1    -   Candidate recall  —  - **Candidate recall:** which required evidence appeared in the search results?
+  24     1    -   Admission recall  —  - **Admission recall:** which required evidence entered the model's input?
+  26     1    -   Admission  —  **Admission** decides which candidates enter that input. Evidence that loses its place here cannot help the mo
+  30     6    -   the example  —  The example merges candidates using supplied scores and admits the highest-scoring allowed passages. Those sco
+  36     1    -   Authorization  —  **Authorization** asks whether this user may see a passage. **Authority** asks whether it is a source of truth
+  36     1    -   Authority  —  **Authorization** asks whether this user may see a passage. **Authority** asks whether it is a source of truth
+  40     1   yes  provenance  —  Authority needs its own evaluation too. A passage resembling a refund policy isn't sufficient evidence that it
+  44     1   yes  relevance judgment  —  A **relevance judgment** is a label saying whether a candidate is relevant to a particular question. Those lab
+  44     1    -   unjudged  —  A **relevance judgment** is a label saying whether a candidate is relevant to a particular question. Those lab
+  59     1    -   ablation  —  An **ablation** changes or removes part of the system while holding the comparison steady. **Oracle evidence**
+  59     1   yes  Oracle evidence  —  An **ablation** changes or removes part of the system while holding the comparison steady. **Oracle evidence**
+  67     1   yes  operation  —  The same boundary problem appears after the model responds. An **operation** is an action outside the model: a
+  67     1    -   tool  —  The same boundary problem appears after the model responds. An **operation** is an action outside the model: a
+  67     1    -   API  —  The same boundary problem appears after the model responds. An **operation** is an action outside the model: a
+  71     1    -   idempotency key  —  An **idempotency key** identifies an intended effect so retries don't duplicate it. A **postcondition** is the
+  71     1   yes  postcondition  —  An **idempotency key** identifies an intended effect so retries don't duplicate it. A **postcondition** is the
+  71     3   yes  provider  —  An **idempotency key** identifies an intended effect so retries don't duplicate it. A **postcondition** is the
+  81     1    -   trace  —  A **trace** records what happened during a run. An **evaluation case** defines the task, its required evidence
+  81     1    -   evaluation case  —  A **trace** records what happened during a run. An **evaluation case** defines the task, its required evidence
+  83     1    -   `c`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-and-to
+  83     1    -   `t`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-and-to
+  83     2    -   `Actor`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.02-retrieval-and-to

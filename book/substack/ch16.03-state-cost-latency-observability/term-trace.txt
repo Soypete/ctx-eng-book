@@ -1,28 +1,22 @@
 line  uses  def?  term  —  first-use context
-  12     1    -   lineage  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), I followed a singl
-  12     1    -   telemetry  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), I followed a singl
-  12     1    -   which  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), I followed a singl
-  16     1   yes  trace  —  A **trace** is the timed record of one run: each step, how long it took, and what it touched. Traces are great
-  16     1    -   They  —  A **trace** is the timed record of one run: each step, how long it took, and what it touched. Traces are great
-  16     1    -   Tuesday  —  A **trace** is the timed record of one run: each step, how long it took, and what it touched. Traces are great
-  18     1    -   metrics  —  That second question needs **metrics**: counts, sums, and percentiles computed across many runs and grouped by
-  18     3    -   cohort  —  That second question needs **metrics**: counts, sums, and percentiles computed across many runs and grouped by
-  18     1    -   model-input version  —  That second question needs **metrics**: counts, sums, and percentiles computed across many runs and grouped by
-  22     1    -   State  —  **State.** Most production assistants run a workflow: named states like `awaiting_approval` or `refund_pending
-  22     1    -   approval` or `refund  —  **State.** Most production assistants run a workflow: named states like `awaiting_approval` or `refund_pending
-  22     1    -   `awaiting_approval`  —  **State.** Most production assistants run a workflow: named states like `awaiting_approval` or `refund_pending
-  22     1    -   `refund_pending`  —  **State.** Most production assistants run a workflow: named states like `awaiting_approval` or `refund_pending
-  24     1    -   Cost, attributed to outcomes  —  **Cost, attributed to outcomes.** Count input and output tokens, retrieval, reranking (re-scoring retrieved ca
-  24     1    -   Cost per success  —  **Cost, attributed to outcomes.** Count input and output tokens, retrieval, reranking (re-scoring retrieved ca
-  26     1    -   critical path  —  **Latency, by task class and by tail.** Averages hide the runs your users complain about. Track p50, p95, and 
-  28     1    -   Policy and source health  —  **Policy and source health.** Denied or unexpectedly allowed actions, stale authoritative sources, and transfo
-  32     1    -   cardinality  —  Here is the mistake I see when a team first wires this up: they put the run ID, the user ID, or the prompt tex
-  34     1    -   exemplars  —  Keep labels to a small, fixed set. When you need to get from a number back to a specific run, attach a few run
-  34     4    -   IDs  —  Keep labels to a small, fixed set. When you need to get from a number back to a specific run, attach a few run
-  36     2   yes  `Key`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.03-state-cost-
-  58     1   yes  budget  —  A **budget** is a limit on what one run or task class may spend: tokens, tool calls, retries, or dollars. Once
-  60     1   yes  collector  —  Telemetry has a cost too. Instrumentation, the code that records it, costs money and fails in its own ways. Ex
-  60     1   yes  Tail sampling  —  Telemetry has a cost too. Instrumentation, the code that records it, costs money and fails in its own ways. Ex
-  66     1    -   the loop  —  The loop I trust looks like this:
-  72     1    -   guardrail metrics  —  Use the metric to spot the cohort, the exemplar trace to form a hypothesis, then test that hypothesis with a c
-  82     1    -   Make budgets emit decisions  —  5. **Make budgets emit decisions.** Record admitted, degraded, deferred, rejected, or exhausted, and alert on 
+  17     1   yes  trace  —  A **trace** is the timed record of one run: its steps, their duration, and what they touched. **Lineage** conn
+  17     1    -   Lineage  —  A **trace** is the timed record of one run: its steps, their duration, and what they touched. **Lineage** conn
+  19     1    -   metrics  —  That needs **metrics**: counts, totals, and percentiles across many runs. Labels group those measurements into
+  19     3    -   cohort  —  That needs **metrics**: counts, totals, and percentiles across many runs. Labels group those measurements into
+  19     1    -   model-input version  —  That needs **metrics**: counts, totals, and percentiles across many runs. Labels group those measurements into
+  27     1    -   `awaiting_approval`  —  **State tells me where work gets stuck.** A workflow has named states, such as `awaiting_approval`, and transi
+  31     1    -   Cost needs an outcome denominator  —  **Cost needs an outcome denominator.** Count input and output tokens, retrieval, reranking (re-scoring retriev
+  33     1    -   Cost per success  —  Cost per run divides spending by attempts. **Cost per success** charges the spending on failed attempts to the
+  41     1    -   critical path  —  Use traces to identify the **critical path**, the chain of required steps that determined the run's duration. 
+  41     1    -   Source  —  Use traces to identify the **critical path**, the chain of required steps that determined the run's duration. 
+  47     1   yes  Cardinality  —  Do not put run IDs, user IDs, prompt text, URLs, or arbitrary error messages into metric labels. **Cardinality
+  47     3    -   IDs  —  Do not put run IDs, user IDs, prompt text, URLs, or arbitrary error messages into metric labels. **Cardinality
+  47     1    -   URLs  —  Do not put run IDs, user IDs, prompt text, URLs, or arbitrary error messages into metric labels. **Cardinality
+  49     1    -   exemplars  —  Keep the dimensions bounded. Use **exemplars**, selected pointers from an aggregate measurement to individual 
+  66     1    -   `go run .`  —  Run the program with `go run .` from its directory. Start with the refund success counts, then compare cost pe
+  68     1    -   `succeeded`  —  The example has limits worth reading before copying it. Success means the record's outcome equals `succeeded`;
+  68     2    -   the example  —  The example has limits worth reading before copying it. Success means the record's outcome equals `succeeded`;
+  72     1   yes  Telemetry  —  **Telemetry** is the metrics, traces, and logs a system emits about itself. It can be incomplete: monitor drop
+  74     1    -   the loop  —  The loop I trust keeps the explanation separate from the alert:
+  80     1    -   guardrail metrics  —  Investigate the selected runs, then evaluate a controlled change against a versioned set of cases or a randomi
+  91     1    -   Check the evidence pipeline  —  6. **Check the evidence pipeline.** Monitor dropped telemetry, version record definitions, and limit retained 
