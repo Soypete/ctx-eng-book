@@ -1,36 +1,37 @@
 line  uses  def?  term  —  first-use context
-   8     8    -   OAuth  —  "It's fine, the assistant uses OAuth." I have heard some version of that sentence in a lot of design reviews, 
-  10     5    -   `reports.read`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
-  10     1    -   `globex/q3`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
-  10     1    -   `acme/q3`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
-  10     1    -   Acme  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
-  10     2    -   Globex  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
-  16     1   yes  Least privilege  —  **Least privilege** means a component gets only the authority the current task needs, for only as long as it n
-  18     1    -   RBAC (role-based access control)  —  - **RBAC (role-based access control)** maps roles to permissions. It answers "may an analyst start a report su
-  18     3   yes  RBAC  —  - **RBAC (role-based access control)** maps roles to permissions. It answers "may an analyst start a report su
-  19     1    -   ABAC (attribute-based access control)  —  - **ABAC (attribute-based access control)** evaluates attributes of the subject, resource, action, and environ
-  19     3   yes  ABAC  —  - **ABAC (attribute-based access control)** evaluates attributes of the subject, resource, action, and environ
-  20     1    -   Relationship-based policy  —  - **Relationship-based policy** follows governed relationships, like "this user owns this folder."
-  21     1    -   Capabilities  —  - **Capabilities** are unforgeable references to authority. Holding one is what lets you act, so the reference
-  23     1    -   agent  —  None of these is sufficient on its own, and none of them is specific to AI. A search service, a batch job, and
-  25     1    -   grant  —  A production system usually composes them. RBAC decides which task classes an actor can initiate. ABAC adds te
-  25     1    -   enforcement point  —  A production system usually composes them. RBAC decides which task classes an actor can initiate. ABAC adds te
-  33     1    -   client  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
-  33     1    -   access token  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
-  33     1    -   resource server  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
-  33     1   yes  scope  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
-  37     1    -   audience  —  You can narrow delegation further. An **audience** names the service a token is meant for, so a token minted f
-  39     1    -   host  —  One more rule belongs here: the model should never handle authorization codes, refresh tokens, client secrets,
-  39     1    -   broker  —  One more rule belongs here: the model should never handle authorization codes, refresh tokens, client secrets,
-  43     1    -   ID token  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) sits on top of OAuth and authenticates
-  43     1   yes  OpenID Connect  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) sits on top of OAuth and authenticates
-  51     1    -   self-contained token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
-  51     1   yes  reference token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
-  51     1    -   bearer token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
-  53     1   yes  JSON Web Token  —  And JWT (JSON Web Token) is a token format. It is not proof that a token is least-privilege or capability-safe
-  53     1   yes  JWT  —  And JWT (JSON Web Token) is a token format. It is not proof that a token is least-privilege or capability-safe
-  76     1    -   `case`  —  Each empty `case` exits the switch and lands on the deny path, so the only way to `allow` is to pass every che
-  76     1    -   `allow`  —  Each empty `case` exits the switch and lands on the deny path, so the only way to `allow` is to pass every che
-  83     1    -   Compose your policy layers  —  2. **Compose your policy layers.** Use roles for which tasks may start, attributes for tenant, purpose, and cl
-  84     1    -   the host  —  3. **Keep tokens and secrets out of the model's context.** The host or broker runs the protocol; the model get
-  85     1    -   Reject ID  —  4. **Reject ID tokens at resource servers.** Add a test that sends one as authorization and expects a deny.
+   9     6    -   OAuth  —  A valid access token can still open the wrong customer's report. “It's fine, the assistant uses OAuth” ends th
+  11     1    -   access token  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  11     1    -   scope  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  11     2    -   `reports.read`  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  13     1    -   `globex/q3`  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     3    -   `acme/q3`  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     2    -   Acme  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     1    -   Globex  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  17     1   yes  Least privilege  —  **Least privilege** means giving a component only the authority the current task needs, for only as long as it
+  21     1   yes  agent  —  By **agent**, I mean a model that proposes actions such as tool calls, sees the results, and keeps going in a 
+  25     1    -   Role-based access control (RBAC)  —  - **Role-based access control (RBAC)** maps roles to permissions. May an analyst start a report-summary task?
+  25     1    -   RBAC  —  - **Role-based access control (RBAC)** maps roles to permissions. May an analyst start a report-summary task?
+  26     1    -   Attribute-based access control (ABAC)  —  - **Attribute-based access control (ABAC)** evaluates facts about the actor, resource, action, and environment
+  26     1    -   ABAC  —  - **Attribute-based access control (ABAC)** evaluates facts about the actor, resource, action, and environment
+  27     1   yes  A capability  —  - **A capability** is an unforgeable reference to authority. Here, a short-lived **grant** gives a caller perm
+  27     1    -   grant  —  - **A capability** is an unforgeable reference to authority. Here, a short-lived **grant** gives a caller perm
+  29     1    -   enforcement point  —  These mechanisms are useful for batch jobs and search services too. The protected service remains the **enforc
+  37     1   yes  host  —  The **host** is the trusted application around the model. A **broker** is a trusted component that evaluates p
+  37     1   yes  broker  —  The **host** is the trusted application around the model. A **broker** is a trusted component that evaluates p
+  41     6    -   the host  —  1. The host establishes the actor and tenant from authenticated session information and resolves the requested
+  59     1    -   ID token  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) adds user authentication to OAuth. Its
+  59     1   yes  OpenID Connect  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) adds user authentication to OAuth. Its
+  63     1    -   audience  —  An **audience** names the service a token is intended for. A grant intended for billing should fail at the rep
+  65     1   yes  reference token  —  A **reference token** is an opaque identifier the service looks up to find its authority. That supports centra
+  65     1    -   self-contained token  —  A **reference token** is an opaque identifier the service looks up to find its authority. That supports centra
+  73     1    -   `case`  —  This is the server's check, verbatim. In Go, each empty `case` exits the switch and reaches the deny path; onl
+  73     1    -   `default`  —  This is the server's check, verbatim. In Go, each empty `case` exits the switch and reaches the deny path; onl
+  92     3    -   the example  —  The direct map access is an in-process lookup. Moving that lookup to a separate broker introduces the latency 
+  94     1    -   `go run .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  94     1    -   `go test .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  94     1    -   `go vet .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  96     2    -   `ErrDenied`  —  The limits matter. There is no real OAuth server, model call, or persistence. The actor and verified task are 
+ 102     1    -   Test beyond scope matching  —  1. **Test beyond scope matching.** Try another tenant's report, another report in the same tenant, and another
+ 104     1    -   Establish attribute provenance and freshness  —  3. **Establish attribute provenance and freshness.** Identify the trusted source for tenant, role, purpose, an
+ 105     1    -   Keep credentials in the host  —  4. **Keep credentials in the host.** Give the model an interface and scoped results; reject ID tokens offered 
+ 107     1    -   Log decisions without secrets  —  6. **Log decisions without secrets.** Record the example's decision ID, policy version, subject, resource, and

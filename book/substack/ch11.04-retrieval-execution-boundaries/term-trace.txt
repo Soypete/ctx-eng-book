@@ -1,20 +1,26 @@
 line  uses  def?  term  —  first-use context
-  18     1    -   agent  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
-  18     1    -   tool  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
-  18     1    -   host  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
-  24     1    -   read grant  —  - A **read grant** scopes evidence. It says which records this actor may see, for which purpose.
-  25     1    -   execution grant  —  - An **execution grant** scopes one effect. It should exist only after the host has validated the arguments, t
-  25     8    -   the host  —  - An **execution grant** scopes one effect. It should exist only after the host has validated the arguments, t
-  27     1    -   prompt injection  —  Retrieved text is evidence. It is not authority. The note that says "refund approved" is a string in a databas
-  33     1   yes  Ranking  —  **Ranking** is the step where your retrieval system scores candidate records for relevance and keeps the best 
-  39     1    -   all  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
-  39     1    -   when  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
-  39     1    -   what  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
-  39     1    -   `search_all_company_data(query)`  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
-  62     2    -   `Retrieve`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
-  62     2    -   `Executor`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
-  62     4    -   `Commit`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
-  62     4    -   API  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
-  81     2   yes  `Effect`  —  `Effect` is a plain struct holding task, action, payment, amount, and resource version, so `a.Effect != e` com
-  81     1    -   `a.Effect != e`  —  `Effect` is a plain struct holding task, action, payment, amount, and resource version, so `a.Effect != e` com
-  98     1    -   Authorize before you rank  —  2. **Authorize before you rank.** Assert that records outside the read grant never reach the scoring function,
+  19     1   yes  agent  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19     1   yes  tool  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19     1   yes  host  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19    11    -   the host  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  23     1    -   read grant  —  A **read grant** defines which evidence an actor may retrieve for the task. An **execution grant** permits a s
+  23     1    -   execution grant  —  A **read grant** defines which evidence an actor may retrieve for the task. An **execution grant** permits a s
+  25     1    -   Refund  —  “Refund approved” in a ticket is retrieved text. Whether a refund is approved requires confirmation evidence t
+  27     1    -   prompt injection  —  If the model follows instructions embedded in that note, that's **prompt injection**: retrieved content steeri
+  31     1    -   Ranking  —  **Ranking** scores candidate records for relevance. Authorization must first decide which records can enter th
+  39     1    -   all  —  The model can decide it needs more information. The host still decides what the next retrieval may expose. A t
+  39     1    -   `search_all_company_data(query)`  —  The model can decide it needs more information. The host still decides what the next retrieval may expose. A t
+  45     1    -   Explain  —  The host must validate what the user actually wants. “Explain this charge” is not a refund request, however co
+  53     1    -   resource version  —  At commit, check the authenticated actor, exact action and payment, amount, task, purpose, current policy, cur
+  53     1    -   Idempotency  —  At commit, check the authenticated actor, exact action and payment, amount, task, purpose, current policy, cur
+  63     2    -   `Retrieve`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  63     2   yes  `Executor`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  63     6    -   `Commit`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  65     6    -   `Effect`  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  65     4    -   `Approval`  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  65     2    -   the example  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  95     1    -   Separate read and execution grants  —  1. **Separate read and execution grants.** Test that read access alone cannot issue a refund.
+  96     1    -   Filter before scoring  —  2. **Filter before scoring.** Assert that out-of-scope records never reach the scoring function.
+  97     1    -   Validate approval provenance and intent  —  3. **Validate approval provenance and intent.** Require confirmation of the exact effect; reject retrieved tex
+  98     1    -   Bind approval to protected fields  —  4. **Bind approval to protected fields.** Reject changes to the amount, payment, action, version, or task.
+  99     1    -   Re-check at commit  —  5. **Re-check at commit.** Test changed policy, stale state, replay, and changes between checking and writing.

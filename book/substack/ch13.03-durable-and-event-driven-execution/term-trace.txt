@@ -1,22 +1,29 @@
 line  uses  def?  term  —  first-use context
-  12     1    -   harness  —  In the last post in my [context engineering series](https://substack.com/@soypetetech), I argued that an agent
-  12     1    -   agent  —  In the last post in my [context engineering series](https://substack.com/@soypetetech), I argued that an agent
-  18     1    -   done  —  The obvious fix for "the worker died" is "persist the chat history and reload it." That helps the model rememb
-  22     1    -   checkpoint  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
-  22     1    -   side effect  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
-  22     1   yes  idempotency key  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
-  38     1    -   ambiguous  —  That outcome is **ambiguous**, and it deserves its own name in your workflow. Treating it as a failure and ret
-  40     1    -   reconciliation  —  The safe move is **reconciliation**: ask the provider, using the same idempotency key, whether it accepted the
-  48     1    -   transactional outbox  —  The mechanisms you'll reach for solve different pieces. A transaction can update the run and its pending work 
-  48     1    -   saga  —  The mechanisms you'll reach for solve different pieces. A transaction can update the run and its pending work 
-  52     1    -   event  —  Most production workflows don't start from a person typing into a chat box. They start from an **event**: a ti
-  52     1    -   IDs  —  Most production workflows don't start from a person typing into a chat box. They start from an **event**: a ti
-  54     1    -   Where  —  Ordering is the one that bites conversational systems. Say the customer writes "Where is my refund?" and then,
-  54     1    -   Never  —  Ordering is the one that bites conversational systems. Say the customer writes "Where is my refund?" and then,
-  60     1    -   `cp`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
-  60     1    -   `w.Mailer`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
-  60     1    -   `e`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
-  81     2    -   `Accepted`  —  The example is honest about its limits. The store is a map, so there's no real transaction, and the fake provi
-  81     2    -   the example  —  The example is honest about its limits. The store is a map, so there's no real transaction, and the fake provi
-  91     2    -   `Replay`  —  You cannot replay a model's nondeterministic response or a provider's past state byte for byte. And whichever 
- 103     1    -   the loop  —  Durable execution doesn't promise a seamless restart. It promises that after a crash you know which effects ha
+  13     1    -   agent  —  An **agent** here is a model proposing actions in a loop while trusted code executes them. That code, the **ha
+  13     1    -   harness  —  An **agent** here is a model proposing actions in a loop while trusted code executes them. That code, the **ha
+  21     1    -   side effect  —  A **side effect** changes something outside the process: sending an email, charging a card, updating a ticket.
+  21     1    -   idempotency key  —  A **side effect** changes something outside the process: sending an email, charging a card, updating a ticket.
+  21     1   yes  checkpoint  —  A **side effect** changes something outside the process: sending an email, charging a card, updating a ticket.
+  23     3    -   the example  —  I want that record to answer concrete recovery questions. This is a storage sketch, not a database schema supp
+  34     1    -   provenance  —  The concurrency version supports a conditional update: advance only if another worker has not changed the stat
+  36     1    -   the module  —  For an agent, derived outputs include the generated draft. My application of the module's artifact rule is to 
+  42     1    -   dispatched  —  Persist the intent and its key before dispatch. Mark the operation **dispatched**, meaning a send is in flight
+  44     1    -   ambiguous  —  That still leaves a gap: the provider can accept the email before the worker records success. The outcome is *
+  46     1   yes  Reconciliation  —  **Reconciliation** means checking what the provider accepted before deciding whether to retry. This depends on
+  56     1   yes  At-least-once delivery  —  There is no new distributed-systems exemption for agents. **At-least-once delivery** means a queue may deliver
+  56     1    -   Exactly  —  There is no new distributed-systems exemption for agents. **At-least-once delivery** means a queue may deliver
+  56     1    -   README  —  There is no new distributed-systems exemption for agents. **At-least-once delivery** means a queue may deliver
+  58     1    -   transactional outbox  —  A **transactional outbox** stores pending messages in the same database transaction as the workflow change, so
+  62     1    -   Where  —  Suppose the customer follows “Where is my refund?” with “Never mind, it arrived.” If the older message finishe
+  62     1    -   Never  —  Suppose the customer follows “Where is my refund?” with “Never mind, it arrived.” If the older message finishe
+  66     6    -   `Seq`  —  In the Go example, the incoming event's `Seq` field defines message order within a conversation. It is supplie
+  72     1    -   `go run .`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable
+  72     1    -   `go test .`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable
+  72     1    -   `"reply-" + e.ID`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable
+  74     1   yes  `cp`  —  Here `cp` is the checkpoint, `e` is the incoming event, and `w.Mailer` is the fake provider. This excerpt foll
+  74     1    -   `e`  —  Here `cp` is the checkpoint, `e` is the incoming event, and `w.Mailer` is the fake provider. This excerpt foll
+  74     1   yes  `w.Mailer`  —  Here `cp` is the checkpoint, `e` is the incoming event, and `w.Mailer` is the fake provider. This excerpt foll
+  91     1    -   `save`  —  The limits matter. `save` writes a map and cannot report a storage failure; a durable implementation must conf
+  91     2    -   `Send`  —  The limits matter. `save` writes a map and cannot report a storage failure; a durable implementation must conf
+  97     3    -   replay  —  Diagnostic **replay** reconstructs history from recorded outcomes or re-executes pure logic against captured o
+ 103     1    -   Reconcile ambiguous outcomes before retrying  —  3. **Reconcile ambiguous outcomes before retrying.** Preserve the key and route unresolved cases for review.

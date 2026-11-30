@@ -1,23 +1,22 @@
 line  uses  def?  term  —  first-use context
-   8     1    -   `Retrieve(query)`  —  A team swaps its keyword search for a vector search, the kind that matches on meaning by comparing numeric emb
-   8     1    -   Retrieve  —  A team swaps its keyword search for a vector search, the kind that matches on meaning by comparing numeric emb
-  10     2    -   the pipeline  —  The warranty policy never went anywhere. The new retriever is slower, and when it misses its deadline it retur
-  18     2    -   Bell System Technical Journal  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  18     1    -   McIlroy  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  18     1    -   Pinson  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  18     1    -   Tague  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  18     3    -   UNIX  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  18     1    -   Thompson  —  You know the maxims: write programs that do one thing well, and write programs that work together. They were a
-  26     1    -   contract  —  Splitting does not remove complexity. It moves it to the seams. A seam is only an improvement if it has a **co
-  26     1    -   provenance  —  Splitting does not remove complexity. It moves it to the seams. A seam is only an improvement if it has a **co
-  30     1    -   retrieval adapter  —  Here is the pipeline I have in mind, one box per job. The **retrieval adapter** wraps a search backend and ret
-  30     1   yes  context envelope  —  Here is the pipeline I have in mind, one box per job. The **retrieval adapter** wraps a search backend and ret
-  30     1   yes  model gateway  —  Here is the pipeline I have in mind, one box per job. The **retrieval adapter** wraps a search backend and ret
-  30     1    -   tool executor  —  Here is the pipeline I have in mind, one box per job. The **retrieval adapter** wraps a search backend and ret
-  30     1   yes  Failing closed  —  Here is the pipeline I have in mind, one box per job. The **retrieval adapter** wraps a search backend and ret
-  52     1    -   `lexical`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.01-small-compo
-  52     1    -   `vector-drop-in`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.01-small-compo
-  52     1    -   `vector-contract`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.01-small-compo
-  52     2    -   `ErrDeadline`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.01-small-compo
-  80     1    -   the example  —  The example is deliberately small. Its "embeddings" are word counts and its latency is a simulated budget, so 
-  94     1    -   Shadow a replacement before cutover  —  5. **Shadow a replacement before cutover.** Compare downstream task results, inject timeouts and malformed res
+  11     1    -   the pipeline  —  The warranty policy never went anywhere. The new retriever misses its deadline and returns an empty list inste
+  19     1    -   Ritchie  —  The UNIX lesson is focused programs that work together; Ritchie and Thompson's [1974 system paper](https://www
+  19     1    -   Thompson  —  The UNIX lesson is focused programs that work together; Ritchie and Thompson's [1974 system paper](https://www
+  23     1   yes  contract  —  A **contract** is a written, tested agreement about what crosses a boundary. A method signature tells me what 
+  25     1   yes  Provenance  —  Here is the contract I would want beside a retriever interface. **Provenance** means the record of where a res
+  40     1    -   retrieval adapter  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   Validation and policy  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   context envelope  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   model gateway  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   tool executor  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  42     1   yes  Failing closed  —  **Failing closed** means stopping a request that cannot safely proceed and recording why. For this warranty lo
+  48     1    -   Authorized  —  “Authorized sources” describes the intended input boundary, not a reason to trust every result. The adapter mu
+  58     1    -   `req`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  58     1    -   `scores`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  58     2   yes  `ErrDeadline`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  82     2    -   the example  —  The example's embeddings are word counts, and its latency is a simulated budget comparison. It does not exerci
+  88     1    -   shadow mode  —  Then I would run the replacement in **shadow mode**: it receives real traffic alongside the old component, but
+  96     1    -   Split at an enforceable boundary  —  1. **Split at an enforceable boundary.** Name the responsibility, contract, scaling or security need, or failu
+  97     1    -   Write meanings beside types  —  2. **Write meanings beside types.** Specify score semantics, ordering, scope, versions, deadlines, and empty-r
+  98     1    -   Test incomplete searches explicitly  —  3. **Test incomplete searches explicitly.** Make deadline errors visible and define whether partial results ma
+ 101     1    -   Exercise failure before cutover  —  6. **Exercise failure before cutover.** Shadow the replacement, inject timeouts and malformed responses, and v

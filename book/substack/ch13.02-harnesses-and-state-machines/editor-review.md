@@ -1,3 +1,52 @@
+## Editor Review — ch13.02-harnesses-and-state-machines/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 pass on Astra's `post.md`, 2026-11-30. One cohesion finding fixed (bridge from the previous post restored); no open findings.
+
+### Concept trace (post.md)
+
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`. Every term of art is explained at or before first use:
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| agent | L13 | L13 | explained at introduction (hook now says "research assistant", resolving the Phase 1 open note) |
+| harness | L13 | L13 | explained at introduction |
+| idempotency | L19 | L19 (making a repeated request safe) | explained at introduction |
+| invariant | L23 | L23 | explained at introduction |
+| state machine / transitions | L29 | L29 | explained at introduction |
+| terminal states, `READY` … `FAILED` | L31 | L31 + transition table | explained at introduction |
+| transition check | L43 | L43 | consistent name throughout |
+| `Run`, `Phase`, `ALLOWED`, `StaleUpdate`, `replace`, `apply_proposal` | L52–54 | L52–54 | named before the excerpt |
+| optimistic concurrency / atomic | L72 | L72 | explained at introduction |
+| provenance, traces | L84, L104 | same sentence | explained in context |
+| outbox event | L96 | L96 | explained at introduction |
+
+### Findings
+
+1. [cohesion, fixed] L11: Astra dropped the bridge from ch13.01 ("Your Agent Is a Workflow in a Trench Coat"), which ends by promising this post. Added one sentence: the previous post treated the model's next move as a proposal; this one builds the software that decides whether to accept it. No chapter reference, so the post still stands alone.
+2. [evidence, ok] No numbers or citations. Claims trace to the module: the enforcement list (L19 ↔ module L11–17), non-agent pipelines (extraction, moderation ↔ L5), failure-path questions incl. approval after revision (↔ L88–94), outbox in one transaction (↔ L84), what to persist (↔ L98), what to measure (↔ L100). Provenance/freshness wording elaborates the module's "is approval still valid after revision" and "validated artifact"; the post states plainly that the example does not implement it.
+
+### Neighbor check
+
+- Previous (ch13.01): bridge restored at L11.
+- Next (ch13.03): closing paragraph points to crashes and duplicate delivery, matching that module.
+
+### Phase 3 checklist
+
+- Front matter present (title, subtitle, module, mood, scheduled); 1,514 words; no "as we saw in Chapter N".
+- Diagram: absolute raw GitHub URL with caption; no mermaid block; `diagram-1.mmd` and `diagram-1.png` committed and unchanged.
+- Code: 13-line excerpt matches `harness.py` L43–55 verbatim; post links to the example folder; `python3 -m py_compile` OK, 8 unit tests pass, `python3 harness.py` output matches the post's description. Python example, so no go.mod.
+- `## Guidelines`: 6 imperative, testable rules.
+- Links all absolute. Miriah's notes sections are empty in all three reviews (author OK'd rewrite without notes).
+- Astra changed only `post.md` and `astra-summary.md`.
+- Thumbnail title matches `post.md`; no re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a 40-node body.
+
+---
+
+# Phase 1 review (draft.md)
+
 ## Editor Review — ch13.02-harnesses-and-state-machines/draft.md (Post mode)
 
 ### Verdict

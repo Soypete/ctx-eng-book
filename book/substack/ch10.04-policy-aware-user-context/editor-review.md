@@ -58,3 +58,48 @@ Introduction order: provenance (bridge) → context → purpose → Lexicon/Sema
 ### Next step
 
 Run the three persona reviews (step 5) on `draft.md`.
+
+---
+
+## Editor Review — post.md (Phase 3, Post mode, 2026-11-30)
+
+### Verdict
+
+**ship** — Astra's rewrite keeps one argument (read permission is not permission for every purpose and use). One cohesion finding fixed; no open findings.
+
+### Concept trace (post.md)
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| provenance / lineage (bridge) | §intro | same sentence ("recording where each piece of context came from…") | fixed: Astra had dropped the ch10.03 bridge; restored |
+| context | §Read permission | same sentence | explained at introduction |
+| purpose / use | §Read permission | same paragraph | explained at introduction |
+| host | §Bind the purpose | same sentence | explained at introduction |
+| principal, tenant | §Bind the purpose | inline glosses | explained at introduction |
+| retention class, policy version | §Bind the purpose | next sentence | explained at introduction |
+| prompt injection | §Bind the purpose | inline gloss | explained at introduction |
+| assembler, adapter | §Make each store report | same paragraph, assembler first | explained at introduction |
+| enforced / unsupported / failed | §Make each store report | next sentence | explained at introduction |
+| failing closed | §Make each store report | same sentence | explained at introduction |
+| policy decision point | §Put the address | same sentence | explained at introduction |
+| Binding, FieldPolicy, UseInContext/UsePersist/UseInfer, b/p/use | §Put the address | before the excerpt | explained at introduction |
+| source lineage | §Govern what leaves | inline gloss | explained at introduction |
+
+Astra removed the agent/purchasing-envelope example and the Lexicon/Semantics/Pragmatics list (both prior notes), so "agent" no longer needs a gloss.
+
+### Findings
+
+1. [cohesion, fixed] Intro: no bridge from the previous post (ch10.03, provenance). Restored the draft's bridge sentence with the series link.
+
+### Checks
+
+- Front matter (title, subtitle, module, mood, scheduled) present; ~1,500 words; stands alone (no chapter references).
+- Diagram: absolute raw GitHub URL with caption; no ```mermaid block; `diagram-1.mmd` and `diagram-1.png` unchanged and committed.
+- Code: 15-line excerpt matches `book/examples/ch10.04-policy-aware-user-context/main.go` (doc-comment line + `Decide`); go.mod present; gofmt clean, `go vet`, `go test` pass; post links to the folder.
+- `## Guidelines`: 6 imperative, testable rules.
+- Links all absolute. Claims (shipment address vs. income/marketing/retention, trusted binding incl. jurisdiction, enforced/unsupported/failed, derived-state labels, separate minimization, deletion to caches/indexes/summaries/eval datasets, transition tests, unsupported-enforcement stops) all appear in the module; no numbers added.
+- Miriah's notes: empty in all three reviews (author OK to rewrite without notes).
+- git: only `post.md` (new) and `astra-summary.md` changed in the module folder.
+- Thumbnail: post.md title matches thumbnail.html; no re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+- Close bridges to ch10.05 (audit evidence surviving assembly).

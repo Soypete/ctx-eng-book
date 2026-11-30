@@ -140,7 +140,7 @@ func (vectorContract) Name() string { return "vector-contract" }
 
 func (v vectorContract) Retrieve(req Request) ([]Candidate, error) {
 	scores, complete := v.ix.search(req.Query, req.Budget)
-	if !complete {
+	if !complete { // An unfinished search cannot establish absence.
 		return nil, ErrDeadline
 	}
 	q := vec(req.Query)

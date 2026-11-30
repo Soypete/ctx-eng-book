@@ -1,3 +1,53 @@
+## Editor Review — ch14.02-retrieval-tool-and-latency-costs/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 pass on Astra's `post.md`, 2026-11-30. No open cohesion, argument, or evidence findings; no edits to `post.md` were needed. 1,484 words (inside 900–1,600).
+
+### Concept trace (post.md)
+
+`term_trace.py post.md` output is now in `term-trace.txt`. Every term of art is defined in its first sentence of use, before the argument depends on it:
+
+| term | first use / explained |
+|---|---|
+| context engineering | L15, defined inline |
+| retrieval, tool | L19, bold definitions with examples |
+| critical path | L21, defined inline |
+| context assembly, time to first token | L23, parenthetical glosses |
+| p50/p95/p99, task class | L25, defined with examples |
+| dependency | L29, bold definition |
+| failing closed / required / optional / deferrable | L31–33 |
+| provenance | L35, defined, including recorded gaps |
+| retrieval boundary, tenant, policy version | L37, glossed |
+| companion example, `Assemble`, `ctx`, `dctx`, `d`/`r`/`a` | L45–55, each explained beside the excerpt |
+| candidates | L75 |
+| `CacheKey` | L77 (caller, tenant, policy version) |
+| chunking, reranking | L79 (the hook uses plain "re-sorts ... with another model") |
+| judged tasks, candidate recall, context precision, `top_k` | L83 |
+
+Standalone: no "as we saw in Chapter N"; the series link and a one-sentence definition of context engineering are at L15. Bridges: from ch14.01 ("priced context per successful outcome instead of per token", matching "Price the Answer, Not the Prompt") and to ch14.03 (one-shot answers, loops, delegated model calls; extra attempts must earn their cost).
+
+### Findings
+
+1. [process, note] `astra-summary.md` is empty (0 bytes, committed that way in 4153fb2). Astra did not leave a change summary; not a post defect.
+2. [notes, note] All three `## Miriah's notes` sections are empty; the rewrite ran without notes (author OK), so there are no note items to verify.
+3. [evidence, ok] Astra removed the example's invented numbers (508 ms mean, 4 s p99, 10.5 vs 25 units) and added no new numbers. Every claim maps to the module: critical path vs sum, traced stages, per-dependency deadline and required/optional/deferrable policy, p50/p95/p99 by task class, batching/caching/fan-out trade-offs, authorization before candidate generation and its leaks (counts, score gaps, rank shifts, cache behavior), lifecycle cost list, chunk size and `top_k` caveats, judged-task tuning, the expected tool cost formula (in prose), bounded results and budgets on calls/bytes/wall time/effects, tracking cache age, fan-out, retry class, degraded-source decisions.
+4. [accuracy, ok] Claims about the example are scoped honestly (records deferred work but does not run it; no model call; no invalidation on change). "Tests distinguish tenants and policy revisions" matches `TestCacheKeyIncludesAuthorizationInputs`; the five test claims match the test names in `main_test.go`.
+
+### Phase 3 checklist
+
+- Front matter (title, subtitle, module, mood, scheduled): present. Title matches `thumbnail.html`, so the thumbnail was not re-rendered.
+- Diagram: `diagram-1.png` embedded by raw GitHub URL with alt text and an italic caption; no ```mermaid block; `diagram-1.mmd` and the PNG both committed and unchanged by Astra.
+- Code: two excerpts, 3 + 11 = 14 lines, verbatim from `main.go` (L83–85 and L95–104); link to the examples folder. `go.mod` present; `gofmt -l` clean, `go vet` and `go test` pass.
+- `## Guidelines`: 6 imperative rules, each tracing to a section of the post.
+- Links: all absolute.
+- `scripts/substack_draft.py --dry-run`: exits 0 with a non-empty body.
+- `git status` on the module folders: only `post.md` is new; Astra changed nothing else.
+
+---
+
+## Phase 1 review (draft.md)
+
 ## Editor Review — ch14.02-retrieval-tool-and-latency-costs/draft.md (Post mode)
 
 ### Verdict

@@ -1,22 +1,27 @@
 line  uses  def?  term  —  first-use context
-   8     1    -   Something  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
-   8     1    -   Both  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
-  10     1    -   Where  —  Here is the invented version I keep running into. A support assistant answers "Where is my order?" by pulling 
-  18     1   yes  Retrieval  —  **Retrieval** is the step that fetches evidence for the model from your own systems: a database query, a searc
-  18     1   yes  tool  —  **Retrieval** is the step that fetches evidence for the model from your own systems: a database query, a searc
-  20     1   yes  critical path  —  The obvious way to budget latency is to add up every component. That is wrong in both directions. Independent 
-  24     1    -   dependency  —  Then give each **dependency**, every retrieval or tool call the request waits on, a deadline and decide, befor
-  26     1    -   Required  —  - **Required**: no safe answer without it. Fail closed: stop and say so rather than guess.
-  27     1    -   Optional  —  - **Optional**: useful but not necessary. Omit it, and record that you omitted it and why.
-  28     1    -   Deferrable  —  - **Deferrable**: nice to have later. Run it after the response, off the critical path.
-  46     1    -   candidates  —  Filtering after ranking can reveal that forbidden results exist: through result counts, gaps in scores, ranks 
-  46     1    -   retrieval boundary  —  Filtering after ranking can reveal that forbidden results exist: through result counts, gaps in scores, ranks 
-  48     2    -   `CacheKey`  —  That makes authorization part of your latency budget and part of your cache key. In the example, `CacheKey` in
-  48     2    -   the example  —  That makes authorization part of your latency budget and part of your cache key. In the example, `CacheKey` in
-  54     1    -   `top_k`  —  Two common knobs don't settle anything by themselves. Smaller chunks do not always improve precision. And `top
-  58     1    -   API  —  A tool call can spend API credits, database capacity, bandwidth, model tokens, and a human's attention. Its ex
-  73     2    -   `Assemble`  —  The companion example runs independent sources concurrently, each under its own deadline nested inside the req
-  73     1    -   the companion  —  The companion example runs independent sources concurrently, each under its own deadline nested inside the req
-  89     1   yes  Provenance  —  **Provenance** is the record of where context came from. Here it includes what was left out. The answer can sa
-  98     1    -   Authorize before you rank  —  4. **Authorize before you rank.** Pass caller, tenant, and policy version into retrieval, and include them in 
-  99     1    -   Tune retrieval against judged tasks  —  5. **Tune retrieval against judged tasks.** Change chunking, filters, candidate count, or reranking only when 
+   9     1    -   Something  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
+   9     1    -   Both  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
+  11     1    -   Where  —  Picture an invented support request: "Where is my order?" The assistant pulls the order record, searches the h
+  19     1    -   Retrieval  —  **Retrieval** fetches evidence from your systems, such as an order database or help-center search. A **tool** 
+  19     1   yes  tool  —  **Retrieval** fetches evidence from your systems, such as an order database or help-center search. A **tool** 
+  21     1   yes  critical path  —  Adding their durations doesn't tell you how long the customer waits. Independent retrievals can run concurrent
+  29     1   yes  dependency  —  A **dependency** is a retrieval or tool call the request waits on. Give each a deadline and an outcome policy 
+  31     1    -   Required  —  - **Required:** stop without an answer if the evidence is unavailable. This is *failing closed*: don't guess.
+  31     1    -   failing closed  —  - **Required:** stop without an answer if the evidence is unavailable. This is *failing closed*: don't guess.
+  32     1    -   Optional  —  - **Optional:** continue without it, recording what was omitted and why.
+  33     1    -   Deferrable  —  - **Deferrable:** do the work after the response, outside the critical path.
+  35     1   yes  Provenance  —  For the order-status request, the order record is required, help-center material is optional, and recommendati
+  37     1    -   retrieval boundary  —  These decisions also need an access check. The **retrieval boundary**, the code that turns a query into possib
+  45     4    -   `Assemble`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.02-retrieval-t
+  45     1    -   `ctx`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.02-retrieval-t
+  53     1    -   `dctx`  —  The source gets `dctx`, so its allowance remains bounded by the request's deadline. The simulated sources hono
+  55     1   yes  `d`  —  After the branches finish, `Assemble` applies the policies. Here `d` is the dependency, `r` its result, and `a
+  55     1    -   `r`  —  After the branches finish, `Assemble` applies the policies. Here `d` is the dependency, `r` its result, and `a
+  55     1    -   `a`  —  After the branches finish, `Assemble` applies the policies. Here `d` is the dependency, `r` its result, and `a
+  75     1    -   Candidates  —  Authorization is part of this budget. **Candidates** are the possible results retrieval considers. Filtering f
+  77     2    -   `CacheKey`  —  The example's `CacheKey` includes caller, tenant, and policy version, and tests distinguish tenants and policy
+  77     1    -   the example  —  The example's `CacheKey` includes caller, tenant, and policy version, and tests distinguish tenants and policy
+  79     1    -   Chunking  —  This is why I price retrieval as a lifecycle. **Chunking** splits documents into searchable pieces; embedding 
+  79     1    -   reranking  —  This is why I price retrieval as a lifecycle. **Chunking** splits documents into searchable pieces; embedding 
+  83     1    -   judged tasks  —  Use **judged tasks**, questions with assessed answers, to compare configurations. Measure candidate recall (wh
+  83     1    -   `top_k`  —  Use **judged tasks**, questions with assessed answers, to compare configurations. Measure candidate recall (wh
