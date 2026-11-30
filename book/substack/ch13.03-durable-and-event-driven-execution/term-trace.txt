@@ -1,0 +1,22 @@
+line  uses  def?  term  —  first-use context
+  12     1    -   harness  —  In the last post in my [context engineering series](https://substack.com/@soypetetech), I argued that an agent
+  12     1    -   agent  —  In the last post in my [context engineering series](https://substack.com/@soypetetech), I argued that an agent
+  18     1    -   done  —  The obvious fix for "the worker died" is "persist the chat history and reload it." That helps the model rememb
+  22     1    -   checkpoint  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
+  22     1    -   side effect  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
+  22     1   yes  idempotency key  —  So the thing to persist is a **checkpoint**: a durable record of where the workflow is, written at the boundar
+  38     1    -   ambiguous  —  That outcome is **ambiguous**, and it deserves its own name in your workflow. Treating it as a failure and ret
+  40     1    -   reconciliation  —  The safe move is **reconciliation**: ask the provider, using the same idempotency key, whether it accepted the
+  48     1    -   transactional outbox  —  The mechanisms you'll reach for solve different pieces. A transaction can update the run and its pending work 
+  48     1    -   saga  —  The mechanisms you'll reach for solve different pieces. A transaction can update the run and its pending work 
+  52     1    -   event  —  Most production workflows don't start from a person typing into a chat box. They start from an **event**: a ti
+  52     1    -   IDs  —  Most production workflows don't start from a person typing into a chat box. They start from an **event**: a ti
+  54     1    -   Where  —  Ordering is the one that bites conversational systems. Say the customer writes "Where is my refund?" and then,
+  54     1    -   Never  —  Ordering is the one that bites conversational systems. Say the customer writes "Where is my refund?" and then,
+  60     1    -   `cp`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
+  60     1    -   `w.Mailer`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
+  60     1    -   `e`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.03-durable-and
+  81     2    -   `Accepted`  —  The example is honest about its limits. The store is a map, so there's no real transaction, and the fake provi
+  81     2    -   the example  —  The example is honest about its limits. The store is a map, so there's no real transaction, and the fake provi
+  91     2    -   `Replay`  —  You cannot replay a model's nondeterministic response or a provider's past state byte for byte. And whichever 
+ 103     1    -   the loop  —  Durable execution doesn't promise a seamless restart. It promises that after a crash you know which effects ha

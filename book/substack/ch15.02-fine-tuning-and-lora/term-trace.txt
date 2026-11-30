@@ -1,0 +1,20 @@
+line  uses  def?  term  —  first-use context
+  12     1    -   context engineering  —  This is part of my [context engineering series](https://substack.com/@soypetetech). By **context engineering**
+  18     1    -   Fine-tuning  —  **Fine-tuning** changes model behavior by updating its parameters, the learned numbers inside the model, from 
+  20     3   yes  LoRA  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
+  20     1    -   adapter  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
+  20     1    -   base model  —  **LoRA** (low-rank adaptation) freezes the pretrained weights and trains a small set of extra matrices inserte
+  22     1    -   in the paper's evaluated settings  —  Read that sentence carefully: *in the paper's evaluated settings*. Those results apply to particular models, o
+  26     1    -   route  —  So I treat each option as a **route**: a versioned path a request can take, such as base model, base plus adap
+  32     1    -   versioned task specification  —  Start with a **versioned task specification**: the written contract for the behavior you want, including the o
+  34     1    -   leak  —  Next comes the step my opening story skipped. Split training, development, and held-out test data (examples th
+  40     1    -   slice  —  An adapter that wins in a training notebook hasn't won anything yet. Compare the adapted system and the base s
+  40     1    -   release gate  —  An adapter that wins in a training notebook hasn't won anything yet. Compare the adapted system and the base s
+  42     1    -   shadow traffic  —  If it passes, deploy it through a versioned route. Start with **shadow traffic**, where the adapter runs on re
+  42     1    -   canary  —  If it passes, deploy it through a versioned route. Start with **shadow traffic**, where the adapter runs on re
+  48     1    -   the gate  —  ## Make the gate executable
+  50     2    -   `InvalidEval`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
+  50     2    -   `RetainBase`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
+  50     1    -   `e`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
+  50     1    -   `tolerance`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning
+  50     1   yes  `minGain`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.02-fine-tuning

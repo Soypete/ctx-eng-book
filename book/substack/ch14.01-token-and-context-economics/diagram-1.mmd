@@ -1,0 +1,22 @@
+flowchart LR
+ W[Window minus output reserve]:::neutral --> A{Required evidence fits?}:::focus
+ A -- no --> X[Fail explicitly, no silent truncation]:::denied
+ A -- yes --> O[Admit optional items, record drops]:::system
+ O --> M[Model call]:::model
+ M --> V{Outcome validated?}:::system
+ V -- yes --> S[Successful outcome]:::ok
+ V -- no --> R[Retry or human review]:::denied
+ R --> S
+ M -. every attempt .-> C[Cost per success = all spend / successes]:::source
+ R -. review cost .-> C
+ S -. counts once .-> C
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

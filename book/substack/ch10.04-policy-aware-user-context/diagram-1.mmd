@@ -1,0 +1,19 @@
+flowchart TD
+  U[User request]:::neutral --> B[Host binds principal, purpose, policy version]:::system
+  B --> R[Scoped retrieval: adapters report enforced / unsupported]:::source
+  R -- unsupported or failed --> F[Fail closed, narrow, or ask]:::denied
+  R -- enforced --> D{Permitted for this purpose and this use?}:::focus
+  D -- in context only --> M[Model sees minimized fields]:::model
+  D -- persist or infer not permitted --> X[Not stored, not derived]:::denied
+  M --> O[Output and inference checks]:::system
+  O --> A[Answer or act for this purpose only]:::ok
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

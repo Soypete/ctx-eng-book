@@ -12,11 +12,11 @@ From this directory:
 
 ```sh
 go run main.go
-GO111MODULE=off go test ./...
-GO111MODULE=off go vet ./...
+go test ./...
+go vet ./...
 gofmt -l *.go
 ```
 
-Go standard library only. No application or package-manager initialization is required; `GO111MODULE=off` runs this isolated example without a go.mod file.
+Go standard library only; the `go.mod` declares no dependencies.
 
-[Companion draft](https://github.com/Soypete/ctx-eng-book/blob/main/book/substack/ch06.03-user-session-workflow-state/draft.md). Links target the eventual repository location; this preparation does not commit or publish artifacts.
+[Companion post](https://github.com/Soypete/ctx-eng-book/blob/main/book/substack/ch06.03-user-session-workflow-state/post.md). Links target the eventual repository location; this preparation does not commit or publish artifacts.

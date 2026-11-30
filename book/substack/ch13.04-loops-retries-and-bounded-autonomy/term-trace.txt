@@ -1,0 +1,29 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `max_iterations`  —  The refund agent found the order on its first try. Then it called the refund tool with an amount the validator
+  10     6    -   the loop  —  That failure is invented, but the shape is not. The loop "worked": it stopped. It just stopped for the wrong r
+  12     1   yes  terminal state  —  This is part of my [context engineering series](https://substack.com/@soypetetech). Last time I wrote about du
+  12     1    -   `while not done`  —  This is part of my [context engineering series](https://substack.com/@soypetetech). Last time I wrote about du
+  16     1   yes  agent  —  An **agent** is a model that proposes an action, usually a call to a **tool** (an application function it's al
+  16     1   yes  tool  —  An **agent** is a model that proposes an action, usually a call to a **tool** (an application function it's al
+  16     1   yes  harness  —  An **agent** is a model that proposes an action, usually a call to a **tool** (an application function it's al
+  31     1    -   invariants  —  Rules that express **invariants**, things that must be true on every run, belong in software. Judgment can bel
+  31     1    -   bounded autonomy  —  Rules that express **invariants**, things that must be true on every run, belong in software. Judgment can bel
+  31     3    -   the harness  —  Rules that express **invariants**, things that must be true on every run, belong in software. Judgment can bel
+  35     1    -   required outcomes  —  Before a loop repeats, decide what observable progress means for this task. For the refund: a required piece o
+  41     1    -   no-progress window  —  - nothing new has been filled in for a bounded number of steps (the **no-progress window**);
+  46     1    -   no progress  —  In the refund story, a no-progress window of three would have ended the run after the third identical rejectio
+  46     1    -   iteration limit  —  In the refund story, a no-progress window of three would have ended the run after the third identical rejectio
+  54     1    -   transient  —  - A **transient** failure, like a timeout on a read that's safe to repeat, can be retried with exponential bac
+  54     1   yes  jitter  —  - A **transient** failure, like a timeout on a read that's safe to repeat, can be retried with exponential bac
+  55     1    -   invalid proposal  —  - An **invalid proposal** goes back for revision. Repeating the same call is the refund bug.
+  56     1    -   authorization denial  —  - An **authorization denial** is terminal until someone changes the authority.
+  57     1   yes  ambiguous side effect  —  - An **ambiguous side effect** (the refund request went out, the response didn't come back) needs **reconcilia
+  57     1    -   reconciliation  —  - An **ambiguous side effect** (the refund request went out, the response didn't come back) needs **reconcilia
+  58     1    -   known permanent failure  —  - A **known permanent failure** takes an alternate path or ends the run.
+  64     1    -   circuit breaker  —  Local retry rules aren't the whole story. If a dependency is struggling and every worker retries at once, you 
+  68     1    -   `r`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-retri
+  68     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-retri
+  68     2    -   `record`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-retri
+  89     1    -   `completed`  —  The `record` function only counts newly filled required outcomes as progress, and only it can set `completed`.
+ 103     1    -   Classify every outcome before retrying  —  3. **Classify every outcome before retrying.** Retry only transient failures on safe operations, with backoff 
+ 105     1    -   Make authorization denial terminal  —  5. **Make authorization denial terminal.** Test that a denied step ends the run instead of feeding the model a

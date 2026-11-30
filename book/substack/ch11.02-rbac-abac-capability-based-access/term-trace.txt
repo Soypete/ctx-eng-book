@@ -1,0 +1,36 @@
+line  uses  def?  term  —  first-use context
+   8     8    -   OAuth  —  "It's fine, the assistant uses OAuth." I have heard some version of that sentence in a lot of design reviews, 
+  10     5    -   `reports.read`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
+  10     1    -   `globex/q3`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
+  10     1    -   `acme/q3`  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
+  10     1    -   Acme  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
+  10     2    -   Globex  —  Here is the invented version. A reporting assistant summarizes quarterly reports for analysts at Acme. It call
+  16     1   yes  Least privilege  —  **Least privilege** means a component gets only the authority the current task needs, for only as long as it n
+  18     1    -   RBAC (role-based access control)  —  - **RBAC (role-based access control)** maps roles to permissions. It answers "may an analyst start a report su
+  18     3   yes  RBAC  —  - **RBAC (role-based access control)** maps roles to permissions. It answers "may an analyst start a report su
+  19     1    -   ABAC (attribute-based access control)  —  - **ABAC (attribute-based access control)** evaluates attributes of the subject, resource, action, and environ
+  19     3   yes  ABAC  —  - **ABAC (attribute-based access control)** evaluates attributes of the subject, resource, action, and environ
+  20     1    -   Relationship-based policy  —  - **Relationship-based policy** follows governed relationships, like "this user owns this folder."
+  21     1    -   Capabilities  —  - **Capabilities** are unforgeable references to authority. Holding one is what lets you act, so the reference
+  23     1    -   agent  —  None of these is sufficient on its own, and none of them is specific to AI. A search service, a batch job, and
+  25     1    -   grant  —  A production system usually composes them. RBAC decides which task classes an actor can initiate. ABAC adds te
+  25     1    -   enforcement point  —  A production system usually composes them. RBAC decides which task classes an actor can initiate. ABAC adds te
+  33     1    -   client  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
+  33     1    -   access token  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
+  33     1    -   resource server  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
+  33     1   yes  scope  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework. A **client** obtains an **acces
+  37     1    -   audience  —  You can narrow delegation further. An **audience** names the service a token is meant for, so a token minted f
+  39     1    -   host  —  One more rule belongs here: the model should never handle authorization codes, refresh tokens, client secrets,
+  39     1    -   broker  —  One more rule belongs here: the model should never handle authorization codes, refresh tokens, client secrets,
+  43     1    -   ID token  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) sits on top of OAuth and authenticates
+  43     1   yes  OpenID Connect  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) sits on top of OAuth and authenticates
+  51     1    -   self-contained token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
+  51     1   yes  reference token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
+  51     1    -   bearer token  —  There are real tradeoffs. A **self-contained token** carries its own claims, so the resource server can valida
+  53     1   yes  JSON Web Token  —  And JWT (JSON Web Token) is a token format. It is not proof that a token is least-privilege or capability-safe
+  53     1   yes  JWT  —  And JWT (JSON Web Token) is a token format. It is not proof that a token is least-privilege or capability-safe
+  76     1    -   `case`  —  Each empty `case` exits the switch and lands on the deny path, so the only way to `allow` is to pass every che
+  76     1    -   `allow`  —  Each empty `case` exits the switch and lands on the deny path, so the only way to `allow` is to pass every che
+  83     1    -   Compose your policy layers  —  2. **Compose your policy layers.** Use roles for which tasks may start, attributes for tenant, purpose, and cl
+  84     1    -   the host  —  3. **Keep tokens and secrets out of the model's context.** The host or broker runs the protocol; the model get
+  85     1    -   Reject ID  —  4. **Reject ID tokens at resource servers.** Add a test that sends one as authorization and expects a deny.

@@ -1,42 +1,45 @@
-## Editor Review — ch06.02-persistent-state-and-retrieval/draft.md
+## Editor Review — ch06.02-persistent-state-and-retrieval/post.md (Post mode, Phase 3)
 
 ### Verdict
 
-**ship to Phase 1 persona review** — not a publication-ready or Phase 2 approval. Reviewed 2026-11-29 after the fixes below.
+**ship**. I reviewed `post.md` (the Astra rewrite) on 2026-11-29. The Phase 1 review of `draft.md` is replaced by this one.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py`; the raw candidate list is in `term-trace.txt`. The table below is the manual concept review. Opening scenes use ordinary language; formal technical definitions are supplied before operational use. Code identifiers are explained with their example.
+`.claude/skills/editor/scripts/term_trace.py post.md` wrote its raw output to `term-trace.txt`. I then read the post top to bottom to catch terms the script misses. No cold-read subagent ran in this pass.
 
-| term | first technical introduction | explanation | status |
+| term | first use | explained at | status |
 |---|---|---|---|
-| persistent state / source of truth / read and write paths | L14 | L14: Here, persistent state means records kept outside a model call. A source of truth is the authoritative record for a fact; the read path selects it, and the write path changes it. | explained at introduction |
-| access pattern | L20 | L20: An **access pattern** is a concrete operation the application must support, such as fetching a current preference by user ID or finding prior support cases related to a question. Those operations have different requireme | explained at introduction |
-| derived index / candidate | L24 | L24: Authority is specific to a fact, rather than a property of every record in a store. A **derived index** is a searchable representation built from other records. A candidate is a possible match that still needs eligibilit | explained at introduction |
-| proposed state change | L32 | L32: A **proposed state change** is information offered for persistence before the application accepts it. Model-generated summaries and extracted preferences belong in that category. They can merge identities, remove excepti | explained at introduction |
-| projection | L36 | L36: Then name each derived representation: index, cache, summary, or projection. A **projection** is state computed from underlying records or events. Give it a version and a rebuild path. If an extraction bug produced bad p | explained at introduction |
-| tenant | L48 | L48: A tenant is an organization or workspace boundary. The caller's permitted tenant and user scope are supplied by the application. Candidate generation applies that scope before producing candidates. The query then joins c | explained at introduction |
-| state trajectory | L72 | L72: **A state trajectory** is the sequence of changes a record and its representations undergo. Testing that sequence catches failures that a single successful read cannot. | explained at introduction |
-| companion example | L46 | L46: The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.02-persistent-state-and-retrieval) uses SQLite tables for canonical records and a deliberately stale candidate index. It | explained at introduction |
+| consistency gap | L11 | L11 (one representation changed, another did not) | explained at introduction |
+| persistent state / source of truth / write path / read path | L13 | L13 | explained at introduction |
+| access pattern | L21 | L21 | explained at introduction |
+| derived index / candidates | L23 | L23 | explained at introduction |
+| context assembly | L25 | L25 ("the application code that selects material for the model") | explained at introduction |
+| proposed state change | L33 | L33 | explained at introduction |
+| provenance | L35 | L35 | explained at introduction |
+| source revision / transformation version / index generation | L37 | L37, one sentence for each | explained at introduction |
+| tenant | L51 | L51 | explained at introduction |
+| `allowed` / `deleted` | L51 | L51 | explained before the excerpt |
+| full example (`example.py`, `test_example.py`) | L49 | L49 (SQLite tables, stale index, exact-topic matching) | explained at introduction |
+| state trajectory | L90 | L90 | explained at introduction |
+| index lag / authorized retrieval coverage | L92 | L92, defined as measurements | explained at introduction |
 
-### Findings (ordered by severity)
+The post introduces concepts in this order: source of truth and the read and write paths, then the access pattern, then the derived index and its candidates, then the proposed write and its provenance and versions, then the scope and eligibility checks (the code), then the meaning of an empty result, then the state trajectory and its measurements.
 
-1. [cohesion, resolved] Added early definitions of persistent state, source of truth, and read/write paths; introduced candidate and tenant before the query.
-2. [argument] Excluding stale candidates can lower coverage. The draft explicitly states that freshness checks do not establish complete retrieval and names an authoritative fallback for tasks requiring it.
-3. [evidence] SQLite fixture is not distributed consistency or complete authorization. The draft distinguishes source revalidation from current execution permission; retain that distinction.
+### Findings (most severe first)
 
-### Evidence and neighbor check
+1. [evidence, OK] The post adds no numbers. Its only citation, Orogat and Mansour (arXiv 2605.26252), also appears in the module (L113). The measurements in the last section (index lag, authorized coverage, context-budget exclusions) come from the module's lifecycle measures (L101–111: index freshness, recall within authorization scope, context-budget exclusions, deletion propagation, replay success). The versioning and envelope designs are worded as the author's proposals ("I would"), not as findings.
+2. [argument, OK] The post supports its title claim. Search candidates go back to current authority before they become context. Rejecting stale candidates is shown not to guarantee complete results. Required policy is fetched separately from search.
+3. [voice, minor, author] The post leans on "I would" and on scope caveats, for example L39 ("These are proposed implementation choices … not fields implemented by the small example") and L80. They keep the claims honest. The post can ship as is, but Miriah may want to cut one or two caveats.
+4. [cohesion, OK] The post names its series and links to it. In one line (L13) it bridges from ch06.01 ("The Model Forgot Is Not a Diagnosis"), which ends by promising this topic. It points ahead to ch06.03 (user, session and workflow state), which is the next post.
 
-Checked module, outline, memory ledger entry, and the same governed-evolving-memory source. The query is an authored illustration of lifecycle requirements, not an empirical result or vector-search implementation.
+### What's working
 
-Builds on ch06.01’s fault model, then sets up user/session/workflow ownership in ch06.03.
+- A concrete, clearly invented opening. The post makes one argument.
+- The SQL excerpt (11 lines) and the Python excerpt (4 lines) match `example.py` and `test_example.py` exactly. The tests pass.
+- The diagram uses its absolute raw-GitHub URL and has a caption. There is no Mermaid block in the post.
+- The `## Guidelines` section has six imperative, testable rules, and each one traces to a section of the post.
 
-### What’s working
+### Next step
 
-- One argument, an explicitly invented failure, short paragraphs, an executable excerpt, and six testable guidelines.
-- No dependence on book chapter references or internal curriculum names. No fabricated experience, publication ID, or Substack scheduling claim.
-- Sources and code links are absolute; raw GitHub images target future repository paths and remain local until a separately authorized push.
-
-### Recommended next step
-
-Independent full-stack, AI, and data-engineer persona reviews. Leave Miriah’s notes empty for author annotation; do not run the final rewrite during Phase 1.
+Mark the post ready.

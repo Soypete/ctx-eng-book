@@ -1,0 +1,30 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   `Acme renews_with Globex`  —  A support ticket says, "Acme is not renewing with Globex this cycle." The extractor reads it and emits `Acme r
+   8     2    -   `renews_with`  —  A support ticket says, "Acme is not renewing with Globex this cycle." The extractor reads it and emits `Acme r
+   8     9    -   Acme  —  A support ticket says, "Acme is not renewing with Globex this cycle." The extractor reads it and emits `Acme r
+   8     4    -   Globex  —  A support ticket says, "Acme is not renewing with Globex this cycle." The extractor reads it and emits `Acme r
+  16     1    -   knowledge graph  —  A **knowledge graph** stores facts as statements that connect two entities through a named relation, like `Acm
+  16     1   yes  Extraction  —  A **knowledge graph** stores facts as statements that connect two entities through a named relation, like `Acm
+  16     1   yes  Retrieval  —  A **knowledge graph** stores facts as statements that connect two entities through a named relation, like `Acm
+  18     2   yes  promotion  —  That last part is why this matters. Once a statement is in the graph, retrieval treats it as authoritative. No
+  20     1    -   Everything  —  Here is the narrower contract I want from validation. Validation can establish that a proposal has the right s
+  28     1    -   calibrated  —  A language model's self-reported confidence is not a calibrated probability by default. A **calibrated** score
+  30     3    -   Dana  —  Confidence also ignores consequence. A wrong "Acme renews with Globex" embarrasses a salesperson. A wrong "Dan
+  30     1    -   Billing  —  Confidence also ignores consequence. A wrong "Acme renews with Globex" embarrasses a salesperson. A wrong "Dan
+  36     1    -   Structure  —  1. **Structure.** Required fields, types, identifiers, units. Is the relation one the application allows at al
+  37     1    -   Semantics  —  2. **Semantics.** Do the two entities it connects have the types the relation expects? A person does not `rene
+  38     1    -   Source support  —  3. **Source support.** Does the cited **span**, the exact passage the extractor points to, exist in the source
+  38     1    -   span  —  3. **Source support.** Does the cited **span**, the exact passage the extractor points to, exist in the source
+  39     1    -   Identity  —  4. **Identity.** Do both names resolve to one entity, inside the right **tenant**, meaning the customer or acc
+  39     1    -   tenant  —  4. **Identity.** Do both names resolve to one entity, inside the right **tenant**, meaning the customer or acc
+  40     1    -   Authority  —  5. **Authority.** Is this kind of source allowed to support this kind of statement? A support ticket can say a
+  51     1    -   the loop  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.09-guardrails-
+  71     1    -   asked  —  Run it and the 0.97 Acme statement is rejected at the source gate because its span says "not." A 0.99 claim th
+  73     2   yes  the example  —  The negation check in the example is a keyword list. That is deliberately crude and will miss "Acme's renewal 
+  77     1    -   decision record  —  For every proposal, keep the source and span, the extractor version and the version of the rules it was checke
+  79     1    -   quarantine  —  Keep rejected high-risk proposals too, when policy allows, in a **quarantine** that normal retrieval never rea
+  81     1   yes  RAGAS  —  Then test the gates like any other code. Write the counterexamples on purpose: a well-shaped false claim, a ne
+  81     1   yes  DeepEval  —  Then test the gates like any other code. Write the counterexamples on purpose: a well-shaped false claim, a ne
+  89     1    -   Resolve identity inside the tenant  —  3. **Resolve identity inside the tenant.** Reject entities that only resolve in another tenant; send ambiguous
+  91     1    -   Never auto-accept on confidence alone  —  5. **Never auto-accept on confidence alone.** Route high-consequence relations to review regardless of score, 
+  92     1    -   Record every gate result  —  6. **Record every gate result.** Keep the source, span, versions, and decision for accepted and rejected propo

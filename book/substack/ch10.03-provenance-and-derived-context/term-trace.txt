@@ -1,0 +1,26 @@
+line  uses  def?  term  —  first-use context
+  18     1    -   context item  —  A **context item** is one unit of information your application puts in front of a model: a ticket excerpt, an 
+  18     1    -   derived context  —  A **context item** is one unit of information your application puts in front of a model: a ticket excerpt, an 
+  20     1    -   the pipeline  —  Teams tend to treat derived items as new data. A summary feels like the pipeline's own output, so it lands in 
+  24     1    -   Purpose  —  - **Purpose**: the job an item may be used for, such as `resolve_support_case` or `billing`. Reading permissio
+  24     1    -   support  —  - **Purpose**: the job an item may be used for, such as `resolve_support_case` or `billing`. Reading permissio
+  24     1    -   `resolve_support_case`  —  - **Purpose**: the job an item may be used for, such as `resolve_support_case` or `billing`. Reading permissio
+  24     1    -   `billing`  —  - **Purpose**: the job an item may be used for, such as `resolve_support_case` or `billing`. Reading permissio
+  25     1    -   Retention  —  - **Retention**: how long you may keep the item.
+  26     1    -   Tenant  —  - **Tenant**: the customer account an item belongs to in a multi-customer system.
+  28     2    -   child  —  Call a derived item the **child** and the items it was made from its **parents**. A summary of a restricted ti
+  28     1    -   parents  —  Call a derived item the **child** and the items it was made from its **parents**. A summary of a restricted ti
+  32     1   yes  Provenance  —  **Provenance** is the record of where a context item came from and how it got here. Most systems stop at a sou
+  32     2    -   URL  —  **Provenance** is the record of where a context item came from and how it got here. Most systems stop at a sou
+  34     1    -   lineage  —  To debug a context failure, you need to reconstruct the whole path: the source state that was selected, the qu
+  48     1   yes  `transform`  —  `transform` is the version of the code or prompt that produced the item, so a new summarizer leaves a differen
+  48     1    -   `policy_decision`  —  `transform` is the version of the code or prompt that produced the item, so a new summarizer leaves a differen
+  50     1    -   tombstone  —  When a source is deleted, each descendant gets a **tombstone**: a marker that says "this existed and was remov
+  58     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.03-provenance-
+  73     1    -   and  —  The tests check the cases I would want before trusting a pipeline like this. A summary of a support-only ticke
+  75     1    -   the example  —  The example does not purge a real search index, hash protected evidence, or replay anything. It shows the book
+  81     1   yes  Replay  —  **Replay** means rebuilding the exact context a past request put in front of the model, when policy permits, s
+  81     2    -   IDs  —  **Replay** means rebuilding the exact context a past request put in front of the model, when policy permits, s
+  83     1   yes  Deletion  —  **Deletion** means corrections, revoked consent, and erasure requests reach every descendant: summaries, extra
+  95     1    -   Reject derivations that cross tenants  —  3. **Reject derivations that cross tenants.** Fail the job rather than invent a rule that fits neither custome
+  96     1    -   Keep a parent-to-child lineage index  —  4. **Keep a parent-to-child lineage index.** Test that deleting a source tombstones grandchildren, not just ch

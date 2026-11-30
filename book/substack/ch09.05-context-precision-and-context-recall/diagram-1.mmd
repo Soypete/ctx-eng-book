@@ -1,0 +1,21 @@
+flowchart LR
+ T[Representative task]:::neutral --> J[Judged relevant evidence]:::source
+ T --> R[Retriever candidates]:::source
+ R --> A[Assembly: dedup, rerank, truncate]:::system
+ A --> M[Precision and recall at each boundary]:::focus
+ R --> M
+ J --> M
+ A --> G[Model answer and claim support]:::model
+ G --> O[Correct answer, abstention, or safe stop]:::ok
+ M --> D[Failure diagnosis and release decision]:::system
+ O --> D
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

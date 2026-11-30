@@ -1,0 +1,48 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   `placed`  —  A support assistant can follow the right relationship and still retrieve the wrong customer's orders. In a kno
+  19     1   yes  Entity resolution  —  **Entity resolution** means deciding which records represent the same real-world thing under a stated policy. 
+  19     1    -   `customer-123`  —  **Entity resolution** means deciding which records represent the same real-world thing under a stated policy. 
+  19     1    -   `account-456`  —  **Entity resolution** means deciding which records represent the same real-world thing under a stated policy. 
+  19     1    -   `requester-789`  —  **Entity resolution** means deciding which records represent the same real-world thing under a stated policy. 
+  19     2    -   CRM  —  **Entity resolution** means deciding which records represent the same real-world thing under a stated policy. 
+  30     1    -   Unresolved  —  A strong tier accepts a reversible link. An ambiguous tier goes to review or stays unresolved. A reject tier k
+  34     3   yes  assertion  —  An **assertion** is a record of the decision to link a source record to a domain identity: the identifier used
+  40     2    -   `Entity`  —  | `Entity` | `customer:789` | The domain identity |
+  40     1    -   `customer:789`  —  | `Entity` | `customer:789` | The domain identity |
+  41     2    -   `Record`  —  | `Record` | `billing:account-456` | The preserved source record |
+  41     1    -   `billing:account-456`  —  | `Record` | `billing:account-456` | The preserved source record |
+  42     1    -   account  —  | `Method` | `verified_account_link` | How the link was established |
+  42     2    -   `Method`  —  | `Method` | `verified_account_link` | How the link was established |
+  42     1    -   `verified_account_link`  —  | `Method` | `verified_account_link` | How the link was established |
+  43     2    -   `Evidence`  —  | `Evidence` | `identity-link:event-981` | An evidence reference stored in a list |
+  43     1    -   `identity-link:event-981`  —  | `Evidence` | `identity-link:event-981` | An evidence reference stored in a list |
+  44     2    -   `PolicyVersion`  —  | `PolicyVersion` | `customer-resolution-v3` | The policy used for the decision |
+  44     1    -   `customer-resolution-v3`  —  | `PolicyVersion` | `customer-resolution-v3` | The policy used for the decision |
+  45     2    -   `Status`  —  | `Status` | `accepted` | Whether the record currently belongs in the resolved view |
+  45     1    -   `accepted`  —  | `Status` | `accepted` | Whether the record currently belongs in the resolved view |
+  47     4    -   `Records`  —  The graph's relationships still connect source records. The resolver's `Records` method selects only accepted 
+  49     1    -   `Revoke("customer:789", "billing:account-456")`  —  Calling `Revoke("customer:789", "billing:account-456")` changes the accepted assertion's status to `revoked`. 
+  49     1    -   `revoked`  —  Calling `Revoke("customer:789", "billing:account-456")` changes the accepted assertion's status to `revoked`. 
+  49     1   yes  Revoke  —  Calling `Revoke("customer:789", "billing:account-456")` changes the accepted assertion's status to `revoked`. 
+  57     1   yes  Traversal  —  **Traversal** means following edges from node to node. A returned path is a sequence of those edges. Its **pro
+  57     1    -   provenance  —  **Traversal** means following edges from node to node. A returned path is a sequence of those edges. Its **pro
+  59     1   yes  tenant  —  Resolution determines where traversal starts; it doesn't grant permission to follow everything nearby. A **ten
+  65     1    -   `orderPlan()`  —  In the example, application code constructs `orderPlan()`. It permits specific outgoing relationship types, se
+  65     2    -   `MaxDepth`  —  In the example, application code constructs `orderPlan()`. It permits specific outgoing relationship types, se
+  65     2    -   `MaxNodes`  —  In the example, application code constructs `orderPlan()`. It permits specific outgoing relationship types, se
+  65     3    -   the example  —  In the example, application code constructs `orderPlan()`. It permits specific outgoing relationship types, se
+  69     1    -   `traverse.go`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  69     1   yes  `p`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  69     1    -   `g`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  69     1    -   `e`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  69     1    -   `visited`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  69     1    -   `excluded`  —  Here is the check from `traverse.go`. `p` is the plan, `g` the graph, and `e` the edge being considered. `visi
+  90     1    -   `similar_to`  —  Provenance and freshness need separate attention. The example labels an embedding-generated `similar_to` edge 
+  90     1    -   `embeddings`  —  Provenance and freshness need separate attention. The example labels an embedding-generated `similar_to` edge 
+  92     1    -   `go run .`  —  Run `go run .` from the [example directory](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch
+  92     1    -   `excluded shipment:77 -handled_by-> carrier:partner-5: unauthorized node`  —  Run `go run .` from the [example directory](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch
+  96     1    -   `ticket:55`  —  My first test would be the shared-inbox case. The fixture deliberately leaves the requester unresolved. Assert
+  98     1    -   `go test .`  —  Next, test the cross-tenant carrier: no returned path may enter its tenant, and the exclusion must name the au
+  98     1    -   the companion  —  Next, test the cross-tenant carrier: no returned path may enter its tenant, and the exclusion must name the au
+ 106     1    -   Authorize before following each edge  —  3. **Authorize before following each edge.** Test a reachable neighbor in another tenant, not just the startin
+ 107     1    -   Bound the walk explicitly  —  4. **Bound the walk explicitly.** Specify relationship types, direction, depth, and node limits; test cycles a

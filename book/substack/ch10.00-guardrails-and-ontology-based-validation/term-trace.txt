@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+  18     1    -   guardrail  —  A **guardrail** is any check that stands between something untrusted and something you want to protect. The un
+  18     1   yes  context  —  A **guardrail** is any check that stands between something untrusted and something you want to protect. The un
+  29     1   yes  host  —  One more piece of vocabulary. The **host** is the ordinary application code around the model: it holds credent
+  29     3    -   the host  —  One more piece of vocabulary. The **host** is the ordinary application code around the model: it holds credent
+  35     1    -   Input  —  - **Input:** who is asking, and is the request well-formed and in scope? Authenticate the user and check that 
+  36     1    -   Retrieval  —  - **Retrieval:** may this user see this record? Check that before the record is fetched into the model's conte
+  37     1    -   Model output  —  - **Model output:** does the model's proposal parse, use known values, and point at real records?
+  38     1    -   Execution  —  - **Execution:** right before the side effect, is this exact action on this exact resource still allowed?
+  39     1    -   Postcondition  —  - **Postcondition:** after the effect, does the stored state match what was approved? Record the evidence.
+  41     1   yes  tool call  —  Filtering only at the end fails in two ways. If sensitive data reached the model during retrieval, scrubbing t
+  49     1    -   ontology  —  A tempting shortcut is "we have an ontology, so we validate against it." An **ontology** is a formal vocabular
+  51     1    -   RDFS  —  Ontology languages like RDFS and OWL were built for inference. If your ontology says only employees submit exp
+  51     1    -   OWL  —  Ontology languages like RDFS and OWL were built for inference. If your ontology says only employees submit exp
+  53     1    -   JSON Schema  —  So pick the mechanism whose behavior matches the requirement. JSON Schema checks shape. Database constraints e
+  53     1    -   SHACL  —  So pick the mechanism whose behavior matches the requirement. JSON Schema checks shape. Database constraints e
+  55     1   yes  principal  —  For the expense payment, two more terms. The **principal** is the authenticated person or service on whose beh
+  55     1    -   policy version  —  For the expense payment, two more terms. The **principal** is the authenticated person or service on whose beh
+  69     1    -   idempotency key  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     1    -   `allow`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     2    -   `Commit`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     1    -   `h`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     1   yes  `key`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  69     1    -   `h.decide`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
+  92     1    -   the example  —  Notice that the example has more than two outcomes. A validator that can only say yes or no forces every gray 
+  94     1    -   Travel  —  Automatic repair is tempting ("the model wrote 'Travel', I'll lowercase it"). It is safe only when the repaire
+ 106     1    -   Re-authorize at commit  —  3. **Re-authorize at commit.** Test that a permission revoked after the proposal passed still blocks the side 

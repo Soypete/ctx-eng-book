@@ -1,0 +1,24 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   why  —  That story is invented, but the shape is common enough that I want to name it. The team treated the model chan
+  16     1    -   Context engineering  —  **Context engineering**, as I use it, is the work of deciding what information, rules, and tools a model gets 
+  18     1   yes  Lexicon  —  - **Lexicon** is the evidence: which sources are eligible, how fresh they are, who is authoritative, and where
+  18     1    -   provenance  —  - **Lexicon** is the evidence: which sources are eligible, how fresh they are, who is authoritative, and where
+  19     2    -   Semantics  —  - **Semantics** is meaning: schemas, identifiers, relationships, and definitions. Is "refund window" a field, 
+  19     1    -   PDF  —  - **Semantics** is meaning: schemas, identifiers, relationships, and definitions. Is "refund window" a field, 
+  20     2    -   Pragmatics  —  - **Pragmatics** is purpose and permission: what the user is trying to do, what the system may say or do on th
+  22     1    -   boundary  —  Around those sit retrieval, authorization, orchestration (the workflow state and the code that assembles the c
+  26     1    -   evaluator  —  First, check the grader. If your **evaluator**, human or automated, doesn't agree with authoritative judgments
+  28     1    -   ablation  —  Then separate the retriever, the documents, and the missing rule with an **ablation**: change one input, hold 
+  28     1    -   held-out  —  Then separate the retriever, the documents, and the missing rule with an **ablation**: change one input, hold 
+  28     1    -   window  —  Then separate the retriever, the documents, and the missing rule with an **ablation**: change one input, hold 
+  28     1   yes  tool  —  Then separate the retriever, the documents, and the missing rule with an **ablation**: change one input, hold 
+  28     1    -   `refund_window_days`  —  Then separate the retriever, the documents, and the missing rule with an **ablation**: change one input, hold 
+  32     1    -   evidence packet  —  The output of this phase is a record I call an **evidence packet**. Each experiment in it says four things: wh
+  36     1    -   the loop  —  *Notice that the model intervention is one exit from the loop, not its starting point, and both exits write to
+  38     1    -   conclude  —  This is a decision gate, not a mandatory build order. A narrow classifier can be cheaper than elaborate retrie
+  40     2    -   `Experiment`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-eng
+  60     1   yes  slices  —  Say the packet comes back clean: authoritative sources, explicit fields, authorized tools, valid workflow stat
+  62     1    -   adapted  —  Then keep every boundary you built. An **adapted** model, one you've trained further for your task, still need
+  70     1    -   weights  —  Back to the refund window. It's a fact that changes, it belongs to a policy version, and somebody may need to 
+  72     2    -   `Placement`  —  So don't use training as the primary store for prices, permissions, customer records, policy versions, or anyt
+  72     1    -   the example  —  So don't use training as the primary store for prices, permissions, customer records, policy versions, or anyt

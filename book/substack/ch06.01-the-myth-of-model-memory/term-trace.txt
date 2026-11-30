@@ -1,16 +1,27 @@
 line  uses  def?  term  —  first-use context
-  18     1    -   Parameters  —  **Parameters** are the numerical values learned during model training or later weight updates. They encode pat
-  20     1   yes  Invocation context  —  **Invocation context** is the working input supplied for one model call: instructions, messages, selected reco
-  22     1    -   Durable state  —  **Durable state** is data retained outside the model so the application can use it later. That includes accoun
-  32     1    -   Provenance  —  **Provenance** records where a value came from. **Effective time** records when a value is meant to apply. Nei
-  32     1    -   Effective time  —  **Provenance** records where a value came from. **Effective time** records when a value is meant to apply. Nei
-  46     2    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.01-the-myt
-  46     1    -   SQLite  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.01-the-myt
-  48     3    -   the example  —  The example uses a trusted tenant-and-user scope supplied by the test application. A versioned write rejects a
-  70     1    -   Episodic state  —  I find three representation labels useful here. **Episodic state** records what happened, including source obs
-  70     1    -   Semantic state  —  I find three representation labels useful here. **Episodic state** records what happened, including source obs
-  70     1    -   Procedural state  —  I find three representation labels useful here. **Episodic state** records what happened, including source obs
-  76     1    -   Orogat  —  [Orogat and Mansour's work on governed evolving memory](https://arxiv.org/abs/2605.26252) frames correctness a
-  76     1    -   Mansour  —  [Orogat and Mansour's work on governed evolving memory](https://arxiv.org/abs/2605.26252) frames correctness a
-  84     1    -   Test correction and forgetting  —  5. **Test correction and forgetting.** Supersede a value, reject an outdated writer, and verify that deletion
-  85     1    -   Evaluate model use separately  —  6. **Evaluate model use separately.** Once the right evidence reaches the invocation, check whether the result
+  19     1    -   Parameters  —  **Parameters** are the numerical values learned during training or later weight updates. They encode patterns,
+  21     1   yes  Invocation context  —  **Invocation context** is the working input supplied for one model call: instructions, messages, selected reco
+  23     1    -   Durable state  —  **Durable state** is data retained outside the model for later use: account settings, source events, workflow 
+  31     1    -   Provenance  —  **Provenance** records where a value came from. **Effective time** records when it is meant to apply. A **tena
+  31     1    -   Effective time  —  **Provenance** records where a value came from. **Effective time** records when it is meant to apply. A **tena
+  31     1   yes  tenant  —  **Provenance** records where a value came from. **Effective time** records when it is meant to apply. A **tena
+  33     1   yes  derived search index  —  A **derived search index** is a searchable copy built from source records. It can lag behind the authoritative
+  45     1    -   `support-call`  —  | Invocation ID | `support-call` |
+  45     1    -   Invocation ID  —  | Invocation ID | `support-call` |
+  46     1    -   `customer-scope`  —  | Authorized scope reference | `customer-scope` |
+  47     1    -   `approved-channel-change`  —  | Source event reference | `approved-channel-change` |
+  48     1    -   `current`  —  | Committed preference version | `current`: in-app |
+  49     2    -   `superseded`  —  | Selected preference version | `superseded`: email |
+  70     2    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.01-the-myt
+  70     2    -   SQLite  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.01-the-myt
+  72     1    -   immediately effective preferences only  —  This example handles **immediately effective preferences only**. It stores a single current row per tenant and
+  74     1    -   `scope`  —  Here, `scope` contains the trusted tenant and user supplied by the test application. `source_event` identifies
+  74     1    -   `source_event`  —  Here, `scope` contains the trusted tenant and user supplied by the test application. `source_event` identifies
+  74     1    -   `version`  —  Here, `scope` contains the trusted tenant and user supplied by the test application. `source_event` identifies
+  89     2    -   the example  —  That proves local persistence, scoped selection, revision, and deletion in this store. The scope object stands
+  95     1    -   Define  —  For a hypothetical evaluation, let the retained preference be in-app. The current request says, “Use email for
+ 103     1    -   Email  —  “Email is annoying today” is an event. It may support a proposed preference, but it is not automatically an ap
+ 107     1    -   Orogat  —  [Orogat and Mansour's work on governed evolving memory](https://arxiv.org/abs/2605.26252) frames correctness a
+ 107     1    -   Mansour  —  [Orogat and Mansour's work on governed evolving memory](https://arxiv.org/abs/2605.26252) frames correctness a
+ 113     1    -   Trace each remembered value  —  1. **Trace each remembered value.** Link the invocation to its source event, committed version, selected versi
+ 116     1    -   Require an explicit promotion rule  —  4. **Require an explicit promotion rule.** Keep observations and summaries from silently becoming authoritativ

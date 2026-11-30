@@ -1,0 +1,23 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   the slide  —  The slide has two bars. One extraction method costs two cents per document; the other costs a tenth of a cent.
+  10     1    -   LLMs  —  That slide is invented, but I have watched versions of that argument go both ways: "large language models (LLM
+  10     1    -   Both  —  That slide is invented, but I have watched versions of that argument go both ways: "large language models (LLM
+  14     1    -   accepted assertion  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
+  14     5    -   NER  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
+  14     4   yes  LLM  —  My argument: the unit of cost is an **accepted assertion**, one extracted fact that survived validation and re
+  18     1    -   Information extraction  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
+  18     1    -   Named entity recognition (NER)  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
+  18     1   yes  Acme Corp  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
+  18     1   yes  Rotterdam  —  **Information extraction** turns unstructured text into structured records an application can query or put in 
+  20     1    -   supplies  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
+  20     1   yes  used to  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
+  20     3    -   Acme  —  A lot of real extraction work asks for more than that. Is this "Acme" the same company as the one in last mont
+  22     1    -   assertion contract  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
+  22     1    -   assertion  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
+  22     1    -   Globex  —  I call the answer to those questions the **assertion contract**: the exact output a method must produce for a 
+  53     1   yes  horizon  —  The **horizon** is the period the decision has to pay for: how many documents and how many schema or distribut
+  55     1    -   `c`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.06-ner-vs-llm-
+  55     1    -   `h`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.06-ner-vs-llm-
+  68     2    -   `TotalCost`  —  `TotalCost` adds development, annotation, inference, review, error recovery, and the cost of absorbing each ch
+  72     2    -   `Rank`  —  - `Rank` refuses to compare a span-only NER tagger with the relation extractors. Different contracts return an
+  96     1    -   State the horizon  —  3. **State the horizon.** Every cost estimate names its document volume and expected number of schema or distr

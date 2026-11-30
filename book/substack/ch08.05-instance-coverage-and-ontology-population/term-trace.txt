@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+  13     1    -   knowledge graph  —  A **knowledge graph** stores entities as nodes and relationships as edges, so a query can follow connections. 
+  19     1    -   ontology  —  An **ontology** defines the classes of things a graph can contain, such as Student and Assignment, and the rel
+  19     1   yes  instance  —  An **ontology** defines the classes of things a graph can contain, such as Student and Assignment, and the rel
+  19     4    -   Student  —  An **ontology** defines the classes of things a graph can contain, such as Student and Assignment, and the rel
+  19     2    -   Assignment  —  An **ontology** defines the classes of things a graph can contain, such as Student and Assignment, and the rel
+  21     1    -   allowed  —  Designing that model and populating it are separate jobs. A whiteboard can show a perfect path from Student to
+  21     1    -   exists  —  Designing that model and populating it are separate jobs. A whiteboard can show a perfect path from Student to
+  31     1   yes  competency question  —  A **competency question** is a question the graph is intended to answer. “What homework is due for this studen
+  48     3    -   `CourseOffering`  —  For the homework question, call the classroom concept a `CourseOffering`: a particular course taught in a part
+  50     1    -   in → CourseOffering → has  —  `Student → enrolled_in → CourseOffering → has_assignment → Assignment → due_at → Timestamp`
+  50     1    -   `Student → enrolled_in → CourseOffering → has_assignment → Assignment → due_at → Timestamp`  —  `Student → enrolled_in → CourseOffering → has_assignment → Assignment → due_at → Timestamp`
+  50     1    -   Timestamp  —  `Student → enrolled_in → CourseOffering → has_assignment → Assignment → due_at → Timestamp`
+  52     2    -   `enrolled_in`  —  A million Student nodes cannot compensate for a missing `enrolled_in` relationship. Population monitoring shou
+  54     2    -   `PathCoverage`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.05-instance-coverag
+  70     1    -   `src`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     1    -   `s`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     1    -   `offerings`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     1    -   `order`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     1    -   `r`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     1    -   `active`  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  70     3    -   IDs  —  Here, `src` holds enrollments, `s` is the scope, and `offerings` records each student's valid offerings. `orde
+  72     1    -   `go run .`  —  Run `go run .` in that folder to see the report: scope, eligible student nodes, paths reaching a due date, and
+  78     1    -   ingestion contract  —  An **ingestion contract** records how source data becomes maintained graph data. For the derived enrollment re
+  87     1    -   provenance  —  Each derived edge must retain the enrollment records and rule version that produced it. That is its **provenan
+  95     1    -   Hydration  —  Population coverage measures the graph against its declared sources and questions. **Hydration** is request-ti
+ 103     1   yes  gold set  —  I would run source reconciliation and required-path checks after population, and use a fixed **gold set**—case
+ 113     1    -   Measure population and hydration separately  —  5. **Measure population and hydration separately.** Locate the failing boundary before choosing a fix.

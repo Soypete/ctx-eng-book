@@ -1,0 +1,23 @@
+flowchart LR
+ V[vendor:acme-industrial]:::source
+ P[product:bolt-17]:::source
+ V -. "supplies (flat edge)" .-> P
+ A[supply-agreement:981]:::focus
+ A -- supplier --> V
+ A -- product --> P
+ A -- region --> R[region:east]:::neutral
+ A -- effective --> T["Jan 1 – Jul 1, 2026"]:::neutral
+ A -- source --> C[contract:44]:::ok
+ Q[Order: bolt-17, west, Dec 2026]:::system --> K{Active agreement for this region and date?}:::system
+ K -- no --> X[Refuse or escalate]:::denied
+ A --> K
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

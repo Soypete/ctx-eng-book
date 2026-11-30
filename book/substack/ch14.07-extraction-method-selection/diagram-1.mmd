@@ -1,0 +1,30 @@
+flowchart TD
+    S[contract document] --> R{route by assertion type<br/>and consequence}
+    R -->|structured field| D[parser]
+    R -->|stable pattern| U[rules]
+    R -->|repeated labels| M[trained model]
+    R -->|ambiguous language| L[LLM proposal]
+    R -->|consequence too high| H[human review]
+    D --> V[shared validation:<br/>label, span, versions]
+    U --> V
+    M --> V
+    L --> V
+    H --> V
+    V -->|valid and grounded| P[promoted, with route recorded]
+    V -->|invalid or ungrounded| Q[rejected or escalated]
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class S neutral;
+class R focus;
+class D,U,M,V system;
+class L model;
+class H neutral;
+class P ok;
+class Q denied;

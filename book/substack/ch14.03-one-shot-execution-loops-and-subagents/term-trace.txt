@@ -1,0 +1,19 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   `undefined: parseConfig`  —  The coding agent hits a compiler error: `undefined: parseConfig`. It edits the file and builds again. Same err
+  10     1    -   agent  —  This is an invented run, but you have probably watched one like it. An **agent** here means a model that propo
+  28     1    -   Expected step executions  —  **Expected step executions** is how many times a step really runs per task, taken from traces, not from the ha
+  28     1   yes  Recovery cost  —  **Expected step executions** is how many times a step really runs per task, taken from traces, not from the ha
+  28     1   yes  Human review cost  —  **Expected step executions** is how many times a step really runs per task, taken from traces, not from the ha
+  40     3    -   the loop  —  The agent in the opening was not doing that. Its third attempt was paying for the same observation as its seco
+  46     1    -   `attempt`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.03-one-shot-ex
+  46     2    -   `Observation`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.03-one-shot-ex
+  69     1    -   parent  —  The other way to spend more calls is to fan out. A **parent** agent splits the task and hands pieces to **work
+  69     1   yes  workers  —  The other way to spend more calls is to fan out. A **parent** agent splits the task and hands pieces to **work
+  73     1   yes  provenance  —  Once you delegate, the context you pass is an interface. The parent should hand each worker only its slice of 
+  75     2    -   `Merge`  —  Then the parent owns reconciliation. A worker's fluent paragraph is not a merge rule. A supervisor that just a
+  75     1    -   MIT  —  Then the parent owns reconciliation. A worker's fluent paragraph is not a merge rule. A supervisor that just a
+  75     1    -   GPL  —  Then the parent owns reconciliation. A worker's fluent paragraph is not a merge rule. A supervisor that just a
+  75     1    -   the example  —  Then the parent owns reconciliation. A worker's fluent paragraph is not a merge rule. A supervisor that just a
+  77     1    -   attenuation  —  Budget the whole tree, not just the parent: maximum depth, fan-out, tokens, tools, time, and external effects.
+  93     1    -   Budget the whole delegation tree  —  5. **Budget the whole delegation tree.** Cap depth, fan-out, tokens, tools, time, and effects, and attenuate a
+  96     1    -   API  —  Fewer calls are better when they keep the same reliability. Extra calls are worth it only when you can show th

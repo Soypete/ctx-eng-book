@@ -1,0 +1,22 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   Something  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
+   8     1    -   Both  —  The logs say the assistant found the right answer. The customer saw a spinner, then "Something went wrong." Bo
+  10     1    -   Where  —  Here is the invented version I keep running into. A support assistant answers "Where is my order?" by pulling 
+  18     1   yes  Retrieval  —  **Retrieval** is the step that fetches evidence for the model from your own systems: a database query, a searc
+  18     1   yes  tool  —  **Retrieval** is the step that fetches evidence for the model from your own systems: a database query, a searc
+  20     1   yes  critical path  —  The obvious way to budget latency is to add up every component. That is wrong in both directions. Independent 
+  24     1    -   dependency  —  Then give each **dependency**, every retrieval or tool call the request waits on, a deadline and decide, befor
+  26     1    -   Required  —  - **Required**: no safe answer without it. Fail closed: stop and say so rather than guess.
+  27     1    -   Optional  —  - **Optional**: useful but not necessary. Omit it, and record that you omitted it and why.
+  28     1    -   Deferrable  —  - **Deferrable**: nice to have later. Run it after the response, off the critical path.
+  46     1    -   candidates  —  Filtering after ranking can reveal that forbidden results exist: through result counts, gaps in scores, ranks 
+  46     1    -   retrieval boundary  —  Filtering after ranking can reveal that forbidden results exist: through result counts, gaps in scores, ranks 
+  48     2    -   `CacheKey`  —  That makes authorization part of your latency budget and part of your cache key. In the example, `CacheKey` in
+  48     2    -   the example  —  That makes authorization part of your latency budget and part of your cache key. In the example, `CacheKey` in
+  54     1    -   `top_k`  —  Two common knobs don't settle anything by themselves. Smaller chunks do not always improve precision. And `top
+  58     1    -   API  —  A tool call can spend API credits, database capacity, bandwidth, model tokens, and a human's attention. Its ex
+  73     2    -   `Assemble`  —  The companion example runs independent sources concurrently, each under its own deadline nested inside the req
+  73     1    -   the companion  —  The companion example runs independent sources concurrently, each under its own deadline nested inside the req
+  89     1   yes  Provenance  —  **Provenance** is the record of where context came from. Here it includes what was left out. The answer can sa
+  98     1    -   Authorize before you rank  —  4. **Authorize before you rank.** Pass caller, tenant, and policy version into retrieval, and include them in 
+  99     1    -   Tune retrieval against judged tasks  —  5. **Tune retrieval against judged tasks.** Change chunking, filters, candidate count, or reranking only when 

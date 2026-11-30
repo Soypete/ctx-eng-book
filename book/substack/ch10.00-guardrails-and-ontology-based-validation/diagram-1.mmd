@@ -1,0 +1,22 @@
+flowchart TD
+ P[Model proposal]:::model --> S{Schema valid?}:::system
+ S -- invalid --> R[Reject with reason]:::denied
+ S -- valid --> E{Report resolved?}:::system
+ E -- unknown --> Q[Ask to clarify]:::neutral
+ E -- resolved --> A{Policy allows?}:::system
+ A -- no --> R
+ A -- needs approval --> H[Human review]:::neutral
+ A -- yes --> C{Re-check at commit}:::focus
+ C -- revoked or stale --> R
+ C -- still allowed --> X[Pay once]:::ok
+ X --> V[Verify ledger + audit]:::ok
+ V -- mismatch --> H
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

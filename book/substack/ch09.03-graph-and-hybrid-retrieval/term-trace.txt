@@ -1,0 +1,46 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   Which  —  Ask an assistant backed by vector search, "Which services depend on the payments database?" and watch what com
+   8     2    -   FAQ  —  Ask an assistant backed by vector search, "Which services depend on the payments database?" and watch what com
+  10     1    -   sound like  —  The answer is a set of paths. `checkout` depends on `payment-api`, which depends on `payments-db`. `refunds` d
+  10     2    -   `checkout`  —  The answer is a set of paths. `checkout` depends on `payment-api`, which depends on `payments-db`. `refunds` d
+  10     1    -   `payment-api`  —  The answer is a set of paths. `checkout` depends on `payment-api`, which depends on `payments-db`. `refunds` d
+  10     3    -   `payments-db`  —  The answer is a set of paths. `checkout` depends on `payment-api`, which depends on `payments-db`. `refunds` d
+  10     1    -   `refunds`  —  The answer is a set of paths. `checkout` depends on `payment-api`, which depends on `payments-db`. `refunds` d
+  18     1   yes  retriever  —  A **retriever** is the code that finds candidate context for a question. A **candidate** is something that mig
+  18     1    -   candidate  —  A **retriever** is the code that finds candidate context for a question. A **candidate** is something that mig
+  20     1   yes  Lexical search  —  - **Lexical search** (BM25 is the classic scoring function) matches the words in the question. It is good at i
+  20     2   yes  BM25  —  - **Lexical search** (BM25 is the classic scoring function) matches the words in the question. It is good at i
+  21     1    -   Dense search  —  - **Dense search**, also called vector or semantic search, compares learned numeric representations of meaning
+  22     1    -   Graph retrieval  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  22     1    -   graph  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  22     1   yes  nodes  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  22     1    -   edges  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  22     1    -   traversal  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  22     3    -   `depends_on`  —  - **Graph retrieval** starts from a known thing and follows explicit, typed relationships. In a **graph**, thi
+  30     1    -   entity resolution  —  First, the question has to resolve to the right node. "The payments database" has to become `payments-db`, not
+  30     1    -   `payments-db-replica`  —  First, the question has to resolve to the right node. "The payments database" has to become `payments-db`, not
+  32     4    -   mentions  —  Second, follow only the edge types the question needs. An incident write-up that *mentions* the database is co
+  34     1    -   Occurred  —  Third, an edge encodes only what it says. "Occurred after" is not "caused by." A permission path in the graph 
+  36     1    -   provenance  —  Fourth, bound the walk. Limit depth, relation types, time validity, and cost, and check authorization as you g
+  40     1   yes  Hybrid retrieval  —  **Hybrid retrieval** means using more than one retriever for a question. The lazy version runs lexical, dense,
+  40     1    -   SQL  —  **Hybrid retrieval** means using more than one retriever for a question. The lazy version runs lexical, dense,
+  48     1   yes  Reciprocal Rank Fusion (RRF)  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1   yes  reranker  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1    -   `1 / (k + rank)`  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     2    -   `k`  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1   yes  Reciprocal Rank Fusion  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     3   yes  RRF  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1    -   Cormack  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1    -   Clarke  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  48     1    -   SIGIR  —  When you do merge ranked lists, **Reciprocal Rank Fusion (RRF)** is a good baseline. Each list contributes `1 
+  69     1   yes  `cur`  —  `cur` is the node being expanded, `seen` prevents loops, `next` collects the following hop, `rels` is the allo
+  69     1    -   `seen`  —  `cur` is the node being expanded, `seen` prevents loops, `next` collects the following hop, `rels` is the allo
+  69     1    -   `next`  —  `cur` is the node being expanded, `seen` prevents loops, `next` collects the following hop, `rels` is the allo
+  69     1   yes  `rels`  —  `cur` is the node being expanded, `seen` prevents loops, `next` collects the following hop, `rels` is the allo
+  69     1   yes  `can`  —  `cur` is the node being expanded, `seen` prevents loops, `next` collects the following hop, `rels` is the allo
+  73     1    -   the example  —  The example also shows why the plan matters more than the merge. Fuse all three lists for this relationship qu
+  77     1    -   lineage  —  When candidates merge, deduplicate by canonical ID, the one stable identifier for a source document or entity,
+  79     1    -   ablation  —  Lineage is also how you find out whether the graph earns its keep. Run an **ablation**: the same evaluation qu
+  81     1    -   the pipeline  —  When the graph route misses, classify the miss before tuning anything. The edge may never have been extracted,
+  87     1    -   Authorize during candidate generation  —  3. **Authorize during candidate generation.** Assert that a restricted node never appears in any ranked list, 
+  88     1    -   Fuse ranks, not raw scores  —  4. **Fuse ranks, not raw scores.** Start with RRF as a baseline and treat `k` as configuration you evaluate.

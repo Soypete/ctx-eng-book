@@ -1,0 +1,25 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   Policy  —  A customer asks the support assistant whether she can still return a jacket she bought 50 days ago. The assist
+  12     4    -   UNIX  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where context means everyt
+  16     1    -   pipeline  —  A **pipeline** here is the code that gets context from sources to the model: retrieve, validate, rank, assembl
+  16     1    -   stage  —  A **pipeline** here is the code that gets context from sources to the model: retrieve, validate, rank, assembl
+  16     1    -   boundary  —  A **pipeline** here is the code that gets context from sources to the model: retrieve, validate, rank, assembl
+  18     1    -   `grep`  —  UNIX pipes compose byte streams, and that works because `grep` doesn't need to know who is allowed to read a l
+  20     1    -   provenance  —  - **Where it came from and under whose authority.** Which source, which owner, which version. This trail is ca
+  21     1    -   What it is  —  - **What it is.** Its type, its identifiers, and the version of the schema it was written in.
+  22     1   yes  purpose  —  - **Who may use it, and for what.** The actor, the **purpose** (refund lookup, not marketing), and the authori
+  23     1    -   Whether it is still good  —  - **Whether it is still good.** When it took effect, when it expires, and whether the stage that produced it s
+  25     1    -   the pipeline  —  Turn the item into a paragraph and all four go with it. The model may still read "expired yesterday" if you wr
+  29     1   yes  envelope  —  An **envelope** is a small, versioned wrapper that carries that boundary metadata beside the payload. Here is 
+  51     1    -   `context-item/v1`  —  The envelope is a contract at each handoff. It does not have to be one universal format that every stage in yo
+  73     2    -   `ErrExpired`  —  The tests make the point in both directions. The prose pipeline calls the model once and answers "60 days," an
+  77     1   yes  Everything  —  ## "Everything is a file" is an analogy
+  79     1    -   `open()`  —  The other UNIX idea people reach for is the file: give every context source a path and an `open()`, and the mo
+  81     2    -   `open(query)`  —  But a SQL snapshot, a semantic search, a graph traversal, and an event subscription behave differently. They d
+  81     1    -   SQL  —  But a SQL snapshot, a semantic search, a graph traversal, and an event subscription behave differently. They d
+  83     2    -   `lookup`  —  So I share the envelope and the same rules for errors, deadlines, and cancellation, and keep the operations ty
+  83     2    -   `search`  —  So I share the envelope and the same rules for errors, deadlines, and cancellation, and keep the operations ty
+  83     2    -   `traverse`  —  So I share the envelope and the same rules for errors, deadlines, and cancellation, and keep the operations ty
+  83     2    -   `subscribe`  —  So I share the envelope and the same rules for errors, deadlines, and cancellation, and keep the operations ty
+  87     1   yes  Progressive disclosure  —  - **Progressive disclosure** means letting a workflow read a short summary of a domain before it loads full do
+  88     1    -   Mounted context  —  - **Mounted context** treats a task's eligible sources like filesystems mounted for that task. It's a good men

@@ -1,43 +1,51 @@
-## Editor Review — ch05.03-tool-selection-routing-validation/draft.md
+## Editor Review — ch05.03-tool-selection-routing-validation/post.md (Post mode)
 
 ### Verdict
 
-**ship to Phase 1 persona review** — not a publication-ready or Phase 2 approval. Reviewed 2026-11-29 after the fixes below.
+**ship** — Phase 3 rerun on the Astra rewrite, 2026-11-29. Two minor cohesion findings were fixed in place (below); no open cohesion, argument, or evidence findings.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py`; the raw candidate list is in `term-trace.txt`. The table below is the manual concept review. Opening scenes use ordinary language; formal technical definitions are supplied before operational use. Code identifiers are explained with their example.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`; raw candidates are in `term-trace.txt`. Manual review below. Line numbers refer to `post.md`.
 
-| term | first technical introduction | explanation | status |
+| term | first use | explained at | status |
 |---|---|---|---|
-| tool | L12 | L12: In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Tool Needs Before an Agent Can Call It,” the boundary was an individual tool. A **tool** is an application operat | explained at introduction |
-| agent | L18 | L18: An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** is the application code that controls what actually executes. **Routing** is the decision about which operation | explained at introduction |
-| host | L18 | L18: An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** is the application code that controls what actually executes. **Routing** is the decision about which operation | explained at introduction |
-| routing | L18 | L18: An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** is the application code that controls what actually executes. **Routing** is the decision about which operation | explained at introduction |
-| state machine | L22 | L22: I want a **state machine** here: named states with allowed transitions enforced by software. That can be a small switch statement. It does not require a new orchestration platform or a diagram with enough boxes to qualif | explained at introduction |
-| terminal state | L32 | L32: A terminal state ends automatic execution for this workflow. | explained at introduction |
-| idempotency key | L34 | L34: An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect. Its behavior depends on the receiving service's contract. The host should retain the key with the approved ope | explained at introduction |
-| provenance | L74 | L74: Each transition should receive the fields it needs: the resolved recipient, approved amount, operation identity, or authoritative receipt. **Provenance** is the record of where a value came from. Preserve that record so  | explained at introduction |
-| companion example | L46 | L46: The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.03-tool-selection-routing-validation) starts after identity, amount, and permission have been checked. It uses fake transfer | explained at introduction |
+| tool | L13 | L13 ("an application operation the model can propose calling") | explained at introduction |
+| agent | L19 | L19 | explained at introduction |
+| host | L19 | L19 ("the application code that controls what actually executes") | explained at introduction |
+| routing | L19 | L19 | explained at introduction |
+| state machine | L23 | L23 | explained at introduction |
+| idempotency key / operation key | L33 / L42 | L33, now names the "operation key" alias | fixed (was two names for one thing) |
+| reconciliation | L35 | L35 | explained at introduction |
+| terminal state | L37 | L37 | explained at introduction |
+| attempt / recovery budget | L37 / L44 | L37, now introduced before the table uses it | fixed (was used before explained) |
+| state names (`ready_to_transfer`, `transfer_unknown`, `reconciliation_required`, `notification_pending`, `notification_failed`, `completed`, `denied`) | L42–47 | the table rows themselves, plus L49 for the two terminal failure states | explained in context |
+| companion example, `w`, `advance` | L61, L63 | L61–63 | explained at introduction |
+| checkpoint | L89 | L89 | explained at introduction |
+| provenance | L95 | L95 | explained at introduction |
 
-### Findings (ordered by severity)
+Introduction order: tool → agent/host/routing → state machine → idempotency (operation) key → reconciliation → terminal state + attempt budget → transition table → diagram → code → checkpoint → provenance → guidelines.
 
-1. [argument, resolved] A diagram with bounded reconciliation needs a matching code limit. Added an unknown-transfer attempt budget and a test that routes exhausted attempts to reconciliation_required. Notification failures remain a separate retry path.
-2. [cohesion, resolved] Added a plain explanation of terminal states before the guidelines depend on them.
-3. [evidence] Transfer and notification fixtures prove routing properties only. The draft explicitly excludes durable recovery, real payment integrations, and atomic cross-service commits; retain these limits in Phase 2.
+### Findings (most severe first)
+
+1. [cohesion, fixed] L33/L42: the post defined "idempotency key" and then used "operation key" in the table, code prose, and checkpoint section. L33 now says the key is called the operation key from there on.
+2. [cohesion, fixed] L44/L46: the table's "recovery budget" / "notification budget" arrived before any budget was mentioned (L81). L37 now introduces "a fixed attempt budget for each recovery path" before the table.
+3. [evidence, note] L89–97: checkpoints, atomic claims/version checks, key retention, and audit-record fields go beyond the module's prose. They are worded as the author's production requirements ("I would require…", "not properties the in-memory example demonstrates"), add no numbers or citations, and follow from the module's "recovery deterministic" and provenance requirements. Acceptable; keep the framing if edited.
 
 ### Evidence and neighbor check
 
-Checked module and outline: identity, approval, typed transitions, idempotency, unknown outcomes, notification separation, and explicit completion. No benchmark figures or prospective safety-paper results are introduced.
+- Module support: idempotency key on transfer, timeout ≠ failure, message failure must not roll back or repeat a committed transfer, terminal states in software (`completed`, `denied`, …), attempts bounded by tool and error class, identity/scope before authorization, provenance, credentials outside the prompt. All present in the module.
+- No numbers, benchmarks, or citations in the post; the failure is explicitly invented.
+- Bridges: opens from the published ch05.02 post ("5 Tests Every Tool Needs Before an Agent Can Call It"), ends pointing to ch05.04 (traces and frequent sequences as a design hypothesis), which matches the ch05.04 draft.
+- Code: 13-line excerpt matches `book/examples/ch05.03-tool-selection-routing-validation/main.go` verbatim; gofmt clean, `go vet .`, `go test .`, `go run .` pass (a `go.mod` was added so the post's `go run .` / `go test .` instructions work).
 
-Picks up the author-confirmed ch05.02 title and individual-tool tests, then moves to sequence recovery. Ends at ch05.04 trace analysis.
+### What's working
 
-### What’s working
+- One argument held from hook to close: recovery is a workflow-state decision, not a prompt.
+- The transition table plus the diagram caption make the "no route back to transfer" property concrete.
+- Honest scope limits on the example (in memory, fake services, no notification dedup).
+- Six imperative, testable guidelines, each traceable to a section.
 
-- One argument, an explicitly invented failure, short paragraphs, an executable excerpt, and six testable guidelines.
-- No dependence on book chapter references or internal curriculum names. No fabricated experience, publication ID, or Substack scheduling claim.
-- Sources and code links are absolute; raw GitHub images target future repository paths and remain local until a separately authorized push.
+### Next step
 
-### Recommended next step
-
-Independent full-stack, AI, and data-engineer persona reviews. Leave Miriah’s notes empty for author annotation; do not run the final rewrite during Phase 1.
+Mark `ready`; Miriah schedules it on Substack.

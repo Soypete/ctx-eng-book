@@ -1,17 +1,19 @@
 line  uses  def?  term  —  first-use context
-  14     1    -   `memory`  —  The storage product does not answer those questions for you. A table named `memory` is especially unhelpful. I
-  18     1   yes  principal  —  A **principal** is the authenticated person or service acting in the system. **User state** is retained inform
-  18     1    -   User state  —  A **principal** is the authenticated person or service acting in the system. **User state** is retained inform
-  20     1    -   Session state  —  **Session state** supports a bounded interaction: selected tabs, recent messages, partial forms, and temporary
-  22     1    -   Workflow state  —  **Workflow state** records the progress of one execution: validated inputs, approvals, attempted operations, c
-  22     1   yes  checkpoint  —  **Workflow state** records the progress of one execution: validated inputs, approvals, attempted operations, c
-  30     1    -   Long  —  “Long-term” is a retention horizon, not another owner. A preference and a submission receipt can both persist
-  36     1    -   promotion  —  Call that a **promotion**: a named operation that moves an observation into a representation with different au
-  48     1   yes  Idempotency  —  A workflow should have a stable execution ID. Its state should name the approved report version, operation ide
-  50     1    -   `submitting`  —  If a process crashes after submission but before saving the receipt, local state may still say `submitting`. R
-  52     1   yes  Compare-and-set  —  A different failure happens when two workers read the same checkpoint and both try to advance it. **Compare-an
-  54     1    -   the host  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.03-user-sessio
-  69     1    -   IDs  —  The tests expire a session and verify that its workflow receipt remains. They also reject a stale worker, a ch
-  71     1    -   the example  —  This store is in memory, so the example does not prove crash durability. Its mutex, a lock that admits one upd
-  86     1    -   Make promotions explicit  —  2. **Make promotions explicit.** Test that “this answer” does not become an enduring user preference without t
-  89     1    -   Enforce atomic versioned transitions  —  5. **Enforce atomic versioned transitions.** Reject stale workers and transitions out of completed states.
+  17     1   yes  principal  —  A **principal** is the authenticated person or service acting in the system. A **tenant** is the active organi
+  17     1   yes  tenant  —  A **principal** is the authenticated person or service acting in the system. A **tenant** is the active organi
+  19     1    -   User state  —  **User state** is retained information associated with that principal: preferences, consent, account settings.
+  21     1    -   Session state  —  **Session state** supports a bounded interaction: recent messages, selected records, partial forms. Its contra
+  23     1    -   Workflow state  —  **Workflow state** records one execution's progress: validated inputs, approvals, attempted operations, confir
+  23     1   yes  checkpoint  —  **Workflow state** records one execution's progress: validated inputs, approvals, attempted operations, confir
+  31     1    -   Long  —  “Long-term” is a retention horizon, not another owner. A preference and a receipt can both persist while havin
+  37     1    -   Saving  —  Suppose the user says, “Keep this answer short.” Saving “always use short answers” would change both the instr
+  39     1   yes  promotion  —  A **promotion** is a named operation that gives an observation different authority or persistence. The applica
+  58     1    -   operation identity  —  A workflow needs a stable execution ID, the approved report version, and an **operation identity**, such as an
+  58     1    -   Idempotency  —  A workflow needs a stable execution ID, the approved report version, and an **operation identity**, such as an
+  60     1    -   Compare-and-set  —  The checkpoint also needs concurrency control. **Compare-and-set** accepts an update only when the stored vers
+  66     2    -   `submitting`  —  1. A and B read the same approved checkpoint. Both try to change it to `submitting`, retaining the approved re
+  68     1    -   `submitted`  —  3. The remote service confirms submission. A saves the authoritative receipt and moves to `submitted`. If A cr
+  74     1   yes  `expected`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.03-user-sessio
+  74     1    -   `allowed`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch06.03-user-sessio
+ 104     1    -   Require an explicit promotion rule  —  2. **Require an explicit promotion rule.** Preserve the source and effective time; test that “this answer” nev
+ 107     1    -   Enforce atomic versioned transitions  —  5. **Enforce atomic versioned transitions.** Reject stale updates and reopening completed workflows; verify re

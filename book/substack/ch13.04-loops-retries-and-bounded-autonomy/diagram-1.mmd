@@ -1,0 +1,24 @@
+flowchart TD
+  M[Model proposes next step]:::model --> H[Harness validates and runs it]:::system
+  H --> C{Classify observed outcome}:::focus
+  C -->|transient, safe to repeat| T[Retry with backoff and jitter, within limit]:::system
+  T --> M
+  C -->|denied| A[Stop or request approval]:::denied
+  C -->|ambiguous side effect| E[Reconcile before any retry]:::denied
+  C -->|known permanent| F[Terminal failure]:::denied
+  C -->|success or invalid| P{New required outcome filled?}:::system
+  P -->|all required filled| D[Completed]:::ok
+  P -->|yes, more needed| M
+  P -->|no, window exhausted| N[No-progress exit]:::denied
+  P -->|no, window remains| M
+  B[Step limit and budget checked every turn]:::neutral -.-> M
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

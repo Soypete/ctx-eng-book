@@ -1,0 +1,28 @@
+flowchart LR
+  T[Task request] --> PL[Task plan v3:<br/>required items]
+  POL[Policy:<br/>allowed items] --> G{Policy gate}
+  S[(Order store)] --> G
+  G -->|allowed| PR[Project to<br/>task plan]
+  G -->|not allowed| U[Unauthorized:<br/>blocked + counted<br/>as incident]
+  PL --> PR
+  PR --> C[Context:<br/>necessary and authorized]
+  C --> M[Model]
+  C --> E[Score precision<br/>and coverage]
+  PL --> E
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class T neutral;
+class PL,POL,G system;
+class S source;
+class PR focus;
+class U denied;
+class C ok;
+class M model;
+class E neutral;

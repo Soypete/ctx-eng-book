@@ -1,0 +1,27 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `env`  —  An agent is asked why last night's ticket sync failed. It has a shell in its working directory, so it does wha
+   8     4    -   API  —  An agent is asked why last night's ticket sync failed. It has a shell in its working directory, so it does wha
+  12     2    -   UNIX  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where context means everyt
+  12     1    -   the series  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where context means everyt
+  16     1    -   agent  —  An **agent** here is a model that proposes tool calls, such as "list open tickets," in a loop. The **host** is
+  16     1   yes  host  —  An **agent** here is a model that proposes tool calls, such as "list open tickets," in a loop. The **host** is
+  16     1   yes  task workspace  —  An **agent** here is a model that proposes tool calls, such as "list open tickets," in a loop. The **host** is
+  16     2    -   the host  —  An **agent** here is a model that proposes tool calls, such as "list open tickets," in a loop. The **host** is
+  30     1    -   `/secrets`  —  Notice what is missing. There is no `/secrets`. Everything in this tree should be safe for the model to read, 
+  36     1   yes  mount manifest  —  The host creates the workspace from an authenticated task, not from whatever the model asks for. That means an
+  36     1    -   policy version  —  The host creates the workspace from an authenticated task, not from whatever the model asks for. That means an
+  42     1   yes  executor  —  Here is the core move. The **executor** is the process that actually performs a tool call. The model never nee
+  42     1    -   handle  —  Here is the core move. The **executor** is the process that actually performs a tool call. The model never nee
+  42     1    -   lease  —  Here is the core move. The **executor** is the process that actually performs a tool call. The model never nee
+  42     1   yes  broker  —  Here is the core move. The **executor** is the process that actually performs a tool call. The model never nee
+  42     1    -   `h_5e11cc...`  —  Here is the core move. The **executor** is the process that actually performs a tool call. The model never nee
+  54     2    -   `Invoke`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.04-task-worksp
+  71     1    -   `scratch/`  —  The tests walk every file in the workspace and every audit event and fail if the token value shows up anywhere
+  73     1    -   the example  —  The example is small on purpose. The broker runs in the same process, so it shows the contract, not the contai
+  79     1   yes  Promotion  —  **Promotion** means copying an output out of the workspace into somewhere durable. Promote only the outputs th
+  79     1    -   `debug-dump.txt`  —  **Promotion** means copying an output out of the workspace into somewhere durable. Promote only the outputs th
+  79     1    -   `output/`  —  **Promotion** means copying an output out of the workspace into somewhere durable. Promote only the outputs th
+  81     1    -   `rm -rf`  —  Cleanup code is dangerous code. It must not follow symbolic links or delete paths outside the validated worksp
+  85     1    -   File  —  One honest limit: UNIX read, write, and execute bits don't map cleanly onto "may retrieve," "may call this too
+  90     1    -   Pass handles, not credentials  —  2. **Pass handles, not credentials.** Bind each handle to one task and test that a copied handle is rejected.
+  93     1    -   Promote only declared outputs  —  5. **Promote only declared outputs.** Everything else in the workspace expires.

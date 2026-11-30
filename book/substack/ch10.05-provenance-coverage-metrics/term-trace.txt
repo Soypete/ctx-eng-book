@@ -1,0 +1,23 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   Has  —  This is an invented scenario, but the gap is real. "Has a source" is the check most teams run on the material 
+  10     2    -   URL  —  This is an invented scenario, but the gap is real. "Has a source" is the check most teams run on the material 
+  16     1    -   context item  —  Some vocabulary first. A **context item** is one piece of material the application puts in front of the model 
+  16     1   yes  Provenance  —  Some vocabulary first. A **context item** is one piece of material the application puts in front of the model 
+  16     1   yes  Lineage  —  Some vocabulary first. A **context item** is one piece of material the application puts in front of the model 
+  16     1    -   API  —  Some vocabulary first. A **context item** is one piece of material the application puts in front of the model 
+  23     1    -   IDs  —  - A derived summary needs its parent IDs, the version of the transformation that produced it, the policy decis
+  27     1    -   provenance contract  —  So the fix is a **provenance contract**: for each item type, the list of lineage fields it must carry. Write i
+  29     1    -   Where  —  Keep governance fields like owner, purpose, and authorization decision next to lineage, but don't merge them i
+  52     2   yes  `0/2`  —  That `0/2` is the line I care about. No blended score would have pointed me at the code that fetches graph pat
+  56     1    -   assembly manifest  —  Coverage dashboards are useful, but by the time a gap shows up there, the model already saw the item. The bett
+  58     1    -   role  —  What you do with a nonconforming item should depend on what it's for. I call that the item's **role**: backgro
+  64     1   yes  gate  —  A **gate** is a check that decides what happens next. At assembly time it decides what happens to one item. In
+  64     1    -   the example  —  A **gate** is a check that decides what happens next. At assembly time it decides what happens to one item. In
+  85     1   yes  adapter  —  Track the results by **adapter** (the code that fetches from one source) and by transformation version. When s
+  85     1    -   release gate  —  Track the results by **adapter** (the code that fetches from one source) and by transformation version. When s
+  93     1    -   claim-support coverage  —  The closest thing to "is the answer supported?" is a separate metric: **claim-support coverage**, the share of
+ 114     1    -   Don't require confidence everywhere  —  3. **Don't require confidence everywhere.** Require it only on items that represent uncertainty.
+ 116     1    -   Alert by consequence  —  5. **Alert by consequence.** Degrade optional background; block any action whose lineage or policy decision is
+ 117     1    -   Measure claim support separately,  —  6. **Measure claim support separately,** with reviewed evidence paths, and never report provenance coverage as
+ 118     1    -   Test deletion propagation  —  7. **Test deletion propagation.** Delete a parent and assert that every derived item goes with it.
+ 120     1   yes  agent  —  Provenance coverage makes traceability something you can measure and gate on. That's all it does, and that's e

@@ -1,22 +1,35 @@
 line  uses  def?  term  —  first-use context
-  12     1    -   tool  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
-  12     1    -   Tests Every Tool Needs Before  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
-  12     1    -   Agent Can Call It  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
-  18     1   yes  agent  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
-  18     1   yes  host  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
-  18     1   yes  Routing  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
-  22     1    -   state machine  —  I want a **state machine** here: named states with allowed transitions enforced by software. That can be a sma
-  24     1    -   clarification`, `ready  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   transfer`, `transfer  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   `needs_clarification`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   `ready_to_transfer`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   `transfer_unknown`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   `notification_pending`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  24     1    -   `completed`  —  Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`,
-  34     1    -   idempotency key  —  An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect.
-  34     2    -   the host  —  An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect.
-  48     1    -   `w`  —  The workflow holds an operation key, a confirmed receipt, and a notification-attempt count. In this excerpt, `
-  48     1   yes  `notify`  —  The workflow holds an operation key, a confirmed receipt, and a notification-attempt count. In this excerpt, `
-  68     1    -   the example  —  The example keeps state in memory to isolate routing. A real crash can erase that state, so this is not a dura
-  74     1   yes  Provenance  —  Each transition should receive the fields it needs: the resolved recipient, approved amount, operation identit
-  84     1    -   Define terminal states in code  —  1. **Define terminal states in code.** Test that completed, denied, and permanently failed workflows cannot dr
+  13     1    -   tool  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  13     1    -   Tests Every Tool Needs Before  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  13     1    -   Agent Can Call It  —  In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Too
+  19     1   yes  agent  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  19     1   yes  host  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  19     1    -   Routing  —  An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** i
+  23     1    -   state machine  —  I want a **state machine** here: named states with allowed transitions enforced by software. That can be a sma
+  25     4    -   the host  —  The host enters each state using checked evidence. A model can propose a transition, but it cannot declare a t
+  33     1    -   idempotency key  —  An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect. 
+  35     1   yes  Reconciliation  —  **Reconciliation** means resolving an uncertain outcome against the service's authoritative record. For an unk
+  37     1    -   terminal state  —  A **terminal state** ends automatic execution for this workflow. It does not necessarily mean success, or even
+  42     1    -   to  —  | `ready_to_transfer`, with approval and operation key | Execute the approved transfer | Receipt, or `transfer
+  42     1    -   `ready_to_transfer`  —  | `ready_to_transfer`, with approval and operation key | Execute the approved transfer | Receipt, or `transfer
+  42     2    -   `transfer_unknown`  —  | `ready_to_transfer`, with approval and operation key | Execute the approved transfer | Receipt, or `transfer
+  44     2   yes  `reconciliation_required`  —  | Unknown outcome, recovery budget exhausted | Stop automatic execution; require reconciliation | `reconciliat
+  45     1    -   `notification_pending`  —  | Receipt recorded, `notification_pending` | Attempt notification only | `completed`, or remain pending |
+  45     2    -   `completed`  —  | Receipt recorded, `notification_pending` | Attempt notification only | `completed`, or remain pending |
+  46     2   yes  `notification_failed`  —  | Notification budget exhausted | Stop notification recovery; retain receipt | `notification_failed` — termina
+  47     1    -   `denied`  —  | `completed`, `denied`, or another terminal state | Execute nothing further | Remain stopped |
+  55     3    -   the example  —  Notification needs its own delivery contract too. A message could arrive before its response times out. Separa
+  57     1    -   status: committed`, `receipt  —  The host should also return separate outcomes to the model. I would use fields such as `transfer_status: commi
+  57     1    -   `transfer_status: committed`  —  The host should also return separate outcomes to the model. I would use fields such as `transfer_status: commi
+  57     1    -   `receipt_reference: receipt-a`  —  The host should also return separate outcomes to the model. I would use fields such as `transfer_status: commi
+  57     1    -   `notification_status: unconfirmed`  —  The host should also return separate outcomes to the model. I would use fields such as `transfer_status: commi
+  57     1    -   After  —  The host should also return separate outcomes to the model. I would use fields such as `transfer_status: commi
+  63     1    -   `w`  —  Its workflow record, `w`, holds the operation key, receipt, state, and attempt counts. The `advance` function 
+  63     1    -   `advance`  —  Its workflow record, `w`, holds the operation key, receipt, state, and attempt counts. The `advance` function 
+  83     1    -   `go run .`  —  Run the full program with `go run .`; run its tests with `go test .` from the example directory. The tests exe
+  83     1    -   `go test .`  —  Run the full program with `go run .`; run its tests with `go test .` from the example directory. The tests exe
+  89     1   yes  checkpoint  —  The example stores state in memory. A crash can erase it. A **checkpoint** is a saved workflow record from whi
+  95     1    -   Provenance  —  **Provenance** records where a value came from. Keep the receipt's service origin with it, so recovery can dis
+ 101     1    -   Enforce terminal states before dispatch  —  1. **Enforce terminal states before dispatch.** Test that completed, denied, and exhausted workflows execute n
+ 103     1    -   Persist operation identity before dispatch  —  3. **Persist operation identity before dispatch.** Recover an unknown outcome under that identity, within the 
+ 104     1    -   Separate each effect's recovery contract  —  4. **Separate each effect's recovery contract.** Test that notification retries cannot repeat a confirmed tran

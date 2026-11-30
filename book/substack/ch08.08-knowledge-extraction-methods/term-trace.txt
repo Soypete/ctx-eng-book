@@ -1,0 +1,35 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `INC-20431`  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
+   8     1    -   INC  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
+   8     3    -   TLS  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
+  12     1    -   knowledge graph  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1   yes  Extraction  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1    -   ontology  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1    -   extraction contract  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1    -   candidates  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1    -   Your Ontology Is Not  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  12     1    -   Prompt  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
+  18     1    -   field  —  A **field** is one thing you want out of a document: a ticket ID, a date, a company name, an incident cause. F
+  20     1    -   error budget  —  So the question isn't "should we use a large language model (LLM) for extraction?" It's "what is the cheapest 
+  20     2    -   LLM  —  So the question isn't "should we use a large language model (LLM) for extraction?" It's "what is the cheapest 
+  22     1   yes  supervised tagger  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  22     3    -   NER  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  22     2   yes  OpenIE  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  22     1    -   span  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  22     1    -   `caused_by`  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  22     2    -   Acme Corp  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
+  33     1    -   Acme  —  Also keep each method's job straight. NER finds mentions and types; it doesn't tell you that "Acme" and "Acme 
+  43     1   yes  Provenance  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
+  43     1   yes  Promotion  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
+  43     1    -   quarantine  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
+  45     1    -   cascade  —  In practice that becomes a **cascade**, an ordered set of methods where each field goes to the cheapest one th
+  60     1   yes  `k`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
+  60     2    -   `c`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
+  60     1    -   `doc`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
+  60     1    -   `ok`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
+  80     1   yes  abstain  —  Run it and the ticket ID and date are accepted, the supported cause goes to review, and the invented cause is 
+  80     1    -   Tuesday  —  Run it and the ticket ID and date are accepted, the supported cause goes to review, and the invented cause is 
+  84     1    -   the pipeline  —  ## Evaluate the pipeline, not the category
+  86     1    -   not  —  You only know a method fits a field by measuring it. Build a reviewed corpus that represents your real source 
+  88     1    -   shadow mode  —  Run new extractors in **shadow mode** first: they process the same documents as the current pipeline, but thei
+  90     1    -   NLP  —  A single aggregate score hides the part you care about. F1, the usual blend of precision and recall into one n

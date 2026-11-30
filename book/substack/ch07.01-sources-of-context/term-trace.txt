@@ -1,15 +1,32 @@
 line  uses  def?  term  —  first-use context
-  10     1    -   the pipeline  —  This is an invented failure, but the false claim was manufactured before the model answered. The application e
-  18     1   yes  Invocation context  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
-  18     1    -   tool observation  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
-  28     1    -   source contract  —  A **source contract** states what a contributor can support and the conditions under which the application may
-  39     1    -   Provenance  —  Each inventory row also needs temporal meaning and a budget. **Provenance** identifies the source record and t
-  39     1    -   Effective time  —  Each inventory row also needs temporal meaning and a budget. **Provenance** identifies the source record and t
-  68     1    -   the example  —  The example's order-status policy stops when the required order source fails and allows an explicitly limited
-  72     1    -   IDs  —  I would test the actual integrations separately with wrong-tenant IDs, malformed responses, stale timestamps,
-  80     1    -   projection  —  Event streams describe changes under particular ordering and delivery guarantees. A **projection** computes a
-  89     1    -   Bind identity scope before selection  —  2. **Bind identity scope before selection.** Test that a model-supplied identifier cannot broaden tenant or us
-  90     1    -   Preserve typed absence and failure  —  3. **Preserve typed absence and failure.** Assert that timeout, denial, and successful empty results remain di
-  91     1    -   Define authority and temporal meaning  —  4. **Define authority and temporal meaning.** Keep retrieval time separate from effective time and historical
-  92     1    -   Bound each source's contribution  —  5. **Bound each source's contribution.** Test selected fields, record limits, and the response when required e
-  93     1    -   Trace the supplied view  —  6. **Trace the supplied view.** Record source versions, transformations, exclusions, and missing inputs alongs
+  11     1    -   Polite  —  This is an invented failure, but the false claim was manufactured before the model answered. The application e
+  11     1    -   the pipeline  —  This is an invented failure, but the false claim was manufactured before the model answered. The application e
+  17     1   yes  Invocation context  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
+  17     1    -   tool observation  —  **Invocation context** is the bounded input supplied to one model call. It can include the user request, appli
+  27     1    -   source contract  —  A **source contract** states what a contributor can support and the conditions under which the application may
+  27     1   yes  tenant  —  A **source contract** states what a contributor can support and the conditions under which the application may
+  27     1    -   Provenance  —  A **source contract** states what a contributor can support and the conditions under which the application may
+  29     1    -   Effective time  —  Time needs its own vocabulary. **Effective time** says when a value applies; retrieval time says when we fetch
+  40     1    -   SQL  —  The order limit comes from a [bounded SQL lookup](https://github.com/Soypete/ctx-eng-book/blob/main/book/chapt
+  44     1    -   schema  —  Bind authenticated tenant and user scope in the application before selection. A model-supplied identifier must
+  54     1    -   source adapters  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.01-sources-of-conte
+  56     1    -   `fetch`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  56     1    -   `denied`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  56     1    -   `timeout`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  56     2    -   `error`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  56     1    -   `empty`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  56     1    -   `ok`  —  Its `fetch` wrapper returns a source name, status, and rows. It maps permission errors to `denied`, deadline e
+  58     1    -   `s.Required`  —  Those labels matter because the assembly function uses them to decide whether an answer is allowed. In this ex
+  58     1    -   `r`  —  Those labels matter because the assembly function uses them to decide whether an answer is allowed. In this ex
+  58     1    -   `decision`  —  Those labels matter because the assembly function uses them to decide whether an answer is allowed. In this ex
+  58     2    -   `answer`  —  Those labels matter because the assembly function uses them to decide whether an answer is allowed. In this ex
+  71     1    -   `stop`  —  The calling application should skip the model call on `stop`. On `limited_answer`, it can supply available evi
+  71     1    -   `limited_answer`  —  The calling application should skip the model call on `stop`. On `limited_answer`, it can supply available evi
+  75     2    -   the example  —  The example returns the decision and source results; it does not implement that caller or prove that a model f
+  79     1    -   IDs  —  I would test real integrations with wrong-tenant IDs, superseded records, pagination boundaries, and concurren
+  87     1    -   projection  —  Event streams describe changes. A **projection** computes a current view from those changes, with defined orde
+  96     1    -   Bind identity scope before selection  —  2. **Bind identity scope before selection.** Test that model-supplied identifiers cannot broaden tenant or use
+  97     1    -   Preserve distinct outcomes  —  3. **Preserve distinct outcomes.** Test empty, denied, timeout, malformed, and stale results; make required fa
+  98     1    -   Check completeness before claiming absence  —  4. **Check completeness before claiming absence.** Test pagination and truncation boundaries; refuse complete-
+  99     1    -   Declare authority, time, and budgets  —  5. **Declare authority, time, and budgets.** Separate historical evidence from policy and effective time from 
+ 100     1    -   Trace the supplied view  —  6. **Trace the supplied view.** Record source versions, transformations, exclusions, and missing inputs so the

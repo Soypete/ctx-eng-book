@@ -1,0 +1,25 @@
+line  uses  def?  term  —  first-use context
+  12     1    -   Context  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** is everyt
+  18     1   yes  context policy  —  A **context policy** is the set of choices that decide what goes into the model's input: how much history to k
+  20     1    -   task class  —  So start with the task, not the bill. For each **task class**, meaning a group of requests with the same succe
+  22     1    -   success contract  —  First, the **success contract**: what a correct result looks like, including required evidence, factual suppor
+  24     1    -   hard constraints  —  Second, the **hard constraints**: the limits no saving can buy back. Zero authorization violations. A latency 
+  26     1    -   resource vector  —  Only then record what it cost. I call this the **resource vector**, the list of every resource a run consumed:
+  40     1    -   versioned evaluation set  —  Run every candidate policy against the same **versioned evaluation set**: a fixed, labeled sample of represent
+  45     1    -   Remove dominated policies  —  2. **Remove dominated policies.** A policy is **dominated** when another feasible policy is no worse on every 
+  45     1    -   dominated  —  2. **Remove dominated policies.** A policy is **dominated** when another feasible policy is no worse on every 
+  47     1    -   frontier  —  What remains is the **frontier**, short for a Pareto frontier: the set of policies where improving one dimensi
+  47     1    -   Pareto  —  What remains is the **frontier**, short for a Pareto frontier: the set of policies where improving one dimensi
+  55     2    -   `full-context`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.05-context-eff
+  55     2    -   `trimmed-prompt`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.05-context-eff
+  55     4    -   `scoped-retrieval`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.05-context-eff
+  55     4    -   `cached-summary`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.05-context-eff
+  59     1   yes  `ms`  —  The frontier does it in the other order. In this excerpt, `ms` is the list of measured policies and `c` holds 
+  59     1    -   `c`  —  The frontier does it in the other order. In this excerpt, `ms` is the list of measured policies and `c` holds 
+  59     2    -   `Infeasible`  —  The frontier does it in the other order. In this excerpt, `ms` is the list of measured policies and `c` holds 
+  72     1   yes  success floor  —  After the gate, `full-context` is removed because `scoped-retrieval` is at least as good on every dimension an
+  72     1    -   the gate  —  After the gate, `full-context` is removed because `scoped-retrieval` is at least as good on every dimension an
+  74     1    -   task slices  —  Then the tests raise the success floor to 0.93. Same stored measurements, no rerun. Now `cached-summary` is in
+  86     1   yes  DSPy  —  Tools can search prompt and pipeline configurations for you. [DSPy](https://arxiv.org/abs/2310.03714) is one e
+  97     1    -   Baseline before you optimize  —  6. **Baseline before you optimize.** Evaluate on held-out tasks with failure injection and repeated runs.
+  99     1    -   API  —  The reliable system is not the one with the lowest token count. It is the design that no other feasible option

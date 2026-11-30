@@ -1,0 +1,32 @@
+line  uses  def?  term  —  first-use context
+  18     1   yes  retriever  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  18     1    -   candidates  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  18     1    -   Lexical  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  18     1    -   Dense  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  18     1   yes  reranker  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  18     3   yes  BM25  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
+  22     1    -   Neither BM25  —  Here's the problem. Every one of those stages answers "how similar is this text to the question?" The supersed
+  28     1    -   query plan  —  That something is a **query plan**: a small, inspectable contract, declared before any retriever runs, that sa
+  30     1    -   Required slots  —  - **Required slots**: the facts the task cannot proceed without, such as `refund_policy` for a refund question
+  30     1    -   `refund_policy`  —  - **Required slots**: the facts the task cannot proceed without, such as `refund_policy` for a refund question
+  31     1    -   Eligible sources  —  - **Eligible sources**: which stores may answer, given the task and the **principal** (the user or service the
+  31     1   yes  principal  —  - **Eligible sources**: which stores may answer, given the task and the **principal** (the user or service the
+  32     1    -   Filters and freshness  —  - **Filters and freshness**: what makes a candidate current enough to use.
+  33     1    -   Budgets  —  - **Budgets**: a deadline, how many candidates each stage may handle, and how much of the model's context wind
+  34     1    -   Stop conditions  —  - **Stop conditions**: what to do when a required slot stays empty.
+  40     1    -   Eligible  —  *Notice where the "Eligible?" check sits: before fusion and reranking, so a stale or unauthorized document nev
+  44     1    -   the pipeline  —  Treat the pipeline as three stages with three different jobs. Retrievers generate candidates and are tuned for
+  48     1    -   Reciprocal rank fusion (RRF)  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
+  48     1    -   `1 / (k + rank)`  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
+  48     1    -   `k`  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
+  48     1    -   RRF  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
+  50     1    -   Keep the lineage  —  **Keep the lineage.** Record each candidate's rank in every retriever, the fused order before reranking, and t
+  56     1    -   LLM  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
+  56     1    -   Bradley  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
+  56     1    -   Terry  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
+  60     1    -   the gate  —  ## The gate in code
+  62     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.04-ranking-rer
+  62     1    -   `c`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.04-ranking-rer
+  79     1    -   `insufficient`  —  The old policy and the team-wiki note never enter the ranking, so the current policy is selected. The tests al
+  81     1    -   the example  —  The example models freshness as a single "superseded by" field and the reranker as word overlap. Real systems 
+  94     1    -   Log the lineage  —  4. **Log the lineage.** Keep per-retriever ranks and the pre- and post-rerank lists for every request.

@@ -1,0 +1,30 @@
+line  uses  def?  term  —  first-use context
+  14     1    -   least privilege  —  My argument is ordinary **least privilege**, applied where context turns into action: give each task only the 
+  18     1   yes  model  —  Let me set up the words first, because "the assistant" is really three parts. The **model** is the LLM that re
+  18     1   yes  tool  —  Let me set up the words first, because "the assistant" is really three parts. The **model** is the LLM that re
+  18     1   yes  host  —  Let me set up the words first, because "the assistant" is really three parts. The **model** is the LLM that re
+  18     1    -   LLM  —  Let me set up the words first, because "the assistant" is really three parts. The **model** is the LLM that re
+  22     1    -   blast radius  —  What broad authority changes is the **blast radius**: how much data and how many effects a single mistake can 
+  22     1   yes  prompt injection  —  What broad authority changes is the **blast radius**: how much data and how many effects a single mistake can 
+  22     1    -   confused deputy  —  What broad authority changes is the **blast radius**: how much data and how many effects a single mistake can 
+  24     1    -   agents  —  None of this is specific to **agents**, models that call tools in a loop without a person approving each step.
+  24     1   yes  grant  —  None of this is specific to **agents**, models that call tools in a loop without a person approving each step.
+  28     1    -   Read  —  "Read-only" is not a grant. It is one-quarter of one. For each operation, I want four things constrained:
+  30     1    -   Principal scope  —  - **Principal scope:** whose authority is represented. The authenticated user or service the task runs for.
+  31     1    -   Resource scope  —  - **Resource scope:** which tenant, records, fields, paths, or services are eligible. A **tenant** is one cust
+  31     1    -   tenant  —  - **Resource scope:** which tenant, records, fields, paths, or services are eligible. A **tenant** is one cust
+  32     1    -   Action scope  —  - **Action scope:** read, search, create, update, execute, or delete.
+  33     1    -   Temporal and quantitative scope  —  - **Temporal and quantitative scope:** when the grant expires, and the maximum calls, rows, bytes, cost, or si
+  35     1    -   task-scoped authority envelope  —  Together those four make a **task-scoped authority envelope**: the authority for this task, derived by the hos
+  35     3    -   the host  —  Together those four make a **task-scoped authority envelope**: the authority for this task, derived by the hos
+  45     1   yes  enforcement point  —  The **enforcement point** is the code that controls the protected operation: the host, the service behind the 
+  47     1    -   Only  —  Prompt instructions still help. "Only read the policy document" makes the right call more likely. But a senten
+  49     4    -   `Derive`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.01-least-privi
+  49     2    -   `Authorize`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.01-least-privi
+  70     1    -   the example  —  What the example does not do: authenticate anyone, persist the audit log, or handle revocation. It is an in-me
+  74     1    -   Capabilities  —  Role-based access control (RBAC), attribute-based access control (ABAC), relationship policies, delegated toke
+  74     2    -   RBAC  —  Role-based access control (RBAC), attribute-based access control (ABAC), relationship policies, delegated toke
+  74     2    -   ABAC  —  Role-based access control (RBAC), attribute-based access control (ABAC), relationship policies, delegated toke
+  89     1    -   Constrain all four scopes  —  2. **Constrain all four scopes.** Reject any task grant that lacks a principal, a resource set, specific actio
+  95     1    -   OAuth  —  The model will keep making mistakes, and retrieval will keep surfacing text it should not obey. Least privileg
+  95     1    -   OpenID Connect  —  The model will keep making mistakes, and retrieval will keep surfacing text it should not obey. Least privileg

@@ -1,0 +1,20 @@
+line  uses  def?  term  —  first-use context
+  18     1    -   agent  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
+  18     1    -   tool  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
+  18     1    -   host  —  Some vocabulary first. An **agent** here is a language model running in a loop: it reads context, proposes a t
+  24     1    -   read grant  —  - A **read grant** scopes evidence. It says which records this actor may see, for which purpose.
+  25     1    -   execution grant  —  - An **execution grant** scopes one effect. It should exist only after the host has validated the arguments, t
+  25     8    -   the host  —  - An **execution grant** scopes one effect. It should exist only after the host has validated the arguments, t
+  27     1    -   prompt injection  —  Retrieved text is evidence. It is not authority. The note that says "refund approved" is a string in a databas
+  33     1   yes  Ranking  —  **Ranking** is the step where your retrieval system scores candidate records for relevance and keeps the best 
+  39     1    -   all  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
+  39     1    -   when  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
+  39     1    -   what  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
+  39     1    -   `search_all_company_data(query)`  —  That's also why I'm wary of a tool like `search_all_company_data(query)`. Tool calls are useful when the next 
+  62     2    -   `Retrieve`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
+  62     2    -   `Executor`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
+  62     4    -   `Commit`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
+  62     4    -   API  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-e
+  81     2   yes  `Effect`  —  `Effect` is a plain struct holding task, action, payment, amount, and resource version, so `a.Effect != e` com
+  81     1    -   `a.Effect != e`  —  `Effect` is a plain struct holding task, action, payment, amount, and resource version, so `a.Effect != e` com
+  98     1    -   Authorize before you rank  —  2. **Authorize before you rank.** Assert that records outside the read grant never reach the scoring function,

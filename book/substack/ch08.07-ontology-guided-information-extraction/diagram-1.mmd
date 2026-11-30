@@ -1,0 +1,21 @@
+flowchart LR
+ O[Versioned ontology]:::source --> C[Task contract]:::system
+ N[Source document]:::neutral --> M[Model proposes candidate facts]:::model
+ C --> M
+ M --> V[Deterministic checks]:::system
+ V --> D{Promotion decision}:::focus
+ D -- passes checks --> E[Identity and entailment review]:::system
+ E --> G[Graph]:::ok
+ D -- out of contract or suspicious --> H[Review queue]:::neutral
+ H -.-> P[Owned ontology change proposal]:::neutral
+ D -- invalid --> Q[Quarantine with reason]:::denied
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

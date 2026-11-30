@@ -1,0 +1,16 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `publish_summary`  —  Picture a contract-review assistant halfway through its job. It has pulled the current contract, and the next 
+  16     1    -   agent  —  An **agent** here is a model that proposes tool calls in a loop. A **tool** is any function the system can run
+  16     1    -   tool  —  An **agent** here is a model that proposes tool calls in a loop. A **tool** is any function the system can run
+  18     1    -   harness  —  In a production system, software assembles the context, invokes the model, validates what it proposed, runs th
+  18     9    -   the harness  —  In a production system, software assembles the context, invokes the model, validates what it proposed, runs th
+  24     1   yes  ReAct  —  **ReAct** is the pattern most agent loops are built on: the model alternates between reasoning and acting, so 
+  24     1    -   Yao  —  **ReAct** is the pattern most agent loops are built on: the model alternates between reasoning and acting, so 
+  27     1    -   proposes  —  2. It **proposes** an action and its arguments, or proposes that it is done.
+  30     1   yes  observation  —  5. The harness records a typed **observation** (the tool's result, with what produced it) and assembles the ne
+  36     1   yes  allowlist  —  ReAct does not make the loop safe. It creates checkpoints where the harness can make it safe. A naive loop par
+  36     1    -   idempotency key  —  ReAct does not make the loop safe. It creates checkpoints where the harness can make it safe. A naive loop par
+  36     1    -   the loop  —  ReAct does not make the loop safe. It creates checkpoints where the harness can make it safe. A naive loop par
+  44     1    -   plan  —  Short tasks can live in one loop. Longer ones need a representation of the intended work: a **plan**. The comm
+  66     1   yes  `key`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.01-planning-an
+ 119     1    -   Bound every loop  —  5. **Bound every loop.** Set a step budget and test that a model repeating a refused proposal hits it.

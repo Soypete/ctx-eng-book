@@ -1,0 +1,18 @@
+flowchart LR
+ R[Run: task and actor]:::neutral --> A[Authorize: eligible sources]:::system
+ A --> Q[Retrieve: candidates]:::source
+ Q --> T[Transform: schema and version]:::system
+ T --> C[Assemble: admitted context]:::focus
+ C --> M[Model call: requested and served]:::model
+ M --> V[Validate output and policy]:::system
+ V --> O[Outcome]:::ok
+ C -.-> X[Excluded: refund policy v7, over budget]:::denied
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

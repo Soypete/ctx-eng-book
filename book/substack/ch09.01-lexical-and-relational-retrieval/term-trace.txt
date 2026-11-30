@@ -1,0 +1,33 @@
+line  uses  def?  term  —  first-use context
+   8     3    -   Acme  —  A support assistant gets asked, "What plan is Acme on?" It runs a search over account notes, and the top resul
+   8     1    -   March  —  A support assistant gets asked, "What plan is Acme on?" It runs a search over account notes, and the top resul
+   8     4    -   Enterprise  —  A support assistant gets asked, "What plan is Acme on?" It runs a search over account notes, and the top resul
+   8     2    -   Pro  —  A support assistant gets asked, "What plan is Acme on?" It runs a search over account notes, and the top resul
+   8     1    -   October  —  A support assistant gets asked, "What plan is Acme on?" It runs a search over account notes, and the top resul
+  18     1    -   Retrieval  —  **Retrieval** here means any step that fetches information to put in front of a model. The common kinds are:
+  20     1    -   Lexical search  —  - **Lexical search**: matching the words in a query against words in documents, usually ranked with BM25 (more
+  20     9   yes  BM25  —  - **Lexical search**: matching the words in a query against words in documents, usually ranked with BM25 (more
+  21     1    -   Dense search  —  - **Dense search**: turning text into vectors (lists of numbers called **embeddings**) and finding passages wh
+  21     1    -   embeddings  —  - **Dense search**: turning text into vectors (lists of numbers called **embeddings**) and finding passages wh
+  22     1    -   Graph traversal  —  - **Graph traversal**: following typed relationships, like "this order belongs to this account, which is gover
+  23     1    -   Relational lookup  —  - **Relational lookup**: a keyed, scoped query against the **system of record**, the database that owns the fa
+  23     1    -   system of record  —  - **Relational lookup**: a keyed, scoped query against the **system of record**, the database that owns the fa
+  25     1    -   candidate generators  —  The first three are **candidate generators**. They propose evidence that may be useful. A high rank tells you 
+  31     1    -   Authority  —  - **Authority**: which source owns this claim?
+  32     1    -   Semantics  —  - **Semantics**: does the representation keep the entity and meaning the question needs?
+  33     1    -   Scope  —  - **Scope**: is this candidate allowed for this user, **tenant** (the customer organization whose data it is),
+  33     1   yes  tenant  —  - **Scope**: is this candidate allowed for this user, **tenant** (the customer organization whose data it is),
+  34     1    -   Freshness  —  - **Freshness**: which version and effective time does it reflect?
+  35     1    -   Evaluation  —  - **Evaluation**: what tests showed this route works for this kind of question?
+  39     1    -   Find  —  "Find discussions of intermittent authentication failures" is a ranking problem. "Fetch order 2026-1841 for th
+  39     1    -   Fetch  —  "Find discussions of intermittent authentication failures" is a ranking problem. "Fetch order 2026-1841 for th
+  39     1    -   Which  —  "Find discussions of intermittent authentication failures" is a ranking problem. "Fetch order 2026-1841 for th
+  51     1    -   analyzer  —  But it is still a ranking function, not a database `WHERE` clause. Before anything is scored, an **analyzer** 
+  51     2    -   `WHERE`  —  But it is still a ranking function, not a database `WHERE` clause. Before anything is scored, an **analyzer** 
+  51     4    -   `ERR-4012`  —  But it is still a ranking function, not a database `WHERE` clause. Before anything is scored, an **analyzer** 
+  51     5    -   `err`  —  But it is still a ranking function, not a database `WHERE` clause. Before anything is scored, an **analyzer** 
+  51     1    -   `4012`  —  But it is still a ranking function, not a database `WHERE` clause. Before anything is scored, an **analyzer** 
+  55     1    -   Lexical  —  The opposite overstatement is also wrong. "Lexical search doesn't understand synonyms" depends on how you conf
+  74     1    -   June  —  The companion example runs an in-memory version of that query beside its BM25 index. Its tests pin down four c
+  74     1    -   the companion  —  The companion example runs an in-memory version of that query beside its BM25 index. Its tests pin down four c
+  82     1    -   fusion step  —  Apply authorization and metadata filters before candidate generation where the backend allows it, so out-of-sc

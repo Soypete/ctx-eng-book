@@ -1,0 +1,46 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   `acme supplies bolt-17`  —  A buyer asks the procurement assistant whether Acme can ship bolt-17 to the west warehouse. Its knowledge grap
+   9     6    -   Acme  —  A buyer asks the procurement assistant whether Acme can ship bolt-17 to the west warehouse. Its knowledge grap
+  11     1    -   July  —  This is an invented failure. The contract covered the east region and ended in July. There are also two vendor
+  13     1    -   semantics  —  The previous post in my [context engineering series](https://substack.com/@soypetetech) argued that **semantic
+  17     1    -   Sometimes  —  A language model can infer plausible relationships among “purchase order,” “vendor,” and “approval.” That is u
+  19     1    -   Semantic modeling  —  **Semantic modeling** puts those decisions into shared identifiers, named relationships, constraints, and prov
+  21     1    -   competency question  —  I start with a **competency question**: a concrete question the representation must let the system answer. Her
+  21     1    -   Does  —  I start with a **competency question**: a concrete question the representation must let the system answer. Her
+  27     1    -   schema  —  - A **schema** defines data shape: fields, types, keys, and required values.
+  28     1    -   taxonomy  —  - A **taxonomy** organizes concepts into a controlled classification, usually a hierarchy.
+  29     1    -   ontology  —  - An **ontology** defines domain concepts and relationships, plus rules called **axioms** that support shared 
+  29     1    -   axioms  —  - An **ontology** defines domain concepts and relationships, plus rules called **axioms** that support shared 
+  31     1    -   id` and `opened  —  A support-ticket schema can require `customer_id` and `opened_at`. A taxonomy can classify the ticket under `b
+  31     1    -   `customer_id`  —  A support-ticket schema can require `customer_id` and `opened_at`. A taxonomy can classify the ticket under `b
+  31     1    -   `opened_at`  —  A support-ticket schema can require `customer_id` and `opened_at`. A taxonomy can classify the ticket under `b
+  31     1    -   `billing > duplicate_charge`  —  A support-ticket schema can require `customer_id` and `opened_at`. A taxonomy can classify the ticket under `b
+  35     1    -   Resolve Acme  —  ## Resolve Acme before connecting it
+  37     2   yes  `vendor:acme-industrial`  —  “Acme” is a display name. `vendor:acme-industrial` is an identifier in a namespace—a naming scheme whose scope
+  39     1    -   IDs  —  Mapping several source-system IDs to one vendor is itself an assertion. It needs provenance, time bounds, and 
+  41     4    -   `supplies`  —  Relationship names need definitions too. If procurement uses `supplies` for “has an active contract” and analy
+  45     1    -   triple  —  The opening edge is a **triple**: subject, predicate, object. RDF, the graph data model standardized by the W3
+  45     3    -   RDF  —  The opening edge is a **triple**: subject, predicate, object. RDF, the graph data model standardized by the W3
+  45     2    -   W3C  —  The opening edge is a **triple**: subject, predicate, object. RDF, the graph data model standardized by the W3
+  47     1    -   supply assertion  —  That can answer a discovery question. The order decision needs more. Region, dates, and source contract descri
+  49     1    -   `supply-agreement:981`  —  Give that assertion an identity. In the invented example, `supply-agreement:981` links `vendor:acme-industrial
+  49     1    -   `product:bolt-17`  —  Give that assertion an identity. In the invented example, `supply-agreement:981` links `vendor:acme-industrial
+  49     2    -   `contract:44`  —  Give that assertion an identity. In the invented example, `supply-agreement:981` links `vendor:acme-industrial
+  59     2    -   `Agreement`  —  The [full Go example and tests](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.01-schema
+  59     4    -   `Validate`  —  The [full Go example and tests](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.01-schema
+  59     2    -   `CanSupply`  —  The [full Go example and tests](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.01-schema
+  80     4    -   the example  —  On success, pass the agreement and source reference as evidence. On failure, pass an explicit “no qualifying a
+  96     1    -   Validation  —  **Validation** checks operational acceptance rules. **Inference** derives statements from facts and axioms. Ke
+  96     1    -   Inference  —  **Validation** checks operational acceptance rules. **Inference** derives statements from facts and axioms. Ke
+  98     1    -   open-world reasoning  —  RDF Schema and OWL, standards for describing graph vocabulary and ontologies, generally use **open-world reaso
+  98     1    -   Closed-world validation  —  RDF Schema and OWL, standards for describing graph vocabulary and ontologies, generally use **open-world reaso
+  98     1    -   RDF Schema  —  RDF Schema and OWL, standards for describing graph vocabulary and ontologies, generally use **open-world reaso
+  98     2    -   OWL  —  RDF Schema and OWL, standards for describing graph vocabulary and ontologies, generally use **open-world reaso
+  98     2    -   SHACL  —  RDF Schema and OWL, standards for describing graph vocabulary and ontologies, generally use **open-world reaso
+ 108     1    -   Write the competency question first  —  1. **Write the competency question first.** Turn its required distinctions into valid and invalid test cases.
+ 110     1    -   Resolve identity before adding relationships  —  3. **Resolve identity before adding relationships.** Reject ambiguous names and assign an owner to identifier 
+ 111     1    -   Give qualified assertions an identity  —  4. **Give qualified assertions an identity.** Preserve region, dates, and source when the decision needs them.
+ 112     1    -   Validate before supplying evidence  —  5. **Validate before supplying evidence.** Surface rejected records and define how conflicting matches are han
+ 113     1    -   Test freshness and authority  —  6. **Test freshness and authority.** Trace the assertion to its source and verify that source changes reach de
+ 114     1    -   Version relationship meanings  —  7. **Version relationship meanings.** Identify dependent queries and tools before migrating or deprecating a t
+ 116     1   yes  SPARQL  —  An edge tells you two things are related. A decision needs to know how, where, when, and on whose authority. P

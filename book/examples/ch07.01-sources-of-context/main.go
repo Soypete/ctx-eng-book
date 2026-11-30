@@ -39,6 +39,7 @@ func assemble(specs []Spec) (string, []Result) {
 	for _, s := range specs {
 		r := fetch(s.Name, s.Fetch)
 		results = append(results, r)
+		// A required failure must outweigh an optional failure.
 		if r.Status != "ok" && r.Status != "empty" {
 			if s.Required {
 				decision = "stop"

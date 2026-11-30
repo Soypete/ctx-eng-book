@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   PDF  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
+   8     5    -   XML  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
+   8     6    -   LLM  —  One supplier contract arrives as a PDF with an XML e-invoice attached. The whole thing goes into one LLM promp
+  16     1    -   Information extraction  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
+  16     1    -   assertion  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
+  16     1    -   INV  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
+  16     1   yes  Acme Widgets  —  **Information extraction** turns documents into structured facts a system can use as context. I call each extr
+  20     1    -   assertion contract  —  Before choosing anything, write the **assertion contract** for each type:
+  22     1    -   source span  —  - the **source span**: the exact text the value must come from;
+  25     1    -   provenance  —  - **provenance**: which method, version, and policy produced it;
+  26     1    -   abstention  —  - **abstention**: what the extractor does when it can't tell;
+  33     1    -   route  —  With a contract in hand, list the candidate methods. I call each one a **route**. I start from the simplest cr
+  35     1    -   A parser  —  1. **A parser**, when the field exists in a real structured format. If the invoice number is in XML, read the 
+  36     1    -   Rules  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
+  36     1    -   ISO  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
+  36     1    -   Payment  —  2. **Rules**, for stable patterns you can test locally, like an ISO date after "Payment due."
+  37     1    -   A trained model  —  3. **A trained model**, for a repeated statistical labeling task with enough examples to learn from.
+  38     1    -   An LLM  —  4. **An LLM**, for ambiguous or changing language where its *evaluated* quality earns the cost.
+  38     1    -   evaluated  —  4. **An LLM**, for ambiguous or changing language where its *evaluated* quality earns the cost.
+  39     1    -   Human review  —  5. **Human review**, when the consequence exceeds what any automated route has shown it can handle.
+  47     1   yes  router  —  A **router** is the code that picks a route for each assertion type and records why. Pipelines that mix method
+  47     1    -   promoted  —  A **router** is the code that picks a route for each assertion type and records why. Pipelines that mix method
+  53     2    -   `Contract`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
+  53     2    -   `AutoCeiling`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
+  53     2    -   `Choose`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
+  53     2    -   `Decision`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.07-extraction-
+  76     2    -   the example  —  Shared validation means separate, named checks: syntax, allowed labels, grounding (the span really appears in 
+  82     2    -   `Reconcile`  —  Disagreement isn't something to average away either. If rules say the 15th and the LLM says the 5th, the answe
+  86     1    -   LLMs  —  Each route needs its own evaluation, and so does the router that chooses between them. For each assertion type
+  95     1    -   JSON  —  2. **Parse structured fields instead of prompting for them.** If a field exists in XML, JSON, or a table, no m

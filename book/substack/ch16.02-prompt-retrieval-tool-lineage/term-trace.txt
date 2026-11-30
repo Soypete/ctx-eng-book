@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `issue_refund`  —  The assistant told the customer their refund was on its way. The trace agreed: an `issue_refund` step, status 
+  10     1   yes  tool  —  That's an invented incident, but every piece of it is ordinary. A **tool** is an application operation the mod
+  12     1    -   trace  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). Last time I wrote abo
+  12     1    -   span  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). Last time I wrote abo
+  14     1    -   Lineage  —  My argument: a trace says that operations occurred. **Lineage** says which versioned inputs became which outpu
+  22     1    -   not found  —  - **not found**: retrieval never returned it;
+  23     1    -   found but unauthorized  —  - **found but unauthorized**: it came back, but this caller isn't allowed to see it;
+  24     1    -   stale  —  - **stale**: it came back, but the copy was older than your freshness limit;
+  25     1    -   ranked below the cutoff  —  - **ranked below the cutoff**: it was allowed and fresh, but scored too low; or
+  26     1    -   removed by budget  —  - **removed by budget**: it ranked in, but the **context budget** (the maximum tokens you're willing to send t
+  26     1   yes  context budget  —  - **removed by budget**: it ranked in, but the **context budget** (the maximum tokens you're willing to send t
+  30     1   yes  candidate generation  —  The cure is to keep **candidate generation** (what retrieval returned) separate from **admission** (what actua
+  30     1   yes  admission  —  The cure is to keep **candidate generation** (what retrieval returned) separate from **admission** (what actua
+  34     1    -   compaction  —  Prompt templates get versioned. Prompts don't. And the same template renders different input under a different
+  36     1    -   manifest  —  So for each model call I want a small record: the template and its version, the rendering code version, the mo
+  36     1    -   the manifest  —  So for each model call I want a small record: the template and its version, the rendering code version, the mo
+  42     1   yes  digest  —  Second, a **digest** (a hash of the rendered request) can prove two captured payloads match. It can't reconstr
+  52     1   yes  proposal  —  A model **proposal** is the model asking for an operation. Your application validates the arguments against th
+  52     1   yes  receipt  —  A model **proposal** is the model asking for an operation. Your application validates the arguments against th
+  54     1    -   Add  —  So classify every operation as one of: proposed, denied, dispatched, ambiguous, failed, or succeeded. (Add com
+  54     1    -   Ambiguous  —  So classify every operation as one of: proposed, denied, dispatched, ambiguous, failed, or succeeded. (Add com
+  56     1    -   idempotency key  —  This is where an **idempotency key** earns its keep. It's an identifier attached to one intended operation, so
+  60     2    -   `Admit`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.02-prompt-retr
+  60     4    -   `Classify`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.02-prompt-retr
+  62     1    -   `a`  —  This is the core of `Classify`, with `a` as one attempt:
+  79     1    -   counterfactual replay  —  Once you have candidates, manifests, and proposals on record, you can run a **counterfactual replay**: score t
+  91     1    -   Schedule an incident drill  —  7. **Schedule an incident drill.** Time how long it takes to rebuild the chain from source to effect for one r

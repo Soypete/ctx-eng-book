@@ -1,0 +1,20 @@
+flowchart TD
+  Q[Competency questions with known answers]:::neutral --> B[Source-backed baseline]:::source
+  B --> M[Measure answers, paths, freshness, access, cost]:::system
+  M --> H{Does variable-depth traversal help?}:::focus
+  H -- no --> K[Keep the existing interface]:::ok
+  H -- yes --> P[Smallest graph projection]:::system
+  P --> C[Compare on the same eval cases, then delete and rebuild]:::system
+  C --> R{Gain beats lifecycle cost?}:::system
+  R -- no --> K
+  R -- yes --> A[Adopt with rebuild, correction, authorization]:::ok
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

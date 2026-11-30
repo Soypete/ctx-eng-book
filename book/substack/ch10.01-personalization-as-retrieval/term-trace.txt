@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   tenant  —  A customer asks the support assistant, "Which shipping address do you have for me?" The system prompt says, in
+   8     1    -   Which  —  A customer asks the support assistant, "Which shipping address do you have for me?" The system prompt says, in
+   8     1    -   ONLY USE DATA THIS USER IS ALLOWED TO SEE  —  A customer asks the support assistant, "Which shipping address do you have for me?" The system prompt says, in
+  14     1   yes  Memory  —  My argument is that personalization is a data-access decision before it is a generation problem. "Memory" is a
+  18     1    -   Personalization  —  **Personalization** is any time a system pulls user- or account-specific state into a response, recommendation
+  20     1   yes  Retrieval  —  **Retrieval** is the step that fetches that state from a database, search index, cache, or API before it becom
+  20     1    -   context  —  **Retrieval** is the step that fetches that state from a database, search index, cache, or API before it becom
+  20     1    -   API  —  **Retrieval** is the step that fetches that state from a database, search index, cache, or API before it becom
+  24     1   yes  Lexicon  —  I sort those into three layers I use across the whole series. **Lexicon** is what the data is and where it cam
+  24     1   yes  Semantics  —  I sort those into three layers I use across the whole series. **Lexicon** is what the data is and where it cam
+  24     1   yes  Pragmatics  —  I sort those into three layers I use across the whole series. **Lexicon** is what the data is and where it cam
+  30     1   yes  agent  —  An **agent** is a model that proposes tool calls and keeps going in a loop. The **host** is the application co
+  30     1   yes  host  —  An **agent** is a model that proposes tool calls and keeps going in a loop. The **host** is the application co
+  30     4    -   the host  —  An **agent** is a model that proposes tool calls and keeps going in a loop. The **host** is the application co
+  32     1    -   envelope  —  The fix is to have the host build a retrieval **envelope** for every request: a small structured record of who
+  46     1   yes  principal  —  The **principal** is the authenticated person. The **actor** is the software acting for them. The **purpose** 
+  46     1   yes  actor  —  The **principal** is the authenticated person. The **actor** is the software acting for them. The **purpose** 
+  46     1   yes  purpose  —  The **principal** is the authenticated person. The **actor** is the software acting for them. The **purpose** 
+  48     1    -   `"user_id": "user:207"`  —  Every field comes from the authenticated session or the task's policy. If the model's proposed call includes `
+  52     1    -   authorization decision  —  An **authorization decision** can come from a policy service, a database policy, or application code. That par
+  60     2    -   ABAC  —  You will see **ABAC**, attribute-based access control, recommended a lot here. It evaluates attributes of the 
+  72     1    -   `f`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.01-personaliza
+  72     1    -   `env`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.01-personaliza
+  72     1    -   `s.Revoked`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.01-personaliza
+  90     1    -   `user:207`  —  The full adapter also checks expiry. The tests run both halves of the opening failure: the same user ID in ano
+  90     1    -   `user:184`  —  The full adapter also checks expiry. The tests run both halves of the opening failure: the same user ID in ano
+ 102     1    -   Retest after revocation  —  7. **Retest after revocation.** Withdraw consent or log out, then retrieve again, including from cached result

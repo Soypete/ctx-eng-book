@@ -19,4 +19,4 @@ gofmt -l *.go
 
 Go standard library only. No application or package-manager initialization is required; `GO111MODULE=off` runs this isolated example without a go.mod file.
 
-[Companion draft](https://github.com/Soypete/ctx-eng-book/blob/main/book/substack/ch07.01-sources-of-context/draft.md). Links target the eventual repository location; this preparation does not commit or publish artifacts.
+[Companion post](https://github.com/Soypete/ctx-eng-book/blob/main/book/substack/ch07.01-sources-of-context/post.md). Links target the eventual repository location; this preparation does not commit or publish artifacts.

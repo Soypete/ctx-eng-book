@@ -1,0 +1,51 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   `vendor-42 supplies prodcut-17`  —  I told my graph that suppliers supply Products, then loaded `vendor-42 supplies prodcut-17`: a typo for `produ
+   9     1    -   `product-17`  —  I told my graph that suppliers supply Products, then loaded `vendor-42 supplies prodcut-17`: a typo for `produ
+   9     2    -   `prodcut-17`  —  I told my graph that suppliers supply Products, then loaded `vendor-42 supplies prodcut-17`: a typo for `produ
+   9     1    -   Products  —  I told my graph that suppliers supply Products, then loaded `vendor-42 supplies prodcut-17`: a typo for `produ
+   9    13    -   Product  —  I told my graph that suppliers supply Products, then loaded `vendor-42 supplies prodcut-17`: a typo for `produ
+  11     1    -   LLM  —  This is an invented example. Picture that record coming from a large language model (LLM) extracting relations
+  13     1    -   ontology  —  An **ontology** defines classes, relationships, and rules about what follows from them. Those rules aren't new
+  19     1    -   knowledge graph  —  A **knowledge graph** stores entities and typed relationships between them. **RDF** represents its statements 
+  19     7    -   RDF  —  A **knowledge graph** stores entities and typed relationships between them. **RDF** represents its statements 
+  19     1    -   triples  —  A **knowledge graph** stores entities and typed relationships between them. **RDF** represents its statements 
+  19     1    -   IRIs  —  A **knowledge graph** stores entities and typed relationships between them. **RDF** represents its statements 
+  19     1   yes  Concepts  —  A **knowledge graph** stores entities and typed relationships between them. **RDF** represents its statements 
+  21     1    -   RDF Schema (RDFS)  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     1    -   domain  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     1    -   range  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     3    -   `supplies`  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     4    -   `Vendor`  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     1   yes  RDF Schema  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  21     2    -   RDFS  —  **RDF Schema (RDFS)** adds classes, subclasses, and property rules. A property's **domain** identifies the cla
+  23     2    -   entailment  —  That is **entailment**: deriving what follows from asserted statements. The **asserted graph** contains the st
+  23     1    -   asserted graph  —  That is **entailment**: deriving what follows from asserted statements. The **asserted graph** contains the st
+  25     5    -   OWL  —  **OWL** adds more expressive ontology rules, including equivalent classes, disjoint classes, and restrictions 
+  25     1    -   OWL profile  —  **OWL** adds more expressive ontology rules, including equivalent classes, disjoint classes, and restrictions 
+  25     1   yes  Overview  —  **OWL** adds more expressive ontology rules, including equivalent classes, disjoint classes, and restrictions 
+  27     1    -   open-world assumption  —  RDFS and OWL reasoning use the **open-world assumption**: missing information is unknown, rather than false. I
+  33     4    -   SHACL  —  **SHACL** validates RDF graphs against **shapes**, declared structural expectations. A shape can require an ac
+  33     1    -   shapes  —  **SHACL** validates RDF graphs against **shapes**, declared structural expectations. A shape can require an ac
+  35     1    -   ingestion boundary  —  SHACL produces a validation report. The application refuses the record. I would put that decision in the inges
+  35     1    -   API  —  SHACL produces a validation report. The application refuses the record. I would put that decision in the inges
+  39     1    -   `incoming`  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  39     1    -   `schema`  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  39     1    -   `activeVendor`  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  39     1    -   `ex:`  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  39     2    -   `RDFType`  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  39     2    -   the example  —  My [runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.02-rdf-owl-and-s
+  58     2    -   `TestShapeRejectsTypoOnAssertedGraph`  —  “Entailment regime” here means which inference rules run. The companion test, `TestShapeRejectsTypoOnAssertedG
+  58     1    -   `ex:vendor-42`  —  “Entailment regime” here means which inference rules run. The companion test, `TestShapeRejectsTypoOnAssertedG
+  58     1    -   `ex:supplies`  —  “Entailment regime” here means which inference rules run. The companion test, `TestShapeRejectsTypoOnAssertedG
+  58     1    -   `ex:prodcut-17 is not a ex:Product`  —  “Entailment regime” here means which inference rules run. The companion test, `TestShapeRejectsTypoOnAssertedG
+  58     1    -   the companion  —  “Entailment regime” here means which inference rules run. The companion test, `TestShapeRejectsTypoOnAssertedG
+  60     1    -   Laptop  —  That contract must also admit good records. In this toy checker, the legitimate product needs an explicit Prod
+  66     5    -   SPARQL  —  Before reading the flow below, meet the retrieval step: **SPARQL** matches patterns in an RDF graph and return
+  66     1   yes  Query  —  Before reading the flow below, meet the retrieval step: **SPARQL** matches patterns in an RDF graph and return
+  72     1    -   Quarantine  —  “Quarantine” needs an operational meaning. I would retain the proposed record with its report outside the acce
+  74     1    -   provenance  —  An accepted triple still needs **provenance**, meaning where it came from, plus effective time, source authori
+  76     1    -   Valid  —  The same applies to freshness. Record which dataset version a query used, meaning the particular state of the 
+  82     1    -   Generated SPARQL  —  Generated SPARQL introduces another failure: a syntactically valid query can walk a relationship backward. For
+  84     1    -   Sequeda  —  Allemang and Sequeda evaluated ontology-based checking of generated SPARQL paths, followed by model repair, on
+  86     2    -   `LIMIT`  —  Every query also needs tenant scoping, authorization, a result limit, a timeout, and an identified dataset ver
+  88     1    -   Add RDF  —  I still start with the smallest mechanism that enforces the requirement. If a foreign key and a parameterized 

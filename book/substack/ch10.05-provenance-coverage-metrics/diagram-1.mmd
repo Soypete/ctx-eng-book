@@ -1,0 +1,28 @@
+flowchart LR
+  I[Candidate context item] --> P{Check the provenance contract for its type}
+  P -->|all required fields| IN[Include and record in manifest]
+  P -->|missing, background| DG[Include, labeled degraded]
+  P -->|missing, evidence| EX[Excluded: cannot be cited]
+  P -->|missing, action| RV[Blocked for review]
+  IN --> M[Item and field coverage by type, adapter, and version]
+  DG --> M
+  EX --> M
+  RV --> M
+  M --> G[Release gate]
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class I neutral;
+class P focus;
+class IN ok;
+class DG neutral;
+class EX denied;
+class RV denied;
+class M system;
+class G system;

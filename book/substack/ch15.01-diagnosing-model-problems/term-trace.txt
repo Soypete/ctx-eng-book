@@ -1,0 +1,24 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   Fine-tuning  —  This is an invented failure, but the shape is real. The current policy was in the context the whole time. So w
+  10     1   yes  weights  —  This is an invented failure, but the shape is real. The current policy was in the context the whole time. So w
+  12     1    -   Context engineering  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context engineering
+  20     1   yes  evaluation unit  —  So start by defining the failure. Name the **evaluation unit** (one question, one extraction, one workflow run
+  20     1    -   slices  —  So start by defining the failure. Name the **evaluation unit** (one question, one extraction, one workflow run
+  22     1    -   run manifest  —  Keep a **run manifest** for every attempt: a record of the input, the evidence the run was eligible to see, th
+  26     1   yes  ablation  —  An **ablation** is an experiment that changes exactly one part of the system and measures the result. Run them
+  28     1   yes  Lexicon  —  - **Lexicon** is the evidence itself: is the source eligible, authoritative, fresh, and actually available to 
+  29     1    -   Semantics  —  - **Semantics** is meaning: are schemas, identifiers, relationships, and definitions explicit, or is the model
+  30     1    -   Pragmatics  —  - **Pragmatics** is purpose: who is acting, what output contract applies, and where does a model's proposal en
+  32     1    -   evaluator  —  After those come retrieval and assembly (ranking, filters, placement, what got cut), orchestration (state, seq
+  46     1    -   oracle  —  | Give an **oracle** demonstration (a reference solution) | instructions or representation |
+  49     1    -   held-out  —  These are signals, not proofs. Change one variable at a time and confirm on **held-out** examples, ones you di
+  53     2    -   `Intervention`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.01-diagnosing-
+  71     1    -   possible  —  The tests cover the three exits. In the buried-passage case, the larger model passes too, and the verdict stil
+  77     1    -   Knowledge  —  **Knowledge**, meaning facts that are missing or change over time, belongs in retrieval or tools. Weights are 
+  79     1    -   Behavior  —  **Behavior**, meaning a repeated output style, terminology, or narrow format, can be a candidate for adaptatio
+  79     1   yes  constrained decoding  —  **Behavior**, meaning a repeated output style, terminology, or narrow format, can be a candidate for adaptatio
+  81     1    -   Capability  —  **Capability**, a bounded skill the model cannot perform, is a model problem only when oracle context, valid i
+  95     1    -   shadow evaluation  —  - a rollback plan and a **shadow evaluation** plan (running the new model beside the old one without serving i
+ 101     1    -   Reproduce before you assign  —  1. **Reproduce before you assign.** Require a failure to repeat across runs and named slices before anyone fil
+ 103     1    -   Change one boundary per experiment  —  3. **Change one boundary per experiment.** Reject any ablation that swaps both the context and the model in th
+ 108     1   yes  LoRA  —  The refund-limit ticket should have been closed with a ranking fix, not a training job. Next in the [series](h

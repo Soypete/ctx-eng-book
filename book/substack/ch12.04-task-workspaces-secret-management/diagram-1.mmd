@@ -1,0 +1,28 @@
+flowchart LR
+  T[Authenticated task] --> C[Create owned workspace:<br/>task ID, owner, policy v7]
+  C --> W[Workspace:<br/>task, evidence, tools,<br/>output, scratch, audit]
+  W -->|tool call with handle| B{Broker}
+  V[(Secret store)] --> B
+  B -->|credential attached here| A[(External API)]
+  A -->|result only| W
+  M[Model] <-->|reads and proposes| W
+  W --> P[Promote declared outputs]
+  P --> X[Revoke handles,<br/>then delete workspace]
+  X -.->|later call| D[Handle revoked:<br/>denied]
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class T neutral;
+class C,X system;
+class W focus;
+class B system;
+class V,A source;
+class M model;
+class P ok;
+class D denied;

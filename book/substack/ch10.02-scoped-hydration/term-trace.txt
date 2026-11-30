@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   8     8    -   Acme  —  A support agent at Acme asks the assistant for the refund policy. The assistant says it couldn't find one. Acm
+  10     1    -   tenant  —  Here is what happened. The platform is multi-tenant: many customers, each one a **tenant**, share the same sea
+  10     4    -   Globex  —  Here is what happened. The platform is multi-tenant: many customers, each one a **tenant**, share the same sea
+  12     1    -   the companion  —  This is an invented scenario, and it runs in the companion example below. Nothing unauthorized reached the mod
+  18     1    -   Context  —  Some vocabulary first. **Context** is everything the model receives for a task. A **context slot** is one piec
+  18     1    -   context slot  —  Some vocabulary first. **Context** is everything the model receives for a task. A **context slot** is one piec
+  18     1    -   Hydration  —  Some vocabulary first. **Context** is everything the model receives for a task. A **context slot** is one piec
+  18     1   yes  Scoped hydration  —  Some vocabulary first. **Context** is everything the model receives for a task. A **context slot** is one piec
+  18     1   yes  principal  —  Some vocabulary first. **Context** is everything the model receives for a task. A **context slot** is one piec
+  26     1    -   wiki  —  - A **wiki** has page and space permissions, inherited rules, and exceptions. It has to evaluate them before i
+  26     1    -   or snippets  —  - A **wiki** has page and space permissions, inherited rules, and exceptions. It has to evaluate them before i
+  27     1    -   relational database  —  - A **relational database** can use parameterized predicates, views, or row-level policies. Those only work if
+  28     1    -   search or vector index  —  - A **search or vector index** can filter during retrieval only if scope metadata was indexed. ACL changes and
+  28     2    -   ACL  —  - A **search or vector index** can filter during retrieval only if scope metadata was indexed. ACL changes and
+  29     1    -   graph  —  - A **graph** has to authorize the starting node, every edge, every intermediate hop, and the records you hydr
+  30     2    -   API  —  - An **API** needs the user's delegated identity or a narrowly scoped service credential, and it has to re-che
+  32     1    -   adapter  —  You can send all of them the same request envelope, one structure carrying tenant, user, and purpose. That coo
+  42     1    -   post-filtering  —  The Acme failure is **post-filtering**, search first and filter afterward, in its gentlest form. A search firs
+  42     1    -   candidate generation  —  The Acme failure is **post-filtering**, search first and filter afterward, in its gentlest form. A search firs
+  42     1    -   top-k  —  The Acme failure is **post-filtering**, search first and filter afterward, in its gentlest form. A search firs
+  46     1    -   Connect  —  Identity has its own trap. "Connect to the database as the user" is one design, not a guarantee. With connecti
+  52     2   yes  Denied  —  "Denied" means a document may exist and this principal may not use it for this purpose. "Empty" means there wa
+  52     2   yes  Empty  —  "Denied" means a document may exist and this principal may not use it for this purpose. "Empty" means there wa
+  52     1    -   Unsupported  —  "Denied" means a document may exist and this principal may not use it for this purpose. "Empty" means there wa
+  54     2    -   `Hydrate`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.02-scoped-hydr
+  54     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.02-scoped-hydr
+  54     1    -   `s`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.02-scoped-hydr
+  80     1    -   the example  —  Caches are the alternate path people forget. A cache entry needs a key that includes the principal and the pol
+  90     1    -   Authorize before you rank  —  1. **Authorize before you rank.** Apply tenant, principal, and purpose filters during candidate generation, an
+  97     1    -   JSON  —  Scoped hydration is reliable when every contributing store can show enforcement under the same authenticated t

@@ -1,0 +1,25 @@
+flowchart TD
+  U[User task and actor] --> G[Read grant filters records]
+  G --> R[Rank allowed records only]
+  R --> M[Model explains and proposes a refund]
+  M --> V[Host checks exact effect against approval]
+  V -->|amount or payment changed| N[Reject or ask again]
+  V -->|matches approval| A[Recheck at commit: policy, version, task]
+  A -->|deny or stale| D[Deny and audit]
+  A -->|allow| E[Executor calls refund API]
+  S[(Payment records)] --> G
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class U neutral;
+class G,R,V,E system;
+class M model;
+class N,D denied;
+class A focus;
+class S source;

@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   8     1    -   `/tenant/acme/`  —  The assistant works for a customer called Acme, and every file it can read lives under `/tenant/acme/`. The co
+   8     1    -   `/tenant/acme/../globex/evidence/policy.txt`  —  The assistant works for a customer called Acme, and every file it can read lives under `/tenant/acme/`. The co
+   8     5    -   Acme  —  The assistant works for a customer called Acme, and every file it can read lives under `/tenant/acme/`. The co
+   8     1    -   Globex  —  The assistant works for a customer called Acme, and every file it can read lives under `/tenant/acme/`. The co
+  16     1    -   agent  —  Some vocabulary first. An **agent** here is a model that proposes tool calls, such as "read this file," in a l
+  16     1   yes  host  —  Some vocabulary first. An **agent** here is a model that proposes tool calls, such as "read this file," in a l
+  16     1    -   tenant  —  Some vocabulary first. An **agent** here is a model that proposes tool calls, such as "read this file," in a l
+  18     1   yes  namespace  —  A **namespace** is the set of names a task can see. For an agent, a clean one might look like this:
+  27     1    -   mount  —  Each top-level entry is a **mount**: a name that points at some backing store, with rules about what you can d
+  27     1    -   mount table  —  Each top-level entry is a **mount**: a name that points at some backing store, with rules about what you can d
+  29     1    -   `/scratch`  —  I like this layout. Paths make ownership and lifecycle visible: you can tell at a glance that `/scratch` is th
+  29     2   yes  `/evidence`  —  I like this layout. Paths make ownership and lifecycle visible: you can tell at a glance that `/scratch` is th
+  29     2    -   `/tenant/acme`  —  I like this layout. Paths make ownership and lifecycle visible: you can tell at a glance that `/scratch` is th
+  33     1    -   Traversal  —  - **Traversal.** `/tenant/acme/../globex/...` starts with the right prefix and resolves somewhere else.
+  33     1    -   `/tenant/acme/../globex/...`  —  - **Traversal.** `/tenant/acme/../globex/...` starts with the right prefix and resolves somewhere else.
+  34     1    -   Sibling prefixes  —  - **Sibling prefixes.** `/tenant/acme-labs/...` also starts with `/tenant/acme`.
+  34     1    -   `/tenant/acme-labs/...`  —  - **Sibling prefixes.** `/tenant/acme-labs/...` also starts with `/tenant/acme`.
+  35     1    -   Symlinks  —  - **Symlinks.** A file inside Acme's folder can be a link to a file outside it, planted by a buggy or compromi
+  37     3    -   `..`  —  None of these needs a clever attacker. A model that saw `..` in some training text and a tool that writes syml
+  39     8    -   the host  —  ## Let the host bind the tenant
+  41     2    -   `/evidence/policy.txt`  —  The fix starts with one rule: **the tenant never appears in a path the model can write.** The host learns the 
+  45     1   yes  sandbox  —  That covers the namespace. It is still only one layer. The namespace names the view; the host, the operating s
+  53     1    -   Linux  —  When the agent runs code or tools, not just reads files, you need actual isolation, chosen for your threat mod
+  57     1    -   backend authorization  —  Two more rules I'd tape to the monitor. Deny network destinations the task didn't declare, and mount only what
+  59     2    -   CPU  —  Resource limits matter too: CPU, memory, wall time, process count, storage, output size, and tool-call count. 
+  77     1   yes  `ns`  —  The core of the resolver is short. `ns` is the task's namespace and `p` is the path the model proposed. Each m
+  77     1    -   `p`  —  The core of the resolver is short. `ns` is the task's namespace and `p` is the path the model proposed. Each m
+  77     1    -   `os.Root`  —  The core of the resolver is short. `ns` is the task's namespace and `p` is the path the model proposed. Each m
+ 105     1    -   `fork`  —  Then measure it: escape attempts, policy denials, resource-limit terminations, leaked mounts, cleanup time, no
+ 105     1    -   `exec`  —  Then measure it: escape attempts, policy denials, resource-limit terminations, leaked mounts, cleanup time, no
