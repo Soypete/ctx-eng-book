@@ -1,4 +1,57 @@
-## Editor Review — book/substack/ch08.07-ontology-guided-information-extraction/draft.md (Post mode)
+## Editor Review — book/substack/ch08.07-ontology-guided-information-extraction/post.md (Post mode, Phase 3)
+
+### Verdict
+ship. No open cohesion findings; nothing needed fixing in `post.md`.
+
+Cold read: the editor's own read plus `python3 .claude/skills/editor/scripts/term_trace.py post.md`. Astra had no Miriah's notes to apply (all three `## Miriah's notes` sections are empty; author OK'd the rewrite without notes).
+
+### Concept trace (post.md)
+| term | first use | explained at | status |
+|---|---|---|---|
+| knowledge graph | L9 ("the company's graph of who works with whom") | L9 gloss, L19 definition | ok |
+| extraction model / information extraction | L9 | L9 (plain words), L19 definition | ok |
+| schema | L11 | L11 ("its rules for permitted types and relationships") | ok |
+| ontology | L13 | L13 gloss | ok |
+| candidate | L19 | L19 | ok |
+| domain / range | L21 | L21 | ok |
+| extraction contract | L29 | L29 | ok |
+| companion Go example, `Compile`, `Contract` | L31 | L31 | ok |
+| source span / provenance | L40 | L40 | ok (new in rewrite; defined in place) |
+| `unknown` / `ambiguous` / `out_of_scope` | L41 | L41 | ok |
+| `Negated` | L43 | L43, L69 | ok |
+| accept / review / quarantine, promotion decision, `Decide` | L47 | L47 | ok; defined before the diagram |
+| `c`, `x` | L49 | L49 | ok |
+| entity resolution / source entailment | L75 | L75 | ok; defined before the diagram node that names them |
+| review yield | L97 | L97 | ok |
+| conventional language-processing library | L97 | L97 (described in place; spaCy not named or linked) | ok |
+
+### Findings (most severe first)
+1. [evidence] L95: "guidance costs prompt space, contract maintenance, and review time" is stated as an engineering argument, not a result, and the post says so. Keep.
+2. [evidence] L71, L81, L85: the rewrite adds explicit limits of the example (no occurrence location, no end-dating, no backfill policy, no persistent queue). These are statements about what the code does not do, not new claims about the world; consistent with `main.go`.
+3. [voice] L43 and L71 both use "Don't mistake / doesn't prove" hedges about the example; slightly repetitive but each guards a different overreading. No change.
+
+### Phase 3 checklist
+- Front matter (title, subtitle, module, mood, scheduled): present. Title matches `thumbnail.html`.
+- Length: 1,504 words (900–1,600). Stands alone; no chapter references.
+- Diagram: absolute raw GitHub image link with caption; no mermaid block; `diagram-1.mmd` and `diagram-1.png` tracked and unchanged by Astra.
+- Code excerpt: 13 lines, verbatim from `book/examples/ch08.07-ontology-guided-information-extraction/main.go` L80–L92; gofmt clean, `go vet` and `go test -count=1` pass; `go.mod` present. Post links to the folder.
+- `## Guidelines`: 6 imperative, testable rules, each traceable to a section.
+- Links: all absolute. No numbers or citations; concepts (entailment, provenance, temporal context, migration, review yield, entity resolution, `out_of_scope`) all appear in the module.
+- `git status`: only `post.md` (new) and `astra-summary.md` changed.
+- `scripts/substack_draft.py --dry-run`: succeeds, 40 body nodes, cover `thumbnail.png`.
+
+### Cohesion with neighbors
+- Previous: L15 bridges from ch08.06 (does the graph contain the properties a task needs) in one sentence without depending on it.
+- Next: L110 points to ch08.08 extraction-method selection, "as an experiment rather than a default".
+
+### What's working
+- The negated `reports_to` and the novel `mentors` carry the whole post and both reappear in the tests and Guidelines.
+- The rewrite is more honest about the example's limits than the draft was.
+
+---
+
+## Earlier pass — draft.md (Phase 1)
+
 
 ### Verdict
 ship (after the in-place fixes below; no open cohesion findings)

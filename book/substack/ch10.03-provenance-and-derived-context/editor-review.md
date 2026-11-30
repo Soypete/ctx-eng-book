@@ -1,59 +1,45 @@
-## Editor Review — ch10.03-provenance-and-derived-context/draft.md (Post mode)
+## Editor Review — ch10.03-provenance-and-derived-context/post.md (Post mode)
 
 ### Verdict
 
-**ship** (for persona review). Phase 1 pass, 2026-11-29. Six cohesion findings were fixed in the draft; none remain open. Line numbers refer to `draft.md` after the fixes.
+**ship**. Phase 3 pass on Astra's `post.md`, 2026-11-29. Two cohesion findings were fixed in `post.md`; none remain open. The Phase 1 review of `draft.md` is superseded by this one.
 
 ### Concept trace
 
-Ran `.claude/skills/editor/scripts/term_trace.py draft.md`; raw candidates are in `term-trace.txt`. Manual review below. No cold-read subagent was available in this run, so the trace is from a single (contaminated) reader; the persona reviews should act as the cold read.
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`; raw candidates are in `term-trace.txt`. Single-reader manual review below.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| embedding | L10 | L10 (parenthetical: the vector the search index uses) | fixed (was never explained) |
-| support rep (human) vs assistant | L8 | L8 | fixed (was "a different agent", ambiguous with AI agents) |
-| context item | L18 | L18 | explained at introduction |
-| derived context | L18 | L18 | explained at introduction |
-| purpose / retention / tenant | L24–26 | L24–26 | fixed (tenant was used at L28 before the list; list moved above) |
-| child / parents | L28 | L28 | fixed (was used without definition) |
-| provenance | L32 | L32 | explained at introduction |
-| lineage | L34 | L34 ("the stored version of that path") | explained at introduction |
-| `transform`, `policy_decision` | L41–42 | L48 | explained right after the record |
-| tombstone | L50 (diagram) | L50 | fixed (was defined at L73, after the diagram used it) |
-| companion example, `p`, `child`, `ErrMixedTenants`, `intersect` | L58–70 | L58 and inline comments | fixed (`p`/`child` now named before the excerpt) |
-| replay | L79 | L81 | fixed ("an assembly" replaced with plain wording) |
-| deletion / descendant | L50, L83 | L83 | explained in context |
-| orphaned items | L85 | L85 | fixed (was never explained) |
-
-Introduction order: deleted-ticket failure → context item → derived context → purpose/retention/tenant → child/parents → provenance → lineage record → tombstone → diagram → inheritance code → replay → deletion → evaluation → lineage is not proof → guidelines.
+| embedding | hook | hook (parenthetical: the vector the search index uses) | explained at introduction |
+| context item / derived context | "Shorter does not mean unrestricted" | same paragraph | explained at introduction |
+| child / parents | same section | same paragraph | explained at introduction |
+| purpose / retention / tenant | same section | same paragraph | explained at introduction |
+| provenance / lineage | "Keep the path" | same paragraph | explained at introduction |
+| effective vs retrieval time | lineage record list | next paragraph | explained right after use |
+| tombstone | before the diagram | before the diagram | explained at introduction |
+| `Derive`, `Usable`, `id`/`tenant`/`purpose` | "Put the rule where context enters" | lead-in to the excerpt | explained at introduction |
+| context assembly | "Make deletion reach the answer" | same sentence | fixed (was used without a gloss) |
+| replay | "Make deletion reach the answer" | same paragraph | explained at introduction |
+| orphaned items | evaluation checks | same bullet | explained in context |
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L22–28: "tenant" and "purpose" were used in the inheritance paragraph before the three-term list defined them. The list now comes first.
-2. [cohesion, fixed] L50/L73: the diagram shows tombstoning before the post defined "tombstone". Definition moved above the diagram.
-3. [cohesion, fixed] L28: "child" and "parents" were used without definition; one sentence now names them.
-4. [cohesion, fixed] L10, L81, L85: "embedding", "an assembly", and "orphaned items" were unexplained; each now has a plain-words gloss or rewording.
-5. [cohesion, fixed] L8: "a different agent" read as an AI agent in an AI post; now "support rep".
-6. [altitude, fixed] L58: the excerpt's `p` and `child` were unnamed; the lead-in sentence now says what they are.
-7. [evidence, note] No numbers or citations. The deleted-ticket scenario is explicitly invented; the "30 days" and purpose names are example data from the companion code. The lineage record JSON, inheritance rule, replay/deletion design, test list, and metrics all come from the module. The module's Lexicon/Semantics/Pragmatics framing and its references to "the curriculum" were deliberately dropped as internal context.
+1. [cohesion, fixed] Bridge in was missing: Astra dropped the sentence linking to the previous post (ch10.02, "Authorize Before You Rank"). Restored as one standalone sentence after the hook.
+2. [cohesion, fixed] "context assembly" was used without explanation; now glossed as the step that gathers items into the model's prompt.
+3. [evidence, note] No numbers or citations. Lineage fields, inheritance rule ("at least as restrictive"), hashes/protected stores, deletion through derived artifacts and indexes, the test list, and the metrics all come from the module. "Do not restart the retention clock" and "replay does not reproduce the model's answer" are direct inferences from the module's "derivation does not shed retention" and replay-of-assembly framing, not new claims. The scenario is labeled invented.
 
 ### Neighbor check
 
-- Series: L12 names the series and links it.
-- Bridge in: L12 summarizes the previous post (ch10.02 scoped hydration: authorization shapes what each store may return before ranking or caching) in one sentence without depending on it. The ch10.02 draft did not exist yet; the bridge and hook were written from its outline and module, and the hook (deletion surviving in derived items) does not reuse ch10.02's subject (unauthorized candidates and caches).
-- Bridge out: L100 points to ch10.04 (access vs. use: authorized data used for the wrong purpose), matching its outline.
+- Series: closing line names and links the series.
+- Bridge in: one sentence summarizing ch10.02 (authorization shapes what each store returns before ranking or caching); the post does not depend on it.
+- Bridge out: points to ch10.04 (permission to read is not permission to use for every job).
 
 ### Code
 
-`book/examples/ch10.03-provenance-and-derived-context/`: excerpt (L60–71, 11 lines) matches `main.go` verbatim. `gofmt -l .` clean, `go vet .`, `go test .` (4 tests), and `go run .` pass.
+Excerpt (`Usable`, 13 lines incl. doc comment) matches `main.go` verbatim. `gofmt -l .` clean, `go vet .`, `go test .` (4 tests) pass. The post's description of the example's limits (no expiry check, no real authz, no index purge) matches the code.
 
 ### What's working
 
-- One argument from hook to close: derived context keeps its parents' restrictions, and lineage is what lets you delete, correct, and explain it.
-- The diagram caption names the two things to notice (purpose not inherited; deletion follows lineage).
-- "Lineage is not proof" keeps the module's caution without hedging every section.
+- One argument from hook to close, and an honest "what the example does not prove" paragraph.
+- Diagram caption names the two things to notice.
 - Six imperative, testable guidelines, each traceable to a section.
-
-### Next step
-
-Run the three persona reviews on `draft.md`.

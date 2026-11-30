@@ -1,3 +1,52 @@
+## Editor Review — ch07.04-hydration-coverage-and-retrieval-success/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 pass on Astra's `post.md`, 2026-11-29. Four findings, all fixed in `post.md`; no open cohesion, argument, or evidence findings. No Miriah's notes were given in any review (author OK to rewrite without notes); `astra-summary.md` is empty. Cold-read subagent not run (batch run); the manual trace below substitutes for it.
+
+### Concept trace (line numbers refer to `post.md` after fixes)
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| context | L11 | L11 | explained at introduction |
+| retrieval | L9 (plain sense) | L11 | ok |
+| series / previous post | L13 | L13 (one-line bridge from "Fast Is Not Fresh") | fixed (bridge in was missing) |
+| slot, authority | L21 | L21 | explained at introduction |
+| plan version | L30 | L30 | explained at introduction |
+| hydrated, contract | L32 | L32 (contract parts glossed in plain language) | explained at introduction |
+| hydration coverage | L38 | L38, as a proposed metric | explained at introduction |
+| policy gate, degrade | L44 | L44 | explained at introduction (before diagram at L46) |
+| typed outcomes | L52–63 | each list item | explained in context |
+| context budget | L63 | L63 | explained at introduction |
+| assembly manifest | L71 | L71 | explained at introduction |
+| `Slot`, `hydrated` (code) | L84 | L84 | explained in context |
+
+Introduction order: context → retrieval → availability vs. readiness → series bridge → slot + authority → plan version → hydrated/contract → hydration coverage → required/optional pairs → policy gate (proceed/degrade/stop) → diagram → typed outcomes → assembly manifest → code → tracing and alerts → what the model is told → limits → guidelines → close.
+
+### Findings (most severe first)
+
+1. [cohesion, fixed] L13: Astra dropped the series mention and the bridge from the previous post. Added one line naming the context engineering series and bridging from ch07.03 ("Fast Is Not Fresh") without depending on it.
+2. [flow, fixed] L9 vs. L17: the hook said every call succeeded and the policy was "missing", then L17 repeated "zero basis for authorizing the refund" for a different scenario (two of three sources succeeded). The hook now matches the module and the companion example (all calls returned; the policy payload had no current refund rule), and L17 no longer repeats the hook's sentence.
+3. [cohesion, fixed] L125: "the source inventory" was internal framing from the module. The close now says the next post goes outside our own systems, to Wikipedia and the open web, matching ch07.05's title.
+4. [voice, fixed] L36: "stale projections" was unexplained jargon; now "stale copies".
+5. [evidence, note] Every number and claim traces to the module: the four refund slots, `2/3 required`, `1/1 optional`, the outcome list, tracing fields, alerting on consequences, capability signal to the model, failure-injection tests, and the limits paragraph. No new citations or numbers crept in.
+
+### Phase 3 checklist
+
+- Front matter present (title, subtitle, module, mood, scheduled); ~1,540 words of prose (in range); no "as we saw in Chapter N".
+- Diagram: `diagram-1.png` embedded by absolute raw GitHub URL with a caption; no ```mermaid block; `.mmd` and PNG both exist and are tracked; diagram unchanged by Astra.
+- Code excerpt is 13 lines and matches `coverage` and `decide` in `book/examples/ch07.04-hydration-coverage-and-retrieval-success/hydration.py` verbatim; the post links to the folder. Python example: `py_compile`, `python3 hydration.py` (`calls returned: 4/4`, `required covered: 2/3`, `decision: stop`), and `python3 -m unittest -v` (7 tests) pass. Not Go, so no `go.mod`.
+- `## Guidelines` has six imperative rules, each traceable to a section.
+- All links absolute. `scripts/substack_draft.py --dry-run` succeeds with a 41-node body.
+- Title matches `thumbnail.html`; thumbnail not re-rendered.
+- Astra's changes: only `post.md` (new, untracked) in the module folder; `astra-summary.md` is empty.
+
+### Next step
+
+Mark ready.
+
+---
+
 ## Editor Review — ch07.04-hydration-coverage-and-retrieval-success/draft.md (Post mode)
 
 ### Verdict

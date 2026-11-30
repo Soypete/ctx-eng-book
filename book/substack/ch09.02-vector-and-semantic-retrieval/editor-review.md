@@ -59,3 +59,38 @@ Introduction order: failure scene → series bridge (query routing) → semantic
 ### Next step
 
 Persona reviews (step 5).
+
+---
+
+## Editor Review — post.md (Phase 3, Post mode), 2026-11-29
+
+### Verdict
+
+**ship** — one cohesion finding (missing bridge from the previous post) fixed in `post.md`; no open cohesion, argument, or evidence findings. Miriah's notes were empty in all three reviews (author OK'd the rewrite without notes).
+
+### Concept trace (post.md)
+
+Every term of art is explained at or before first use: semantic search (thesis paragraph), embedding, dense retrieval / vector search, chunk, cosine similarity, top-k, candidates, pipeline, evidence unit, metadata, tenant, authority, canonical source, hydration, provenance, vector normalization, the companion example (`acme`, `globex`, `ix`, `model`, `q`, `f`, `qn`, `cands`), approximate nearest-neighbor search (ANN), judged workload. "Index" is used before a formal gloss but is self-evident from the dense-retrieval paragraph.
+
+### Findings
+
+1. [cohesion, fixed] Astra dropped the bridge from ch09.01 ("Don't Search for What You Can Look Up"). Restored one sentence after the hook: routing a question before retrieving (an account's current plan is a lookup, not a search), then "This post covers the questions where search is the right route." It stands alone for a reader who has not seen ch09.01.
+2. [evidence, note] No numbers or citations. Claims checked against the module: candidate generation vs authority, lost identifiers/dates, evidence-aligned chunking, pre-ranking metadata constraints, no secrets/unrestricted ACLs in an unenforceable index, canonical content + ingestion/source/embedding/deletion records, correction/deletion/rebuild propagation, versioned retrieval system incl. normalization, ANN accuracy/latency/memory tradeoff, the five metrics, lexical/structured baselines. No new claims.
+3. [flow, note] Body is ~1,556 words (in range, 900–1,600).
+
+### Neighbor check
+
+- Previous (ch09.01): bridged (finding 1). Hook does not reuse ch09.01's Acme plan example beyond the one-sentence summary.
+- Next (ch09.03, graph and hybrid retrieval): close points to combining dense candidates with keyword results and relationship paths.
+
+### Phase 3 checklist
+
+- Front matter (title, subtitle, module, mood, scheduled): present.
+- Standalone; no "as we saw in Chapter N".
+- Diagram: `diagram-1.png` linked by absolute raw GitHub URL with caption; no ```mermaid block; `.mmd` and PNG unchanged and committed.
+- Code excerpt: 13 lines, verbatim match to `main.go` L78–90; post links to the example folder. `go.mod` present; `gofmt -l` clean, `go vet`, `go test -count=1` (pass), `go run .` output matches the post's results table.
+- `## Guidelines`: 6 imperative, testable rules.
+- All links absolute.
+- Thumbnail: `thumbnail.html` title matches `post.md` title; no re-render needed.
+- Astra changed only `post.md` and `astra-summary.md`.
+- `scripts/substack_draft.py --dry-run`: exits 0, 40 body nodes.

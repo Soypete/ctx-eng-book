@@ -1,20 +1,22 @@
 line  uses  def?  term  —  first-use context
-  10     1    -   FAQ  —  Here is the invented case. A customer asks whether they can get a refund 45 days after purchase. The refund po
-  16     1    -   boundary  —  My argument: precision and recall are only meaningful when you say what was judged, against what bounded set, 
-  16     1    -   the pipeline  —  My argument: precision and recall are only meaningful when you say what was judged, against what bounded set, 
-  20     1   yes  Retrieval  —  Quick refresher, because the definitions carry the whole argument. **Retrieval** is the step that finds candid
-  20     1   yes  Precision  —  Quick refresher, because the definitions carry the whole argument. **Retrieval** is the step that finds candid
-  20     1   yes  Recall  —  Quick refresher, because the definitions carry the whole argument. **Retrieval** is the step that finds candid
-  27     1    -   relevance judgment  —  Both numbers need a **relevance judgment**: a person (or a labeling process you trust) deciding which items ac
-  29     3    -   k  —  When order matters, use ranking metrics such as precision at *k* (precision over the top *k* results), recall 
-  35     1    -   Confluence  —  Recall is harder, because its denominator is "every relevant item that exists." For open-ended relevance, that
-  43     1    -   context assembler  —  Between the retriever and the model sits the **context assembler**: the code that takes ranked candidates and 
-  45     1    -   included  —  In the refund example, retrieval recall was perfect. Recall over the *included* evidence was half. Both number
-  47     1    -   context precision  —  That is why I use a second view, which I call **context precision**: the share of the evidence that made it in
-  53     1    -   evidence unit  —  An **evidence unit** is whatever you can judge consistently: a passage, a structured field, a graph path, a co
-  63     1   yes  `judged`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.05-context-pre
-  63     2    -   `Score`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.05-context-pre
-  63     1    -   IDs  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.05-context-pre
-  98     1    -   required slot  —  For high-consequence actions, don't leave required state to relevance ranking at all. Treat it as a **required
- 106     1    -   ablation  —  The same setup answers the adoption question. Did graph expansion (following relationships to related records)
- 115     1    -   Inject failures and ablate components,  —  6. **Inject failures and ablate components,** and confirm the metric for the affected boundary is the one that
+  13     1    -   boundary  —  I want measurements at each **boundary**: a point in the pipeline where we can inspect what passed through. Wh
+  13     1    -   the pipeline  —  I want measurements at each **boundary**: a point in the pipeline where we can inspect what passed through. Wh
+  17     1    -   Retrieval  —  **Retrieval** finds candidate documents or passages for a task. **Precision** is the share of retrieved items 
+  17     2   yes  Precision  —  **Retrieval** finds candidate documents or passages for a task. **Precision** is the share of retrieved items 
+  17     1   yes  Recall  —  **Retrieval** finds candidate documents or passages for a task. **Precision** is the share of retrieved items 
+  19     1    -   relevance judgment  —  A **relevance judgment** labels whether an item matters for the task. A **judged set** supplies the evidence a
+  19     1    -   judged set  —  A **relevance judgment** labels whether an item matters for the task. A **judged set** supplies the evidence a
+  32     1    -   evidence unit  —  To start, choose representative tasks and have reviewers identify their required evidence in a particular sour
+  38     1   yes  context assembler  —  The **context assembler** is the code that builds the model's prompt from retrieved candidates. It can expand 
+  42     1    -   context precision  —  I use **context precision** here for the fraction of included evidence units judged useful to the task. **Cont
+  42     1    -   Context recall  —  I use **context precision** here for the fraction of included evidence units judged useful to the task. **Cont
+  55     1    -   Assembly  —  *Follow the arrow from Assembly to Precision and recall: that is where evidence lost to truncation becomes vis
+  59     1    -   `go run .`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.05-context-precisio
+  61     2    -   `Unit`  —  Here is its recall function. `Unit` represents an evidence unit with an ID; `judged` contains the relevant IDs
+  61     1    -   `judged`  —  Here is its recall function. `Unit` represents an evidence unit with an ID; `judged` contains the relevant IDs
+  61     2    -   `Score`  —  Here is its recall function. `Unit` represents an evidence unit with an ID; `judged` contains the relevant IDs
+  61     2    -   IDs  —  Here is its recall function. `Unit` represents an evidence unit with an ID; `judged` contains the relevant IDs
+  83     1    -   `seen`  —  There is a deliberate distinction to notice in the full program: precision counts returned occurrences, includ
+  85     1   yes  the example  —  The example is a small diagnostic, not a complete evaluation system. It doesn't label answer support or source
+ 114     1    -   required slots  —  For high-consequence actions, put required authoritative state in **required slots**: declared inputs the task
+ 121     1    -   Report counts and duplicate-handling rules  —  - **Report counts and duplicate-handling rules.** Make clear whether a metric counts occurrences or distinct e

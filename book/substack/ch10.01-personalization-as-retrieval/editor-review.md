@@ -1,59 +1,55 @@
-## Editor Review — ch10.01-personalization-as-retrieval/draft.md (Post mode)
+## Editor Review — ch10.01-personalization-as-retrieval/post.md (Post mode)
 
 ### Verdict
 
-**ship** (for persona review). Five cohesion findings were fixed in the draft. No open cohesion, argument, or evidence findings remain. Phase 1 pass, 2026-11-29.
+**ship**. Phase 3 pass on Astra's `post.md`, 2026-11-29. Two cohesion findings (a missing bridge from the previous post and one internal reference) were fixed in place. No open cohesion, argument, or evidence findings remain. The earlier Phase 1 review of `draft.md` is superseded by this one.
 
 ### Concept trace
 
-I ran `.claude/skills/editor/scripts/term_trace.py draft.md`. The raw candidates are in `term-trace.txt`, which was generated before the fixes, so its line numbers are approximate. The table below adds a manual top-to-bottom read. Line numbers refer to the current `draft.md`.
-
-No cold-read subagent was available in this run. The persona reviews in step 5 are the first readers who see only the draft.
+I ran `.claude/skills/editor/scripts/term_trace.py post.md` and then read the post top to bottom. Line numbers refer to the current `post.md`. No cold-read subagent was run in this pass.
 
 | term | first use | explained at | status |
 |---|---|---|---|
-| tenant | L8 | L8 ("one customer organization's slice of a shared system") | explained at introduction |
-| tool call | L10 | L10 | fixed (was used at L10, but only implied at L30) |
-| memory (as a feature) | L14 | L14 | explained at introduction |
-| personalization | L18 | L18 | explained at introduction |
-| retrieval / context | L20 | L20 | explained at introduction |
-| Lexicon / Semantics / Pragmatics | L24 | L24 | explained at introduction; now says "whose data it is" instead of the bare word "subject" |
-| agent / host | L30 | L30 | explained at introduction |
-| envelope | L32 | L32, with the JSON right after it | explained at introduction |
-| principal / actor / purpose | L36–39 (JSON) | L46 | explained right after the example; acceptable |
-| authorization decision | L52 | L52 | explained at introduction |
-| retrieval adapter | L54 (L56 caption, L60) | L54 | fixed (was used in the caption and the ABAC paragraph without a definition) |
-| ABAC | L60 | L60 | explained at introduction |
-| policy version | L68 | L68 ("the policy version that allowed it"); the decision record at L90 | explained in context |
-| companion example, `f`, `env`, `s.Revoked` | L72 | L72 | explained at introduction |
+| tenant | L11 | L11 ("one customer organization's slice of a shared system") | explained at introduction |
+| tool call | L13 | L13 | explained at introduction |
+| guardrail (bridge) | L15 | L15 ("a check at a named boundary") | fixed: bridge added |
+| memory (as a feature) | L15 | L15 | explained at introduction |
+| personalization | L19 | L19 | explained at introduction |
+| retrieval / context | L21 | L21 | explained at introduction |
+| agent / host | L31 | L31 | explained at introduction; host is used consistently |
+| envelope | L33 | L33 | explained at introduction |
+| principal / actor | L33 | L33 | explained at introduction |
+| companion example, `Session`, `Task`, `ToolArgs` | L35 | L35 | explained at introduction; labeled in-memory, invented data |
+| `PolicyVersion`, `resolve_support_case` | L54 | L54 | explained right after the code |
+| authorization decision | L62 | L62 | explained at introduction |
+| retrieval adapter | L64 | L64 | explained before the diagram uses it |
+| subject | L64 | L64 ("the person the fact describes") | explained at introduction |
+| `Tenant`, `Subject`, `Explicit`, `Purposes`, `SupersededBy`, `ExpiresAt` | L74 | L72–74 (the data contract) | explained in context |
+| derived context / summary | L80 | L78–80 | explained at introduction |
 | decision record | L90 | L90 | explained at introduction |
 
-Introduction order: tenant → tool call → personalization → retrieval/context → Lexicon/Semantics/Pragmatics → agent/host → envelope → principal/actor/purpose → authorization decision → retrieval adapter → diagram → ABAC → purpose limits on use → code → decision record → guidelines.
+Introduction order: tenant → tool call → bridge (guardrail) → personalization → retrieval/context → agent/host → envelope → principal/actor → code → authorization decision → retrieval adapter → diagram → data contract → derived context → decision record → tests → guidelines.
 
 ### Findings (most severe first)
 
-1. [cohesion, fixed] L10: "tool call" was the mechanism of the opening failure, but it wasn't explained, and "agent" only arrives at L30. L10 now defines it in one clause.
-2. [cohesion, fixed] L54/L56/L60: "retrieval adapter" or "adapter" appeared in the diagram caption and the ABAC paragraph without a definition. L54 now says an adapter is the code behind each door that turns a request into a query against that one store.
-3. [cohesion, fixed] L10/L30/L90: the hook (a cross-tenant leak) and the host section (the model chooses the user) described two different failures. The hook now names both causes: the user ID came from the tool call, and tenant was never checked. L30 and L90 now point back to both halves, and the tests cover both.
-4. [cohesion, fixed] L66: "support agent" could mean a human or the defined term *agent*. It now reads "support workflow".
-5. [cohesion, fixed] L24: "subject" was used as a term of art before anything explained it. It now reads "whose data it is". The code excerpt's `f.Subject` is clear in context.
-6. [evidence, note] Every substantive claim traces to the module: an envelope built from authenticated state rather than model arguments; decision separated from enforcement at every boundary; ABAC's costs and its alternatives; consent, purpose, and retention limits; the address and household-inference example; recording purpose and policy version; tests for cross-tenant access, purpose mismatch, revoked consent, and caches after logout. The post has no numbers and no citations. The opening failure is labeled as invented. "ABAC is recommended a lot" is the author's framing, not a sourced claim.
-7. [altitude, note] L74–87: the 13-line excerpt is the `deny` switch from `book/examples/ch10.01-personalization-as-retrieval/main.go`, without its expiry case and final return. The prose says it is "abridged" and that "the full adapter also checks expiry". gofmt is clean, and `go vet .`, `go test .`, and `go run .` all pass.
-8. [voice, note] The module's internal "curriculum" asset (`Three_Kinds_of_Memory.py`) and its Mermaid were left out of the post, because they are the author's working context. The post uses a simpler diagram focused on the envelope.
+1. [cohesion, fixed] L15: Astra dropped the bridge from the previous post (ch10.00, "Every Guardrail Needs an Address"). L15 now opens with one sentence naming the series and the guardrail-at-a-named-boundary argument, without depending on the reader having seen it.
+2. [cohesion, fixed] L84: "The module's requirement" leaked the author's working context. It now reads "The requirement".
+3. [evidence, note] Every substantive claim traces to the module: personalization as a data-access decision, memory not being an authorization model, the envelope derived from authenticated state and task policy, decision separated from enforcement at every boundary, the address versus inferred household example, recording purpose and policy version, minimizing fields and expiring context artifacts, derived state not escaping source restrictions, and tests for cross-tenant identity, purpose mismatch, changed consent, revoked access, and cached results after logout. The post has no numbers and no external citations. The opening failure is labeled as invented.
+4. [voice, minor] L35, L56, L58, L70, L74, L84: scope caveats about the example recur in most sections ("not a complete resource-scope policy engine", "a teaching implementation", "I would not claim"). Each is accurate and the honesty is useful, but together they read as a hedging stack. Optional author trim; not a blocker.
+5. [altitude, note] L38–52: the 14-line excerpt is `NewEnvelope` verbatim from `book/examples/ch10.01-personalization-as-retrieval/main.go` (L46–59). gofmt is clean; `go vet` and `go test` pass.
 
 ### Neighbor check
 
-- Series: L12 names the context engineering series and links to it.
-- Bridge in: L12 picks up the previous post's argument (ch10.00: a guardrail is an enforceable check at a named boundary) in one sentence, and the post doesn't depend on having read it. The ch10.00 draft did not exist when this pass ran, so the bridge comes from its outline. The hook (a support assistant leaking an address) doesn't repeat ch10.00's expense-action example. Recheck the wording once that post's title is settled.
-- Bridge out: L92 and L104 point to ch10.02 (scoped hydration across several stores: caches, indexes, and service credentials as side doors), which matches its outline.
+- Series: L15 and L104 name the context engineering series; L104 links to it.
+- Bridge in: L15, from ch10.00's argument; the hook (support assistant leaking an address) does not repeat ch10.00's example.
+- Bridge out: L104 points to applying the contract across different stores, which matches ch10.02 ("Authorize Before You Rank").
 
 ### What's working
 
-- One argument runs from the hook to the close: a prompt can't do authorization; the envelope plus enforcement in the adapter can.
-- The code tests exactly the two halves of the opening failure, plus purpose, consent, supersession, and expiry.
-- The post is honest about scope (one store, in memory), and that limit leads straight into the next post.
-- Seven imperative guidelines, each with a test and each traceable to a section.
+- One argument from hook to close: a prompt cannot do authorization; an envelope built from trusted state plus enforcement at the adapter can.
+- The tests cover both halves of the opening bug (model-supplied user ID, same ID in another tenant), plus purpose, supersession, expiry, and consent.
+- Seven imperative, testable guidelines, each traceable to a section.
 
 ### Next step
 
-Run the persona reviews (step 5) against `draft.md`.
+Mark `ready`; optionally trim the repeated example caveats (finding 4) by hand.

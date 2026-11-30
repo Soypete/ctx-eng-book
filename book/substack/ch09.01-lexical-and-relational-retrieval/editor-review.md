@@ -61,3 +61,65 @@ to dense retrieval.
 
 ### Next step
 Send draft.md to the three persona reviews.
+
+---
+
+## Editor Review — book/substack/ch09.01-lexical-and-relational-retrieval/post.md (Post mode, Phase 3 after Astra)
+
+### Verdict
+ship (one cohesion fix applied to post.md in this pass)
+
+Helper: `term_trace.py post.md` plus a manual top-to-bottom read. No cold-read subagent
+in this run.
+
+### Concept trace
+| term | first use | explained at | status |
+|---|---|---|---|
+| context engineering | L13 | L13, same sentence | ok |
+| retrieval | L19 | L19 | ok |
+| lexical search / BM25 | L21 | L21 | ok |
+| dense search / embeddings | L22 | L22 | ok |
+| graph traversal | L23 | L23 | ok |
+| relational lookup / system of record | L24 | L24 | ok (one name throughout) |
+| candidates | L26 | L26 | ok |
+| scope / tenant | L28 | L28 | ok |
+| companion Go example, `Need` | L40 | L40 | ok (introduced with link before use) |
+| `Route`, `codeLike` | L42 | L42, before the excerpt | ok |
+| analyzer | L68 | L68 | ok |
+| keyword field | L72 | L72 | ok |
+| effective time | L78 | L78 | ok |
+| provenance / fusion step | L94 | L94 | ok |
+| judged queries | L96 | L96 | ok |
+
+Introduction order: invented failure → context engineering / series → bridge from the
+multilingual-extraction post → retrieval and its four routes → candidates vs. lookup →
+scope/tenant → diagram → route before searching (companion example) → BM25 ≠ exact
+match → lookup contract (freshness, authority, "not found") → deliberate hybrids and
+per-route tests → Guidelines → bridge to dense retrieval.
+
+### Findings (most severe first)
+1. [cohesion] L13: Astra dropped the bridge from the previous post (ch08.10, per-language
+   accuracy scores) that the draft had → restored as one sentence that doesn't depend on
+   having read it → fixed in post.md.
+
+No other findings. All glosses added in the draft pass survived the rewrite; no internal
+references leak; every number/claim traces to the module (BM25 factors, analyzer and
+keyword-field caveat, parameterization/row-level policy/isolation, judged queries and
+lookup failure cases, the bridge to dense retrieval). The "not found" rule is worded as
+the author's argument.
+
+### Phase 3 checklist
+- Front matter (title, subtitle, module, mood, scheduled) present; ~1,520 words.
+- Stands alone; no "as we saw in Chapter N".
+- diagram-1.png embedded by absolute raw GitHub URL with caption; no mermaid block;
+  diagram-1.mmd and .png committed and unchanged.
+- Code excerpt (11 lines) matches `Classify` in book/examples/.../retrieval.go;
+  gofmt clean, go vet and go test pass; go.mod present; post links to the folder.
+- `## Guidelines` has 7 imperative rules, each traceable to the post.
+- All links absolute. Miriah's notes empty (author OK to proceed without notes).
+- Only post.md is new in the module folder (astra-summary.md empty); thumbnail.html
+  title matches post.md, so no re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+
+### Next step
+Mark ready.

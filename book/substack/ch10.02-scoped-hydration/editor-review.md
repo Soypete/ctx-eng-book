@@ -63,3 +63,50 @@ The 15-line excerpt matches `Hydrate` in `book/examples/ch10.02-scoped-hydration
 ### Next step
 
 Run the three persona reviews (step 5) on `draft.md`.
+
+---
+
+## Editor Review — ch10.02-scoped-hydration/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship.** Phase 3 pass, 2026-11-29, after the Astra rewrite. One cohesion finding was fixed in `post.md`. None remain open. Miriah's notes sections were empty (author OK to rewrite without notes).
+
+### Concept trace (post.md)
+
+| term | explained at |
+|---|---|
+| tenant (Acme, Globex) | hook, "each called a tenant" |
+| context / context slot / hydration / scoped hydration / principal | "The boundary belongs inside each store" |
+| adapter / capability contract | same section, at first use |
+| request envelope / ineligible / trusted mediation layer | same section, at first use |
+| candidate generation / ranking / top-k / post-filtering | "Filter before results compete", first paragraph |
+| policy version | cache paragraph, at first use |
+| assembler / slot outcomes | defined just before the diagram |
+| `Hydrate`, `p`, `s`, `k` | glossed before the excerpt |
+| access-control list (ACL) | freshness paragraph, at first use |
+| derived path | **fixed**: now glossed as "an index, summary, or cache built from the source" |
+| provenance | closing line, at first use |
+
+### Findings
+
+1. [cohesion, fixed] "every derived path" was used without saying what a derived path is. Added a short gloss.
+2. [evidence, note] Every claim traces to the module: the adapter contract fields, ineligible sources or trusted mediation, post-filter influence (ranking, counts, snippets, graph expansion, cache keys, timing), the per-store list, pooled-connection identity and "connect as the user", principal- and policy-aware cache keys, the invalidation triggers, the six slot outcomes, "denied is not no such fact", no retry with a stronger identity, stale index ACLs, and the closing "same attribute JSON" line. There are no new numbers or citations. The scenario is labeled as invented.
+3. [evidence, note] The test descriptions in the post match `main_test.go`. The five tests are: post-filter loses the doc, scoped finds it, an unscoped store is ineligible, wrong purpose gives Denied and no match gives Empty, and the cache key is scoped by tenant and policy version.
+
+### Neighbor check
+
+- Bridge in: "I treat personalization as governed data access" restates ch10.01 without depending on it.
+- Bridge out: provenance (ch10.03).
+- The post stands alone and does not refer to chapters.
+
+### Phase 3 checklist
+
+- Front matter (title, subtitle, module, mood, scheduled): present. Length 1,337 words (in range).
+- Diagram: `diagram-1.png` via absolute raw GitHub URL, with a caption. No mermaid block. `.mmd` and PNG are both committed and unchanged.
+- Code: the 15-line excerpt matches `main.go` verbatim. `gofmt -l` is clean, `go vet` passes, and `go test -count=1` passes (5 tests). `go.mod` is present. The post links the example folder.
+- `## Guidelines`: six imperative rules.
+- Links: all absolute.
+- Thumbnail: the title matches `thumbnail.html` ("Authorize Before You Rank"), so it was not re-rendered.
+- `substack_draft.py --dry-run`: succeeds with a non-empty body.
+- Git: Astra changed only `post.md` (new) and `astra-summary.md`.

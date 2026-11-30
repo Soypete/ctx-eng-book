@@ -1,28 +1,43 @@
 line  uses  def?  term  —  first-use context
-  18     1    -   guardrail  —  A **guardrail** is any check that stands between something untrusted and something you want to protect. The un
-  18     1   yes  context  —  A **guardrail** is any check that stands between something untrusted and something you want to protect. The un
-  29     1   yes  host  —  One more piece of vocabulary. The **host** is the ordinary application code around the model: it holds credent
-  29     3    -   the host  —  One more piece of vocabulary. The **host** is the ordinary application code around the model: it holds credent
-  35     1    -   Input  —  - **Input:** who is asking, and is the request well-formed and in scope? Authenticate the user and check that 
-  36     1    -   Retrieval  —  - **Retrieval:** may this user see this record? Check that before the record is fetched into the model's conte
-  37     1    -   Model output  —  - **Model output:** does the model's proposal parse, use known values, and point at real records?
-  38     1    -   Execution  —  - **Execution:** right before the side effect, is this exact action on this exact resource still allowed?
-  39     1    -   Postcondition  —  - **Postcondition:** after the effect, does the stored state match what was approved? Record the evidence.
-  41     1   yes  tool call  —  Filtering only at the end fails in two ways. If sensitive data reached the model during retrieval, scrubbing t
-  49     1    -   ontology  —  A tempting shortcut is "we have an ontology, so we validate against it." An **ontology** is a formal vocabular
-  51     1    -   RDFS  —  Ontology languages like RDFS and OWL were built for inference. If your ontology says only employees submit exp
-  51     1    -   OWL  —  Ontology languages like RDFS and OWL were built for inference. If your ontology says only employees submit exp
-  53     1    -   JSON Schema  —  So pick the mechanism whose behavior matches the requirement. JSON Schema checks shape. Database constraints e
-  53     1    -   SHACL  —  So pick the mechanism whose behavior matches the requirement. JSON Schema checks shape. Database constraints e
-  55     1   yes  principal  —  For the expense payment, two more terms. The **principal** is the authenticated person or service on whose beh
-  55     1    -   policy version  —  For the expense payment, two more terms. The **principal** is the authenticated person or service on whose beh
-  69     1    -   idempotency key  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     1    -   `allow`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     2    -   `Commit`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     1    -   `h`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     1   yes  `key`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  69     1    -   `h.decide`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.00-guardrails-
-  92     1    -   the example  —  Notice that the example has more than two outcomes. A validator that can only say yes or no forces every gray 
-  94     1    -   Travel  —  Automatic repair is tempting ("the model wrote 'Travel', I'll lowercase it"). It is safe only when the repaire
- 106     1    -   Re-authorize at commit  —  3. **Re-authorize at commit.** Test that a permission revoked after the proposal passed still blocks the side 
+  13     1    -   guardrail  —  I don't want “add guardrails” on an architecture diagram without an address. A **guardrail** is a check betwee
+  17     1   yes  host  —  The **host** is the application code around the model: it holds credentials, calls services, and decides what 
+  17     5    -   the host  —  The **host** is the application code around the model: it holds credentials, calls services, and decides what 
+  21     1    -   Input  —  - **Input:** authenticate the **principal**, the person or service on whose behalf the request runs. Validate 
+  21     2    -   principal  —  - **Input:** authenticate the **principal**, the person or service on whose behalf the request runs. Validate 
+  22     1    -   Retrieval  —  - **Retrieval:** authorize which records can become search candidates and which can be loaded. This belongs in
+  22     1    -   context  —  - **Retrieval:** authorize which records can become search candidates and which can be loaded. This belongs in
+  23     1    -   Model output  —  - **Model output:** parse the proposed fields and check their types, references, quantities, and required evid
+  24     1    -   Execution  —  - **Execution:** re-authorize the exact action and resource, enforce business rules and required confirmation,
+  25     1    -   Postcondition  —  - **Postcondition:** verify that the committed state matches the approved action, then record the evidence.
+  27     1    -   Finding  —  Retrieval deserves more than “check permissions somewhere.” Finding candidate records and loading their conten
+  29     1    -   tool call  —  The same distinction matters for a **tool call**, a model's request for the host to run an operation. **Prompt
+  29     1    -   Prompt injection  —  The same distinction matters for a **tool call**, a model's request for the host to run an operation. **Prompt
+  35     1    -   ontology  —  An **ontology** defines domain vocabulary and relationships. A **knowledge graph** holds assertions about part
+  35     1    -   knowledge graph  —  An **ontology** defines domain vocabulary and relationships. A **knowledge graph** holds assertions about part
+  37     1    -   RDFS  —  Ontology languages such as RDFS and OWL can infer types from relationships instead of rejecting a record whose
+  37     1    -   OWL  —  Ontology languages such as RDFS and OWL can infer types from relationships instead of rejecting a record whose
+  39     1    -   JSON Schema  —  Pick the mechanism by what it must enforce. JSON Schema checks structure. Database constraints and application
+  39     1    -   SHACL  —  Pick the mechanism by what it must enforce. JSON Schema checks structure. Database constraints and application
+  41     1    -   policy version  —  For our expense, the host must resolve the employee and report, establish that the principal may read the repo
+  53     1    -   `h`  —  Here, `h` is the host, `p` is the proposal, and `principal` identifies the caller. `h.Policy.Version` names th
+  53     1   yes  `p`  —  Here, `h` is the host, `p` is the proposal, and `principal` identifies the caller. `h.Policy.Version` names th
+  53     1    -   `h.Policy.Version`  —  Here, `h` is the host, `p` is the proposal, and `principal` identifies the caller. `h.Policy.Version` names th
+  53     1    -   `h.CurrentPolicy()`  —  Here, `h` is the host, `p` is the proposal, and `principal` identifies the caller. `h.Policy.Version` names th
+  55     1    -   idempotency key  —  The caller supplies `key`, an **idempotency key** identifying one intended payment so a retry doesn't create a
+  55     1    -   `key`  —  The caller supplies `key`, an **idempotency key** identifying one intended payment so a retry doesn't create a
+  55     1    -   `h.decide`  —  The caller supplies `key`, an **idempotency key** identifying one intended payment so a retry doesn't create a
+  55     2    -   `Commit`  —  The caller supplies `key`, an **idempotency key** identifying one intended payment so a retry doesn't create a
+  74     2    -   `Pay`  —  There are limits worth keeping visible. The code checks permission before calling `Pay`; it doesn't demonstrat
+  76     2    -   the example  —  The example gives those responsibilities an address. It doesn't settle their production implementation. Rechec
+  80     2    -   `Decision`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     2    -   `Boundary`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     2    -   `Outcome`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     2    -   `Reason`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     1    -   `clarify`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     1    -   `review`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     1    -   `reject`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  80     1    -   `allow`  —  The example returns a `Decision` containing `Boundary`, `Outcome`, and `Reason`. That gives the caller somethi
+  88     1   yes  Fail closed  —  Test the boundaries with malformed output, contradictory facts, stale policies, unauthorized paths, amounts at
+  88     1   yes  fail open  —  Test the boundaries with malformed output, contradictory facts, stale policies, unauthorized paths, amounts at
+  97     1    -   Use validators for rejection  —  4. **Use validators for rejection.** Assert schema, relationship, and policy failures explicitly instead of ex
+  99     1    -   Fail closed on validator outages  —  6. **Fail closed on validator outages.** Assert that an unavailable decision cannot permit the protected actio

@@ -1,3 +1,54 @@
+## Editor Review — ch08.09-guardrails-for-extraction-validation/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 pass on the Astra rewrite, 2026-11-29. Two cohesion findings were fixed in place in `post.md`; no open cohesion, argument, or evidence findings. Single-reader trace (no cold-read subagent in this run).
+
+### Concept trace (post.md)
+
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`, then read top to bottom.
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| extractor | hook | by action in the hook; "Extraction" defined in para 3 | fine |
+| knowledge graph / relation / retrieval | para 3 | para 3 | explained at introduction |
+| proposal / promotion | para 4 | para 4 | explained at introduction |
+| gate | "Give validation a contract" | same sentence | explained at introduction |
+| span, tenant, quarantine | gates 3, 4, 6 | same line | explained at introduction (quarantine before the diagram) |
+| source class | gate 5 | — | fixed: now "the kind of record such as a support ticket or an access log" |
+| calibration | "Keep confidence in its lane" | same paragraph | explained at introduction |
+| `Proposal`, `Catalog`, `Record`, `Predicate`, `AllowedSources` | code section | described before the excerpt | fine |
+| entailment check | "Test the hard gate" | same sentence | explained at introduction |
+| decision record, superseded, replay | "Acceptance needs a history" | same paragraph | explained at introduction |
+
+### Findings (most severe first)
+
+1. [cohesion, fixed] No bridge from the previous post: Astra dropped the ch08.08 link entirely. Para 4 now opens with the previous post's title ("Pick an Extractor per Field, Not per Fashion") and the hand-off: whichever method wins, its output needs a boundary before retrieval. Hooks differ (method choice vs. a negated false claim).
+2. [cohesion, fixed] Gate 5 used "source class" without saying what a class is; the later code section relied on it (`support_ticket`, `access_admin_log`).
+3. [evidence, note] All claims trace to the module: the six gates (module's seven with authority and conflicts merged), uncalibrated self-reported confidence, thresholds on a labeled set per relation type, consequence-based approval regardless of score, decision-record fields, the counterexample list, false acceptance/false rejection, downstream use of unapproved state, open-world absence (outline), and the multilingual close. No new numbers; the example's scores are labelled invented.
+
+### Neighbor check
+
+- Previous (ch08.08, "Pick an Extractor per Field, Not per Fashion"): its close promises "what validation can actually prove, and why model confidence isn't a reason to accept a fact" — this post delivers both; now bridged by title.
+- Next (ch08.10, multilingual extraction): the close points to aggregate accuracy hiding per-language failures, matching the module's last line.
+
+### Code
+
+- 15-line `Validate` excerpt matches `book/examples/ch08.09-guardrails-for-extraction-validation/main.go` L89–103 verbatim.
+- `go.mod` present; `gofmt -l .` clean, `go vet .`, `go test .` pass; `go run .` output matches the post (accept / reject at source / reject at authority / review at promotion for the access log).
+
+### Phase 3 checklist
+
+- Front matter present; ~1,530 words; stands alone (no chapter references).
+- Diagram embedded via absolute raw GitHub URL with caption; no mermaid block; `.mmd` and PNG exist and are committed; Astra did not change the diagram.
+- `## Guidelines` has 6 imperative rules, each traced to a gate or section.
+- All links absolute. No author notes (approved rewrite without notes).
+- Astra touched only `post.md` (untracked); `astra-summary.md` is empty.
+- Title unchanged from `thumbnail.html`; thumbnail not re-rendered.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+
+---
+
 ## Editor Review — ch08.09-guardrails-for-extraction-validation/draft.md (Post mode)
 
 ### Verdict

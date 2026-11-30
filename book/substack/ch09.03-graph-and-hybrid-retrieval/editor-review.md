@@ -1,3 +1,35 @@
+## Editor Review — ch09.03-graph-and-hybrid-retrieval/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 editor pass on Astra's `post.md`, 2026-11-29. One cohesion finding (missing bridge from ch09.02) fixed in `post.md`; no open cohesion findings. Miriah's notes sections were empty in all three reviews (author OK to rewrite without notes), so there were no notes to apply.
+
+### Concept trace (post.md)
+
+Ran `term_trace.py post.md`. Every term of art is defined at or before first use: vector search (L9, defined in place), retriever/candidate (L17), lexical search/BM25 (L19), dense search (L20, vector search named as alias), graph/node/edge/traversal/`depends_on` (L21), hybrid retrieval (L25), validated question (L25, task + identity + permitted scope), fusion/lineage/canonical ID (L31, before the diagram that uses them), entity resolution (L41), `mentions` (L43), provenance/validity (L45), `Plan`/`Graph.Dependents` (L51), every identifier in the code excerpt (L53), RRF and `k` (L76), ablation/reranker/oracle route (L82). Astra moved the reranker definition into the ablation paragraph, its first use; still fine. No internal references (curriculum, ledger, "Chapter N") leak.
+
+### Findings
+
+1. [cohesion, fixed] Astra dropped the one-line bridge from ch09.02 ("The Nearest Chunk Is Not the Answer"). Added after the service-map paragraph: "Last time I argued that semantic search finds candidates, not answers. This question shows the other limit: some answers are not passages at all." It does not depend on the reader having seen that post.
+2. [evidence, ok] RRF result ("postmortem first, `checkout` ties with the billing FAQ at the bottom") matches `go run .` output (0.0325 postmortem; 0.0159 billing-faq and checkout) and is framed as illustration, not measurement. No benchmark numbers added.
+3. [evidence, ok] Claims checked against the module: typed relationship paths, entity resolution seeded by search, edge semantics (occurred-after vs caused-by), permission paths as authorization-service evidence, depth/time/authorization/cost bounds, filtering after ranking leaking counts/gaps/positions, RRF with `k` as configuration, correlated errors, lineage including corpus versions and passage locations, ablations with an oracle route, strong lexical+dense+reranker baseline, miss classification. `mentions` edge and "replica / payments team" are illustrative examples of the module's edge-semantics and entity-resolution points, not new factual claims.
+4. [voice, minor] "This describes the decision the planner must make, not an implementation..." and the paragraph after the code stack several caveats. Acceptable; trim if the author wants a tighter read.
+
+### Phase 3 checklist
+
+- Front matter: title, subtitle, module, mood, scheduled present. Title matches `thumbnail.html` ("Similar Is Not Connected"), so no thumbnail re-render.
+- Length: ~1,410 words excluding front matter and code (900–1,600). Standalone; no "as we saw in Chapter N".
+- Diagram: `diagram-1.png` embedded by absolute raw GitHub URL with a caption; no mermaid block; `.mmd` and PNG committed; Astra did not change the diagram.
+- Code: 12-line excerpt matches the inner loop of `Graph.Dependents` in `book/examples/ch09.03-graph-and-hybrid-retrieval/retrieval.go`; go.mod present; gofmt clean, `go vet`, `go test`, `go run .` pass. Post links to the folder.
+- Guidelines: 7 imperative, testable rules, each traceable to a section.
+- Links: all absolute. Closes pointing to the next post (reranking, context budget, stop conditions; ch09.04).
+- `git status`: Astra wrote only `post.md` (new, untracked); `astra-summary.md` left empty.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+
+---
+
+# Phase 1 review (draft.md)
+
 ## Editor Review — ch09.03-graph-and-hybrid-retrieval/draft.md (Post mode)
 
 ### Verdict

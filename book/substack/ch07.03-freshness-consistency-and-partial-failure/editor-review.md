@@ -1,50 +1,42 @@
-## Editor Review — book/substack/ch07.03-freshness-consistency-and-partial-failure/draft.md (Post mode)
+## Editor Review — book/substack/ch07.03-freshness-consistency-and-partial-failure/post.md (Post mode, Phase 3)
 
 ### Verdict
-ship (for persona review). Cohesion findings from the first pass were fixed in the draft; remaining items are minor.
+ship. The Astra rewrite keeps every term defined before use, keeps both series bridges, and adds no claims outside the module. No fixes were needed in `post.md`.
 
-Cold read: no subagent was available in this run, so the trace below is the editor's own read plus `term-trace.txt` (helper output, regenerated after fixes). A cold-read pass is worth doing before Phase 3.
+(The first-pass review of `draft.md` is in git history. Miriah's notes sections were empty, and the author approved the rewrite without notes.)
 
-### Concept trace
+### Concept trace (post.md)
 | term | first use | explained at | status |
 |---|---|---|---|
-| authority | L10 | L10, same sentence ("the one system that owns that fact") | ok (fixed: was first defined at the consistency section, after the diagram caption used it) |
-| context | L12 | L12 | ok |
-| context assembly pipeline | L12 | L12 | ok |
-| retrieval plan | L12 | L12 ("a list of lookups, each marked required or optional") | ok (fixed: L93 used "retrieval plan" with no setup) |
-| manifest | L12 | L12 | ok |
-| partial failure | L14 | L14 ("some lookups worked, some didn't") | ok (fixed: was never defined in plain words) |
-| event / effective / version / indexed / retrieval time | L22–26 | L22–26 | ok |
-| freshness policy | L30 | L30 | ok |
-| required / optional input | L12 | L30 | ok; L12 names them, L30 defines them before the diagram relies on them (fixed) |
-| degrade / graceful degradation | L30 | L30, expanded L57 | ok (fixed: diagram caption used "degrade" before any definition) |
-| strong / eventual consistency | L38 | not defined | ok for the audience (common distributed-systems vocabulary) |
-| version token | L40 | in context ("detect a change between approval and commit") | ok |
-| outcomes `empty`…`conflict` | L48–55 | table, same lines | ok |
-| deadline (one assembly deadline) | L53 (table) | L59–61 | minor: table uses "the deadline" generically before the section; reads fine |
-| companion Go example, `authority`, `res` | L69 | L69 | ok |
-| incorrect proceed decisions | L95 | L95 | ok |
-| hydration coverage | L106 | L106 ("a metric I'm proposing…") | ok; keeps the outline's "proposed metric" qualification for the next post |
-
-Introduction order this piece needs: failure scene → authority → context / pipeline / plan / manifest → partial failure → the five times → freshness policy → required/optional/degrade → diagram → consistency per task → outcome table → one deadline → authority-based conflict resolution + code → measuring wrong proceeds → guidelines → bridge.
+| authority | hook, para 2 | same sentence ("the system whose state governs that field") | ok |
+| context assembly pipeline / retrieval plan / context / manifest | bridge para | same paragraph | ok |
+| partial failure | para 4 | same sentence (em-dash gloss) | ok |
+| effective / retrieval / event time, source version or snapshot, indexed or transformed time | "Fresh enough" section | each defined inline | ok |
+| freshness policy | "Fresh enough" section | same sentence | ok |
+| required / optional / degrading / deadline | para just before the diagram | same paragraph | ok; the diagram and its caption come after it |
+| version token / conditional write | consistency section | in context | ok (conditional write is common vocabulary for this audience) |
+| outcomes `empty` … `conflict` | table | table rows | ok |
+| transient / backoff / jitter | retry section | in context | ok |
+| `Input`, `Result`, `i == 0`, `err`, `src`, `res` | code section | the sentences before the excerpt | ok |
+| incorrect proceed decisions | testing paragraph | same sentence | ok |
+| hydration coverage | closing bridge | "a metric I'm proposing for…" | ok; matches ch07.04's "proposed metric" status |
 
 ### Findings (most severe first)
-1. [cohesion] L32–34 (diagram alt + caption): "authority," "degrade," and "required" were used before they were explained. → Fixed: authority defined in the hook (L10); required/optional/degrading defined at L30 just before the diagram. → done in draft.
-2. [cohesion] L93: "retrieval plan" appeared only in the closing section. → Fixed: introduced in the L12 bridge as part of the pipeline definition. → done in draft.
-3. [cohesion] L14: "partial failure" was a load-bearing term with no plain definition until a table four sections later. → Fixed with a parenthetical at L14. → done in draft.
-4. [altitude] Length: ~1,470 words of prose (≈1,670 with code, table, and guidelines), at the top of the 900–1,600 range and longer than recent posts (~1,200). Trimmed the "several pasts," consistency, and retry sections in this pass. If Astra needs room for Miriah's notes, the consistency section's list of strategies (L40) is the first candidate to compress. → Astra.
-5. [evidence] All numbers are times inside the invented scenario; no unsupported statistics. The module's curriculum anchors (`09_Agent_Evals`, `22_Observability`) are internal references and were deliberately left out; L95's "plant a stale cache… run the same task repeatedly" carries their substance without naming them. → none.
-6. [voice] L10 and L38 are a little explanatory; the hook and "you've made the model the authority for entitlements" (L67) carry the voice. Keep the latter. → Astra may sharpen.
+1. [evidence] Checked the post's technical claims against the module: the five times, version tokens and conditional writes, jitter and retry guidance, replicas and "first response wins," quarantining invalid responses, hiding internal topology from users, the refund and tracking-link example, and incorrect proceed decisions all appear in the module. No new numbers or citations. → none.
+2. [code] The 6-line excerpt matches `book/examples/ch07.03-freshness-consistency-and-partial-failure/main.go` (L117–122) exactly. The post's description of the example's scope (an age check only; no snapshots or conditional writes) is accurate, and the listed test coverage matches the seven `Test*` functions. → none.
+3. [altitude] About 1,520 words including the table, code, and guidelines. That is within the 900–1,600 range. → none.
+4. [cohesion] The post stands alone: no "as we saw in Chapter N." The previous-post bridge defines everything it uses. → none.
 
 ### Cohesion with neighbors
-- Series: named at L12 with link.
-- Bridge from previous post (ch07.02, context assembly pipelines): one sentence at L12 that defines the pipeline and manifest without depending on that post. The hook is a stale-cache entitlement scene, distinct from ch07.01's empty-vs-failed hook and ch07.02's concatenation framing (ch07.02 draft did not exist at time of writing; checked against its outline and module).
-- Bridge to next (ch07.04, hydration coverage): L106, with "a metric I'm proposing" preserving the outline's evidence status.
+- From ch07.02 (context assembly pipelines): the bridge paragraph defines pipeline, plan, context, and manifest.
+- To ch07.04 (hydration coverage and retrieval success): the closing line, keeping the "proposed" qualifier.
 
-### What's working
-- The hook is concrete and returns at L65 ("Back to the opening"), so the code excerpt pays off the scene.
-- The code excerpt (13 lines) matches `book/examples/ch07.03-freshness-consistency-and-partial-failure/main.go` exactly; comments explain *why*.
-- Guidelines are imperative and each maps to a test in the example.
-
-### Next step
-Persona reviews (step 5) on the current draft.
+### Phase 3 checklist
+- Front matter present (title, subtitle, module, mood, scheduled): yes.
+- Diagram: absolute raw GitHub image link with a caption; no mermaid block; `diagram-1.mmd` and `diagram-1.png` are committed and were not changed by Astra.
+- Code: excerpt ≤15 lines, links to the examples folder; `go.mod` present; gofmt clean, `go vet` and `go test` pass.
+- `## Guidelines`: 6 imperative rules.
+- Links: all absolute.
+- Title matches `thumbnail.html` ("Fast Is Not Fresh"), so no thumbnail re-render was needed.
+- Astra changed only `post.md` and `astra-summary.md`.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.

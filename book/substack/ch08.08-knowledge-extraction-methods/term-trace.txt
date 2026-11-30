@@ -1,35 +1,41 @@
 line  uses  def?  term  —  first-use context
-   8     1    -   `INC-20431`  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
-   8     1    -   INC  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
-   8     3    -   TLS  —  The incident ticket says `INC-20431`. The extraction pipeline sends the whole ticket to a language model, whic
-  12     1    -   knowledge graph  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1   yes  Extraction  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1    -   ontology  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1    -   extraction contract  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1    -   candidates  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1    -   Your Ontology Is Not  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  12     1    -   Prompt  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where the current stretch 
-  18     1    -   field  —  A **field** is one thing you want out of a document: a ticket ID, a date, a company name, an incident cause. F
-  20     1    -   error budget  —  So the question isn't "should we use a large language model (LLM) for extraction?" It's "what is the cheapest 
-  20     2    -   LLM  —  So the question isn't "should we use a large language model (LLM) for extraction?" It's "what is the cheapest 
-  22     1   yes  supervised tagger  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  22     3    -   NER  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  22     2   yes  OpenIE  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  22     1    -   span  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  22     1    -   `caused_by`  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  22     2    -   Acme Corp  —  Four families of method cover most of what I see. A **supervised tagger** is a model trained on labeled exampl
-  33     1    -   Acme  —  Also keep each method's job straight. NER finds mentions and types; it doesn't tell you that "Acme" and "Acme 
-  43     1   yes  Provenance  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
-  43     1   yes  Promotion  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
-  43     1    -   quarantine  —  **Provenance** is the record of where a value came from: here, the exact source span and the method version th
-  45     1    -   cascade  —  In practice that becomes a **cascade**, an ordered set of methods where each field goes to the cheapest one th
-  60     1   yes  `k`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
-  60     2    -   `c`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
-  60     1    -   `doc`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
-  60     1    -   `ok`  —  Every candidate goes through this function, whatever method produced it (`k` is the contract, `c` the candidat
-  80     1   yes  abstain  —  Run it and the ticket ID and date are accepted, the supported cause goes to review, and the invented cause is 
-  80     1    -   Tuesday  —  Run it and the ticket ID and date are accepted, the supported cause goes to review, and the invented cause is 
-  84     1    -   the pipeline  —  ## Evaluate the pipeline, not the category
-  86     1    -   not  —  You only know a method fits a field by measuring it. Build a reviewed corpus that represents your real source 
-  88     1    -   shadow mode  —  Run new extractors in **shadow mode** first: they process the same documents as the current pipeline, but thei
-  90     1    -   NLP  —  A single aggregate score hides the part you care about. F1, the usual blend of precision and recall into one n
+   9     4    -   TLS  —  The incident ticket says “the payments gateway certificate had expired.” The language model returns “expired T
+  13     1   yes  Extraction  —  **Extraction** means reading documents and proposing values from them. A **field** is one thing you want out: 
+  13     3    -   field  —  **Extraction** means reading documents and proposing values from them. A **field** is one thing you want out: 
+  21     1    -   error budget  —  I ask: what is the cheapest method I can inspect that meets this field's **error budget**? That's the amount o
+  21     1    -   Cheapest  —  I ask: what is the cheapest method I can inspect that meets this field's **error budget**? That's the amount o
+  23     1    -   supervised tagger  —  A few definitions make the choices easier to compare. A **supervised tagger** learns from labeled examples to 
+  23     3    -   NER  —  A few definitions make the choices easier to compare. A **supervised tagger** learns from labeled examples to 
+  23     2    -   Acme Corp  —  A few definitions make the choices easier to compare. A **supervised tagger** learns from labeled examples to 
+  25     2    -   OpenIE  —  **OpenIE**, short for open information extraction, proposes subject–relation–object triples without requiring 
+  25     3   yes  span  —  **OpenIE**, short for open information extraction, proposes subject–relation–object triples without requiring 
+  25     1    -   schema  —  **OpenIE**, short for open information extraction, proposes subject–relation–object triples without requiring 
+  36     1    -   Acme  —  Keep the jobs separate, too. NER finding “Acme” and “Acme Corp.” doesn't establish that they're the same compa
+  40     3    -   candidate  —  Call each proposed value a **candidate**. It isn't a fact yet. An **extraction contract** defines the fields, 
+  40     1    -   extraction contract  —  Call each proposed value a **candidate**. It isn't a fact yet. An **extraction contract** defines the fields, 
+  42     1    -   normalization  —  The shared checks include **normalization**, putting values into a consistent form, and **provenance**, the re
+  42     1    -   provenance  —  The shared checks include **normalization**, putting values into a consistent form, and **provenance**, the re
+  44     1    -   knowledge graph  —  If you're building a **knowledge graph**, a store of entities and typed relationships, **promotion** is the de
+  44     1   yes  promotion  —  If you're building a **knowledge graph**, a store of entities and typed relationships, **promotion** is the de
+  44     1    -   quarantine  —  If you're building a **knowledge graph**, a store of entities and typed relationships, **promotion** is the de
+  52     1    -   cascade  —  Call this a **cascade**: use parsers for stable formats, domain taggers for stable entity types, and a constra
+  54     1    -   abstains  —  That also doesn't mean every failed parser automatically calls a model. In the example below, routing is fixed
+  54     1    -   Tuesday  —  That also doesn't mean every failed parser automatically calls a model. In the example below, routing is fixed
+  54     2    -   the example  —  That also doesn't mean every failed parser automatically calls a model. In the example below, routing is fixed
+  58     1    -   `go run .`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch08.08-knowledge-extrac
+  60     2    -   `Value`  —  Its `Candidate` record carries `Field`, `Value`, `Span`, `Method`, `MethodVersion`, and `Abstain`. Those are p
+  60     2    -   `Method`  —  Its `Candidate` record carries `Field`, `Value`, `Span`, `Method`, `MethodVersion`, and `Abstain`. Those are p
+  60     2    -   `MethodVersion`  —  Its `Candidate` record carries `Field`, `Value`, `Span`, `Method`, `MethodVersion`, and `Abstain`. Those are p
+  60     2    -   `Abstain`  —  Its `Candidate` record carries `Field`, `Value`, `Span`, `Method`, `MethodVersion`, and `Abstain`. Those are p
+  62     1   yes  `k`  —  Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket t
+  62     1    -   `c`  —  Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket t
+  62     1   yes  `doc`  —  Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket t
+  62     1    -   `rule`  —  Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket t
+  62     1    -   `ok`  —  Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket t
+ 101     1    -   Extraction quality  —  - **Extraction quality:** precision, the share of extracted values that are right; recall, the share of expect
+ 102     1    -   Operational load  —  - **Operational load:** rejected candidates, abstentions, review rate, latency, and cost.
+ 103     1    -   Usefulness  —  - **Usefulness:** whether downstream questions get answered correctly.
+ 107     1    -   shadow mode  —  Run a new extractor in **shadow mode**: process the same documents without promoting its proposals. Compare ve
+ 109     1    -   F1  —  **F1** combines precision and recall into one score. A lower F1 can accompany a safer system if it abstains on
+ 116     1    -   Make abstention an explicit outcome  —  4. **Make abstention an explicit outcome.** Test its route to review or unresolved state, and keep consequenti
+ 117     1    -   Compare changes in shadow mode  —  5. **Compare changes in shadow mode.** Inspect high-consequence differences and report field-level quality, re

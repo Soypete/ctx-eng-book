@@ -1,32 +1,26 @@
 line  uses  def?  term  —  first-use context
-  18     1   yes  retriever  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  18     1    -   candidates  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  18     1    -   Lexical  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  18     1    -   Dense  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  18     1   yes  reranker  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  18     3   yes  BM25  —  A **retriever** is the component that searches a store and returns a ranked list of **candidates**: chunks of 
-  22     1    -   Neither BM25  —  Here's the problem. Every one of those stages answers "how similar is this text to the question?" The supersed
-  28     1    -   query plan  —  That something is a **query plan**: a small, inspectable contract, declared before any retriever runs, that sa
-  30     1    -   Required slots  —  - **Required slots**: the facts the task cannot proceed without, such as `refund_policy` for a refund question
-  30     1    -   `refund_policy`  —  - **Required slots**: the facts the task cannot proceed without, such as `refund_policy` for a refund question
-  31     1    -   Eligible sources  —  - **Eligible sources**: which stores may answer, given the task and the **principal** (the user or service the
-  31     1   yes  principal  —  - **Eligible sources**: which stores may answer, given the task and the **principal** (the user or service the
-  32     1    -   Filters and freshness  —  - **Filters and freshness**: what makes a candidate current enough to use.
-  33     1    -   Budgets  —  - **Budgets**: a deadline, how many candidates each stage may handle, and how much of the model's context wind
-  34     1    -   Stop conditions  —  - **Stop conditions**: what to do when a required slot stays empty.
-  40     1    -   Eligible  —  *Notice where the "Eligible?" check sits: before fusion and reranking, so a stale or unauthorized document nev
-  44     1    -   the pipeline  —  Treat the pipeline as three stages with three different jobs. Retrievers generate candidates and are tuned for
-  48     1    -   Reciprocal rank fusion (RRF)  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
-  48     1    -   `1 / (k + rank)`  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
-  48     1    -   `k`  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
-  48     1    -   RRF  —  **Don't compare raw scores across retrievers.** A BM25 score, a cosine similarity, and a graph path cost aren'
-  50     1    -   Keep the lineage  —  **Keep the lineage.** Record each candidate's rank in every retriever, the fused order before reranking, and t
-  56     1    -   LLM  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
-  56     1    -   Bradley  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
-  56     1    -   Terry  —  There's a tempting shortcut here: have an LLM judge compare candidates two at a time and keep the winners. Pai
-  60     1    -   the gate  —  ## The gate in code
-  62     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.04-ranking-rer
-  62     1    -   `c`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.04-ranking-rer
-  79     1    -   `insufficient`  —  The old policy and the team-wiki note never enter the ranking, so the current policy is selected. The tests al
-  81     1    -   the example  —  The example models freshness as a single "superseded by" field and the reranker as word overlap. Real systems 
-  94     1    -   Log the lineage  —  4. **Log the lineage.** Keep per-retriever ranks and the pre- and post-rerank lists for every request.
+  17     1    -   retriever  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  17     1    -   candidates  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  17     1    -   reranker  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  21     1    -   query plan  —  I want a **query plan**: an inspectable contract for retrieving evidence, rather than a database's execution p
+  25     1    -   required slot  —  - A **required slot**, meaning a fact the answer cannot proceed without: `refund_policy`.
+  25     5    -   `refund_policy`  —  - A **required slot**, meaning a fact the answer cannot proceed without: `refund_policy`.
+  26     1    -   principal  —  - Eligible sources and authority rules: which source owns that fact, and which sources the **principal**, the 
+  28     1    -   context window  —  - A deadline and candidate limits, plus an evidence budget within the **context window**, the text the model c
+  35     1    -   fusion  —  When several retrievers return lists, **fusion** merges them into a shared ordering. The diagram shows an elig
+  41     3   yes  the gate  —  The gate is a policy boundary, not a claim that every filter must wait until retrieval finishes. I would evalu
+  43     1    -   Reciprocal rank fusion  —  Eligible candidates still need ordering. Don't add raw scores from different retrievers: a word-match score an
+  45     1    -   lineage  —  Keep **lineage**, the record of how evidence reached its position: per-retriever ranks, the fused order, and t
+  45     1    -   Near  —  Keep **lineage**, the record of how evidence reached its position: per-retriever ranks, the fused order, and t
+  53     1    -   `p`  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  53     1    -   `c`  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  53     3    -   the example  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  70     2    -   `Source`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     2    -   `Slot`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     2    -   `Authoritative`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     4    -   `SupersededBy`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  74     1    -   `p.Sources`  —  The access boundary matters too. This example checks source scope only. It does not authenticate a principal o
+  80     1    -   `go run .`  —  From the example directory, run `go run .` to see the selection change and `go test .` to check the behavior. 
+  80     1    -   `go test .`  —  From the example directory, run `go run .` to see the selection change and `go test .` to check the behavior. 
+  85     1    -   `insufficient`  —  | Only the old policy, team note, and background are returned | `refund_policy` | Return `insufficient`, meani
+  97     1    -   Normalize scores or fuse ranks  —  4. **Normalize scores or fuse ranks.** Preserve per-retriever ranks and the orders before and after reranking 

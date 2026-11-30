@@ -1,4 +1,46 @@
-## Editor Review — book/substack/ch07.06-information-extraction-pipelines/draft.md (Post mode)
+## Editor Review — book/substack/ch07.06-information-extraction-pipelines/post.md (Post mode, Phase 3)
+
+### Verdict
+ship. Astra's rewrite keeps every concept introduced before use, stands alone, and bridges both ways. No cohesion findings needed a fix.
+
+### Concept trace (post.md)
+| term | first use | explained at | status |
+|---|---|---|---|
+| extractor | hook para | same sentence ("the code that pulls structured records out of text") | ok |
+| ingestion pipeline | thesis para | same sentence ("the processing steps that turn source documents into records the model can retrieve") | ok ("ingestion job" in the hook is plain-English and resolved two paragraphs later) |
+| information extraction | "Structure is useful" | same paragraph | ok |
+| entities / relations / events, derived state | same section | in place | ok |
+| mention detection / entity resolution | same section | in place | ok |
+| triple | "Keep what the sentence actually says" | in place | ok |
+| modality, condition, attribution, identity | bullet list | by example | ok |
+| provenance, source span | after bullets | in place | ok |
+| source entailment | end of that section | in place | ok |
+| promotion, quarantine | "Separate proposing from promoting" | first paragraph of section (heading uses the verb before the noun is defined; reads fine) | ok |
+| companion Go program, `Validate`, `textAt`, `hedged` | "Make the boundary executable" | before the excerpt | ok |
+| recall, knowledge graph, edges | last section | in place | ok |
+
+### Findings (most severe first)
+1. [evidence] Recall-ceiling claim stays worded as "my architectural inference ... not a measured result," matching the module (L106–110) → ok.
+2. [evidence] Every number/claim checked against the module: aggregate-score / account-identity leak (L91), tenant scope and authorization (L21, L60), immutable locator and offsets (L57–58), entailment (L61, L69), negation/ambiguity/adversarial eval (L67), shadow comparison and rebuild (L104). No new claims → ok.
+3. [altitude] Excerpt is 15 lines and matches `Validate` in `book/examples/ch07.06-information-extraction-pipelines/main.go` L48–62 verbatim; test outcomes listed in the post match `main_test.go` (7 tests pass) → ok.
+4. [flow] The paragraph conceding that "generated, not extracted" overstates the span check is self-critical but accurate; keep.
+
+### Cohesion with neighbors
+- Bridge from ch07.05 (public pages as attributed evidence, not search rank as authority) in one standalone sentence; hook not reused.
+- Close points to the next post (when validated relationships justify an explicit schema or knowledge graph) without chapter numbers.
+- No "as we saw in Chapter N"; no internal references leak in.
+
+### Mechanical checks
+- Front matter present; body ~1,480 words; one diagram as an absolute raw GitHub image link with caption; no mermaid block; `diagram-1.mmd` and `.png` committed and unchanged.
+- `## Guidelines`: 6 imperative rules, each traceable to a section.
+- All links absolute. Miriah's notes sections empty (author OK'd rewrite without notes).
+- `thumbnail.html` title matches post.md; no re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+
+---
+
+## Phase 1 review (draft.md), kept for history
+
 
 ### Verdict
 ship (for persona review). The cohesion findings from the first pass were fixed in the draft and are listed below as resolved.

@@ -1,3 +1,46 @@
+## Editor Review — ch09.05-context-precision-and-context-recall/post.md (Post mode, Phase 3)
+
+### Verdict
+
+**ship** — Phase 3 pass on Astra's `post.md`, 2026-11-29. Two cohesion findings fixed in place; no open cohesion, argument, or evidence findings. The Phase 1 review of `draft.md` follows below for history. `term-trace.txt` now holds the trace of `post.md`.
+
+### Concept trace (post.md)
+
+| term | first use | explained at | status |
+|---|---|---|---|
+| search step / prompt-building code | L9 | L9 (scene), named "context assembler" at L38 | fine (scene first, name later) |
+| boundary | L13 | L13 | explained at introduction |
+| retrieval, precision, recall | L17 | L17, formulas L21–24 | explained at introduction |
+| relevance judgment, judged set | L19 | L19 | explained at introduction |
+| judged corpus / pooled candidates | L29 | L29 | explained in context |
+| evidence unit | L32 | L32 | explained at introduction |
+| context assembler, rerank, tokens | L38 | L38 | explained at introduction |
+| context precision / context recall | L42 | L42, formulas L45–48, scoped L50 | explained; flagged as this post's definitions |
+| `Unit`, `judged`, `Score`, `seen` | L61 / L83 | L61 / L83 | explained before or beside the code |
+| cutoff, principal | L89 / table | L89 / table | explained inline |
+| required slots / slot coverage | L114 | L114 | explained at introduction |
+
+Introduction order: assembly drops the exception → bridge from ch09.04 → boundary → definitions → bounded judged set → evidence unit → context assembler → context precision/recall → diagram → code → records → failure tests → required slots → guidelines → next post (guardrails).
+
+### Findings (most severe first)
+
+1. [cohesion, fixed] L11: Astra dropped the bridge from the previous post (ch09.04, an obsolete policy ranked first). Added two sentences: last time search ranked the wrong policy; this time search worked and the loss happened after it.
+2. [cohesion, fixed] L91: "the module's required records" pointed at the book. Changed to "the required records" so the post stands alone.
+3. [evidence, note] Every methodological claim (bounded/pooled judged sets, reviewer agreement, token-level judgment cost, judgment unit/cutoff/snapshot/task, records table, freshness and authorization as separate checks, no weighted composite, failure injection by boundary, split by task class, required slots ≠ recall) appears in the module. Numbers in the example output (3/5, 2/2, 1/3, 1/2) match `go run .`; the post no longer quotes them.
+
+### Checklist
+
+- Front matter (title, subtitle, module, mood, scheduled) present; ~1,460 words of body; no "as we saw in Chapter N".
+- `diagram-1.png` linked by absolute raw GitHub URL with a caption; no ```mermaid block; `.mmd` and PNG unchanged and tracked.
+- Go excerpt is 15 lines and matches `main.go` verbatim; example has `go.mod`, gofmt clean, `go vet` and `go test` pass; post links to the example folder.
+- `## Guidelines` has six imperative rules, each traceable to a section.
+- All links absolute. Miriah's notes sections were empty (author OK'd rewrite without notes).
+- Astra changed only `post.md` and `astra-summary.md`.
+- Title "Recall Needs a Denominator" matches `thumbnail.html`; no thumbnail re-render needed.
+- `scripts/substack_draft.py --dry-run` succeeds with a non-empty body.
+
+---
+
 ## Editor Review — ch09.05-context-precision-and-context-recall/draft.md (Post mode)
 
 ### Verdict
