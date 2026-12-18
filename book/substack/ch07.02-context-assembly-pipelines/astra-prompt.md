@@ -44,7 +44,20 @@ title: Concatenation Is Not a Pipeline
 subtitle: <one sentence>
 module: ch07.02-context-assembly-pipelines
 mood: happy
-scheduled: 2026-12-14
+scheduled: 2027-01-06
 ---
 Then the post body in Markdown. When done, reply with a 3-line summary of what you
 changed.
+
+Second-pass instructions (these override anything above that conflicts):
+- post.md already exists from an earlier rewrite. Rewrite from it and keep what works;
+  improve the argument, concreteness and voice rather than rewording for its own sake.
+- The series is being published out of book order. The post readers saw immediately
+  before this one is "Your Accuracy Score Speaks One Language" (book/substack/ch08.10-multilingual-extraction-with-llms/post.md) and the next one is
+  "Fast Is Not Fresh" (book/substack/ch07.03-freshness-consistency-and-partial-failure/post.md). Read both. Fix the series
+  bridge near the top and the "Next in the series" line at the end to match them, and
+  remove any "last time"/"previous post" reference to a different post. Define any term
+  that an earlier version assumed from a post readers have not seen yet.
+- Keep the title, the existing image link, and the image itself unchanged.
+- Edit only book/substack/ch07.02-context-assembly-pipelines/post.md. Do not edit examples, images or
+  other posts, and do not run git commands.

@@ -1,3 +1,3 @@
-Rewrote `post.md` to 1,491 words, clarifying freshness policy, authority, and failure handling.
-Preserved both series bridges, the diagram, and six actionable guidelines.
-Verified the six-line Go excerpt matches exactly; no other files edited.
+Bridged from the missing refund rule to a stale entitlement and updated both series pointers and the date.
+Traced the billing timeout through the Go return path and flagged that a stale result can still carry a value.
+Separated age from replication lag and tied reduced behavior and testing to the application's decision.

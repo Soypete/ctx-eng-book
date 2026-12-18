@@ -56,6 +56,6 @@ Command (run from the repo root; it can take several minutes, so run it in the
 background or with a long timeout):
 
 ```bash
-codex exec -m gpt-6-astra -s workspace-write -C "$REPO" \
+codex exec -m gpt-6.3-astra -s workspace-write -C "$REPO" \
   -o "book/substack/$MODULE/astra-summary.md" - < "book/substack/$MODULE/astra-prompt.md"
 ```
