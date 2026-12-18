@@ -1,0 +1,42 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   `max_iterations`  —  The refund agent found the order, submitted an invalid amount, and got rejected. Then it apologized, explained
+  11     1    -   the loop  —  That failure is invented. The loop “worked”: it stopped. It just spent its allowance on attempts that changed 
+  13     1    -   terminal state  —  Last time in my [context engineering series](https://substack.com/@soypetetech), I wrote about durable executi
+  17     1    -   agent  —  An **agent** uses a model to propose actions, observe their results, and choose another action. A **tool** is 
+  17     1   yes  tool  —  An **agent** uses a model to propose actions, observe their results, and choose another action. A **tool** is 
+  17     1   yes  harness  —  An **agent** uses a model to propose actions, observe their results, and choose another action. A **tool** is 
+  17     1    -   Node  —  An **agent** uses a model to propose actions, observe their results, and choose another action. A **tool** is 
+  17     1    -   TypeScript  —  An **agent** uses a model to propose actions, observe their results, and choose another action. A **tool** is 
+  21     1    -   invariants  —  I assign decisions according to **invariants**: things that must hold on every run.
+  31     1    -   bounded autonomy  —  That's **bounded autonomy**: freedom inside a boundary that doesn't depend on the model remembering where it i
+  35     1    -   required outcomes  —  Define **required outcomes**, the conditions software must confirm before declaring completion, in application
+  41     1   yes  no-progress window  —  The **no-progress window** is the bounded allowance for steps without such a change. This isn't a universal se
+  51     1    -   Success  —  - **Success:** accept the usable result, then check progress and completion. A successful tool call doesn't ne
+  52     1    -   Transient failure  —  - **Transient failure:** retry a safe-to-repeat operation within a limit. Use exponential backoff, increasing 
+  52     1    -   jitter  —  - **Transient failure:** retry a safe-to-repeat operation within a limit. Use exponential backoff, increasing 
+  53     1    -   Invalid proposal  —  - **Invalid proposal:** return it for revision or fail validation. Repeating the rejected call is the refund b
+  54     1    -   Authorization denial  —  - **Authorization denial:** stop until authority changes. More persuasive model output is not new authority.
+  55     1    -   Ambiguous side effect  —  - **Ambiguous side effect:** the refund request went out, but its response never arrived. Require **reconcilia
+  55     1    -   reconciliation  —  - **Ambiguous side effect:** the refund request went out, but its response never arrived. Require **reconcilia
+  56     1    -   Known permanent failure  —  - **Known permanent failure:** take an allowed alternate path or end the run.
+  58     1    -   idempotency key  —  For effects already attempted, preserve an **idempotency key**, a stable identifier used to prevent duplicate 
+  62     2    -   the harness  —  *Notice that completion and every other exit belong to the harness, not the model's claim.*
+  64     1    -   circuit breaker  —  The diagram uses the example's evidence-field progress rule. Across workers, local limits also need dependency
+  64     3    -   the example  —  The diagram uses the example's evidence-field progress rule. Across workers, local limits also need dependency
+  68     1   yes  `Policy.Required`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   `Step.Filled`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   `Run.Filled`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   `p`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   `s`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   `r`  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   Policy  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  68     1    -   Step  —  The [full runnable Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.04-loops-r
+  83     1    -   `completed`  —  The rest of the function resets the stalled-step counter on progress and increments it otherwise. It sets `com
+  83     2    -   `no_progress`  —  The rest of the function resets the stalled-step counter on progress and increments it otherwise. It sets `com
+  87     1    -   provenance  —  The example trusts its scripted `Filled` values. In production, the harness must derive those values from acce
+  87     2    -   `Filled`  —  The example trusts its scripted `Filled` values. In production, the harness must derive those values from acce
+  93     1    -   `needs_reconciliation`  —  A terminal state ends this loop, not necessarily the business process. For `needs_reconciliation`, preserve pe
+  93     1    -   `denied`  —  A terminal state ends this loop, not necessarily the business process. For `needs_reconciliation`, preserve pe
+ 100     1    -   Measure progress explicitly  —  2. **Measure progress explicitly.** Test that repeated invalid proposals and already-filled evidence cannot re
+ 101     1    -   Validate evidence before counting it  —  3. **Validate evidence before counting it.** Check its source, freshness, scope, and authorization before acce
+ 102     1    -   Classify every outcome before retrying  —  4. **Classify every outcome before retrying.** Bound transient retries and verify that denial stops the run.

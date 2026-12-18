@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   8     5    -   API  —  A support assistant calls the ticketing API and gets a 401 back. Helpfully, it summarizes the error for the us
+  16     1    -   credential  —  A **credential** is whatever proves to a service that a call is allowed: an API key, an OAuth access token, a 
+  16     1   yes  agent  —  A **credential** is whatever proves to a service that a call is allowed: an API key, an OAuth access token, a 
+  16     1   yes  host  —  A **credential** is whatever proves to a service that a call is allowed: an API key, an OAuth access token, a 
+  16     1    -   OAuth  —  A **credential** is whatever proves to a service that a call is allowed: an API key, an OAuth access token, a 
+  18     1    -   right  —  Context engineering is the work of deciding what information a model sees. Most of that work is about getting 
+  20     1    -   Something  —  The model does not need to read a secret to ask for an authorized operation. It needs to say "read ticket 42."
+  26     1    -   credential broker  —  The trusted thing is a **credential broker**: a token service, vault, or proxy whose job is to hand out narrow
+  31     2    -   the host  —  2. The host checks that proposal against the authenticated session: who the actor is, which task this is, the 
+  32     1    -   policy  —  3. A **policy**, the rules from your authorization model, decides this exact resource and action. If it denies
+  33     1    -   handle  —  4. On allow, the broker issues a **handle**: an opaque reference bound to the **audience** (the one service it
+  33     1   yes  audience  —  4. On allow, the broker issues a **handle**: an opaque reference bound to the **audience** (the one service it
+  33     1    -   grant  —  4. On allow, the broker issues a **handle**: an opaque reference bound to the **audience** (the one service it
+  34     1    -   executor  —  5. A trusted **executor**, host code that is not the model, redeems the handle and makes the call to the **res
+  34     1    -   resource server  —  5. A trusted **executor**, host code that is not the model, redeems the handle and makes the call to the **res
+  47     1    -   `g`  —  The interesting part is redemption, where `g` is the grant behind the handle `h`:
+  47     1    -   `h`  —  The interesting part is redemption, where `g` is the grant behind the handle `h`:
+  67     1    -   `read_secret`  —  The tests check the things I would want checked before trusting this in front of a model: the secret and the r
+  69     1    -   replay  —  One honest limit: in the example the broker enforces single use. In production that check only reduces **repla
+  69     2    -   the example  —  One honest limit: in the example the broker enforces single use. In production that check only reduces **repla
+  75     1    -   self-contained credential  —  A **self-contained credential**, such as a signed token, can be validated locally by the resource server witho
+  75     1   yes  introspection  —  A **self-contained credential**, such as a signed token, can be validated locally by the resource server witho
+  77     1   yes  reference token  —  A **reference token** is an opaque ID the resource server has to look up. That gives you immediate, centralize
+  79     1    -   SDK  —  Short lifetimes shrink the window a leaked credential is useful and raise the renewal load. Neither shape is f
+  81     1    -   Delegation  —  **Delegation** is when one grant is used to derive another, say a planning step passing narrower authority to 
+  81     1    -   attenuation  —  **Delegation** is when one grant is used to derive another, say a planning step passing narrower authority to 
+  99     1    -   Attenuate every delegation  —  5. **Attenuate every delegation.** Refuse a child grant wider or longer-lived than its parent, and revoke chil

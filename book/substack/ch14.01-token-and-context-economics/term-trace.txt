@@ -1,0 +1,14 @@
+line  uses  def?  term  —  first-use context
+  16     1   yes  token  —  A **token** is the chunk of text a model reads or writes; providers charge per token, with separate rates for 
+  16     1    -   Context  —  A **token** is the chunk of text a model reads or writes; providers charge per token, with separate rates for 
+  22     1    -   the loop  —  The token line is also not the whole bill. Before a request ever reaches the model, someone paid to ingest the
+  26     1    -   terminal outcome  —  A **terminal outcome** is where a task ends: answered correctly, refused correctly, escalated, or failed. The 
+  38     1    -   context window  —  The second mistake is the mirror image of the first: treating the model's maximum **context window**, the most
+  40     1    -   admission boundary  —  I treat the window as an **admission boundary**: a check in the code that builds the prompt (I'll call that co
+  40     1    -   assembler  —  I treat the window as an **admission boundary**: a check in the code that builds the prompt (I'll call that co
+  46     1    -   silent truncation  —  The unsafe default is **silent truncation**: cutting text off the end, or the middle, until the prompt fits. I
+  52     1   yes  tokenizer  —  Token counts depend on the model, so enforce the budget with the **tokenizer** (the code that splits text into
+  58     1   yes  `left`  —  The second piece is the admission check. Here `left` is the window minus the output reserve, and `items` are t
+  58     1    -   `items`  —  The second piece is the admission check. Here `left` is the window minus the output reserve, and `items` are t
+  75     1    -   `dropped`  —  Optional items are admitted afterward while they fit, and the ones that don't are returned as `dropped` so the
+  77     1    -   the example  —  The example does not call a model, count real tokens, or compact anything. It isolates the two decisions this 

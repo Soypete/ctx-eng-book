@@ -1,0 +1,27 @@
+line  uses  def?  term  —  first-use context
+  17     1   yes  tool  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  17     1   yes  agent  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  17     1    -   trace  —  A **tool** is an operation exposed by an application, such as searching customers. An **agent** is a model tha
+  19     1   yes  trajectory  —  The ordered states, decisions, and results form its **trajectory**. That is the unit I want to inspect. Search
+  27     1    -   contract version  —  A **contract version** identifies the tool interface and behavior the caller received. A **task slice** groups
+  27     1    -   task slice  —  A **contract version** identifies the tool interface and behavior the caller received. A **task slice** groups
+  43     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.04-tool-us
+  43     1    -   SQLite  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.04-tool-us
+  45     1    -   executed calls only  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  45     1    -   `runs`  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  45     1    -   `events`  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  45     1    -   `seq`  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  45     1    -   `run_id`  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  45     2    -   `LAG`  —  Its `runs` table holds task, contract version, and outcome. Its `events` table holds **executed calls only**, 
+  47     1    -   `example.py`  —  This excerpt comes verbatim from `example.py`. It marks whether each run contains adjacent customer searches, 
+  66     2    -   `LEFT JOIN`  —  The `LEFT JOIN` retains eligible runs without events; `COALESCE` gives those runs no repeated searches. The te
+  66     2    -   `COALESCE`  —  The `LEFT JOIN` retains eligible runs without events; `COALESCE` gives those runs no repeated searches. The te
+  68     1    -   customer → search  —  The measure is deliberately narrow. It flags `search_customer → search_customer`, even if the searches usefull
+  68     1    -   customer → read  —  The measure is deliberately narrow. It flags `search_customer → search_customer`, even if the searches usefull
+  68     1    -   `search_customer → search_customer`  —  The measure is deliberately narrow. It flags `search_customer → search_customer`, even if the searches usefull
+  68     1    -   `search_customer → read_customer → search_customer`  —  The measure is deliberately narrow. It flags `search_customer → search_customer`, even if the searches usefull
+  72     1   yes  `completed`  —  Most importantly, `completed` is a terminal status, not proof that the correct customer was selected. This exa
+  90     1    -   Attach events to ordered runs  —  1. **Attach events to ordered runs.** Check event identity, sequence uniqueness, and duplicate delivery before
+  91     1    -   Name the stage you count  —  2. **Name the stage you count.** Select executed calls before this query; retain proposals, validation, author
+  92     1    -   Publish the comparison population  —  3. **Publish the comparison population.** Report eligible and excluded runs by task and version, with an obser
+  93     1    -   Read flagged and unflagged trajectories  —  4. **Read flagged and unflagged trajectories.** Check useful successive searches and loops this measure misses

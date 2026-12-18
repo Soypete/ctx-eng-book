@@ -1,0 +1,19 @@
+line  uses  def?  term  —  first-use context
+  21     1    -   context item  —  A **context item** is one unit of information an application supplies to a model, such as a ticket excerpt or 
+  21     1    -   Derived context  —  A **context item** is one unit of information an application supplies to a model, such as a ticket excerpt or 
+  23     1    -   child  —  Call the derived item the **child** and its inputs the **parents**. A fact extracted from a summary is also a 
+  23     1    -   parents  —  Call the derived item the **child** and its inputs the **parents**. A fact extracted from a summary is also a 
+  25     2   yes  Purpose  —  There are several restrictions to preserve. **Purpose** is the job the data may be used for, such as resolving
+  25     1    -   Retention  —  There are several restrictions to preserve. **Purpose** is the job the data may be used for, such as resolving
+  25     2    -   Tenant  —  There are several restrictions to preserve. **Purpose** is the job the data may be used for, such as resolving
+  33     1    -   Provenance  —  **Provenance** records where an item came from and how it got here. **Lineage** records the relationships betw
+  33     1    -   Lineage  —  **Provenance** records where an item came from and how it got here. **Lineage** records the relationships betw
+  33     1    -   URL  —  **Provenance** records where an item came from and how it got here. **Lineage** records the relationships betw
+  37     3    -   IDs  —  For each retrieved item, keep a stable source locator, source and retrieval versions, effective and retrieval 
+  43     1    -   tombstone  —  A **tombstone** marks an item as removed or unusable while preserving metadata needed to trace it. In the exam
+  43     5    -   the example  —  A **tombstone** marks an item as removed or unusable while preserving metadata needed to trace it. In the exam
+  53     2    -   `Derive`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.03-provenance-and-d
+  55     4    -   `Usable`  —  Computing restrictions when writing the child is only half the job. The application must check them before the
+  55     1    -   `id`  —  Computing restrictions when writing the child is only half the job. The application must check them before the
+  87     1   yes  Replay  —  **Replay** means reconstructing the context supplied for a past request. It does not promise to reproduce the 
+ 101     1    -   Preserve the source’s retention deadline  —  3. **Preserve the source’s retention deadline.** Test that deriving a child does not restart the clock.

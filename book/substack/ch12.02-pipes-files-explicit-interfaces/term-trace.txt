@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+  17     1   yes  pipeline  —  A **pipeline** is the code that moves context from sources to the model: retrieve, validate, rank, assemble, t
+  17     1    -   stage  —  A **pipeline** is the code that moves context from sources to the model: retrieve, validate, rank, assemble, t
+  17     1   yes  boundary  —  A **pipeline** is the code that moves context from sources to the model: retrieve, validate, rank, assemble, t
+  19     1    -   UNIX  —  UNIX pipes compose byte streams. Context needs more than bytes because the text alone doesn't tell the next st
+  21     1    -   Provenance  —  - **Provenance:** the trail back to the source and the authority under which it supplied the item.
+  22     1    -   Type and schema  —  - **Type and schema:** what the item represents, its identifier, and the version of the structure the consumer
+  23     1    -   Authorization  —  - **Authorization:** which actor and purpose the item was admitted for, and the decision that allowed it.
+  24     1    -   Freshness and status  —  - **Freshness and status:** when it is valid, and whether the producing stage succeeded or returned an incompl
+  26     2    -   the pipeline  —  A sentence can mention those things. But turning structured fields into prose makes the next stage recover dis
+  28     1   yes  envelope  —  An **envelope** is a versioned wrapper that carries this metadata beside the payload, the actual content. In t
+  28     1    -   `policy-service`  —  An **envelope** is a versioned wrapper that carries this metadata beside the payload, the actual content. In t
+  28     1    -   `policy-lookup`  —  An **envelope** is a versioned wrapper that carries this metadata beside the payload, the actual content. In t
+  36     1   yes  typed error  —  An error also needs a distinguishable result. By **typed error**, I mean a failure the caller can identify in 
+  36     1    -   Deadlines  —  An error also needs a distinguishable result. By **typed error**, I mean a failure the caller can identify in 
+  60     4    -   `ErrExpired`  —  The tests check that the prose path passes the stale payload through, while the envelope path returns `ErrExpi
+  60     1    -   `partial`  —  The tests check that the prose path passes the stale payload through, while the envelope path returns `ErrExpi
+  60     2    -   `ErrNotOK`  —  The tests check that the prose path passes the stale payload through, while the envelope path returns `ErrExpi
+  62     2    -   the example  —  The example's “model” counts calls and echoes text. It proves where validation stops work, not how a real mode
+  64     1    -   `purpose`  —  Its limits matter. The caller supplies `purpose`; checking that string and a nonempty decision ID does not ver
+  64     1    -   `context-item/v2`  —  Its limits matter. The caller supplies `purpose`; checking that string and a nonempty decision ID does not ver
+  74     1   yes  Final assembly  —  **Final assembly** is the step that turns accepted context into the model's input. This is where prose belongs
+  80     1    -   `open(query)`  —  The same argument limits the “everything is a file” analogy. A database snapshot, a search, a graph traversal,
+  82     1    -   `lookup`  —  I would share the envelope and the rules for errors, deadlines, and cancellation while keeping operations expl
+  82     1    -   `search`  —  I would share the envelope and the rules for errors, deadlines, and cancellation while keeping operations expl
+  82     1    -   `traverse`  —  I would share the envelope and the rules for errors, deadlines, and cancellation while keeping operations expl
+  82     1    -   `subscribe`  —  I would share the envelope and the rules for errors, deadlines, and cancellation while keeping operations expl
+  88     1    -   Return an envelope from retrieval  —  1. **Return an envelope from retrieval.** Keep source, schema, authorization, freshness, and status beside the
+  89     1    -   Validate before spending work  —  2. **Validate before spending work.** Test that rejected input cannot trigger the next model or network call.
+  90     1    -   Keep failures distinguishable  —  3. **Keep failures distinguishable.** Test partial output separately from empty success, and map rejection to 
+  92     1    -   Keep operations explicit  —  5. **Keep operations explicit.** Document the consistency and authorization guarantees of each operation inste

@@ -1,0 +1,37 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   `/tenant/acme/`  —  The assistant works for a customer called Acme, and every file it should read lives under `/tenant/acme/`. The
+   9     1    -   `/tenant/acme/../globex/evidence/policy.txt`  —  The assistant works for a customer called Acme, and every file it should read lives under `/tenant/acme/`. The
+   9     5    -   Acme  —  The assistant works for a customer called Acme, and every file it should read lives under `/tenant/acme/`. The
+   9     3    -   Globex  —  The assistant works for a customer called Acme, and every file it should read lives under `/tenant/acme/`. The
+  17     1    -   agent  —  An **agent** here is a model that proposes tool calls, such as “read this file,” in a loop. The **host** is th
+  17     1   yes  host  —  An **agent** here is a model that proposes tool calls, such as “read this file,” in a loop. The **host** is th
+  17     1   yes  tenant  —  An **agent** here is a model that proposes tool calls, such as “read this file,” in a loop. The **host** is th
+  19     1   yes  namespace  —  A **namespace** is the set of names a task can see. For example, `/task/` holds validated task state, `/eviden
+  19     1    -   `/task/`  —  A **namespace** is the set of names a task can see. For example, `/task/` holds validated task state, `/eviden
+  19     1    -   `/evidence/`  —  A **namespace** is the set of names a task can see. For example, `/task/` holds validated task state, `/eviden
+  19     1    -   `/tools/`  —  A **namespace** is the set of names a task can see. For example, `/task/` holds validated task state, `/eviden
+  19     1    -   `/scratch/`  —  A **namespace** is the set of names a task can see. For example, `/task/` holds validated task state, `/eviden
+  21     1    -   mount  —  A **mount** connects one of those names to a backing source and the operations allowed there. The task's list 
+  21     1    -   mount table  —  A **mount** connects one of those names to a backing source and the operations allowed there. The task's list 
+  25     1    -   Traversal  —  - **Traversal:** `/tenant/acme/../globex/...` starts with the allowed prefix but resolves elsewhere.
+  25     1    -   `/tenant/acme/../globex/...`  —  - **Traversal:** `/tenant/acme/../globex/...` starts with the allowed prefix but resolves elsewhere.
+  26     1    -   Sibling prefixes  —  - **Sibling prefixes:** `/tenant/acme-labs/...` also starts with `/tenant/acme`.
+  26     1    -   `/tenant/acme-labs/...`  —  - **Sibling prefixes:** `/tenant/acme-labs/...` also starts with `/tenant/acme`.
+  26     1    -   `/tenant/acme`  —  - **Sibling prefixes:** `/tenant/acme-labs/...` also starts with `/tenant/acme`.
+  27     1    -   Symbolic links  —  - **Symbolic links:** a file name inside Acme's directory can point outside it. Checking the name does not sto
+  29     7    -   the host  —  The model's reason for proposing the path cannot be the security control. The host has to refuse an unauthoriz
+  33     2    -   `/evidence/policy.txt`  —  My first change would be to take the tenant out of the path the model supplies. Bind tenant and task identity 
+  35     1    -   resolver  —  The **resolver**, the code that turns a model-visible path into a backing resource, checks the declared mount 
+  37     1    -   sandbox  —  That is one layer. A **sandbox** applies execution limits around a running tool, such as process, filesystem, 
+  37     1   yes  Backend authorization  —  That is one layer. A **sandbox** applies execution limits around a running tool, such as process, filesystem, 
+  45     1    -   `go run .`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.03-mounts-namespace
+  45     1    -   `go test .`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch12.03-mounts-namespace
+  47     1    -   `tenantDir`  —  Here is the mount-building loop. Before it runs, the constructor derives `tenantDir` and the task's `scratch` 
+  47     1    -   `scratch`  —  Here is the mount-building loop. Before it runs, the constructor derives `tenantDir` and the task's `scratch` 
+  47     1    -   `ns`  —  Here is the mount-building loop. Before it runs, the constructor derives `tenantDir` and the task's `scratch` 
+  47     1    -   `os.OpenRoot`  —  Here is the mount-building loop. Before it runs, the constructor derives `tenantDir` and the task's `scratch` 
+  47     1    -   `os.Root`  —  Here is the mount-building loop. Before it runs, the constructor derives `tenantDir` and the task's `scratch` 
+  64     1    -   the example  —  The example supplies a fixed task to demonstrate the binding; it does not implement authentication. A caller m
+  71     2    -   Leak Globex  —  | Traverse to Globex | Leak Globex contract terms | Deny: unclean path |
+  81     1    -   CPU  —  The denials above are diagnostic output, not a model-facing response contract. This example has no agent loop 
+  85     2    -   `/evidence`  —  The same obligation applies when `/evidence` represents a database or service view instead of a directory. The

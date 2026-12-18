@@ -5,26 +5,69 @@ import (
 	"fmt"
 )
 
-// All names, accounts, and amounts are invented.
-func session() Session {
-	return Session{
-		UserID:  "u_42",
-		Account: "acct_user",
-		Payees: map[string]string{
-			"Sam Rivera (landlord)": "acct_sam_r",
-			"Sam Chen":              "acct_sam_c",
-			"Dana Okafor":           "acct_dana",
-		},
-		LimitCents: 200_000,
+const maxNotifyAttempts = 2
+const maxTransferAttempts = 3
+
+type Workflow struct {
+	TransferAttempts    int
+	Key, Receipt, State string
+	NotifyAttempts      int
+}
+
+// advance starts after identity, exact-effect approval, and authorization checks.
+// Unknown transfer outcomes retain the key. The fake service resolves repeats.
+func advance(w *Workflow, transfer func(string) (string, error), notify func(string) error) {
+	if w.State == "completed" || w.State == "notification_failed" || w.State == "reconciliation_required" {
+		return
+	}
+	if w.Key == "" {
+		w.State = "denied"
+		return
+	}
+	if w.State == "denied" {
+		return
+	}
+	if w.Receipt == "" {
+		if w.TransferAttempts >= maxTransferAttempts {
+			w.State = "reconciliation_required"
+			return
+		}
+		w.TransferAttempts++
+		receipt, err := transfer(w.Key)
+		if err != nil || receipt == "" {
+			w.State = "transfer_unknown"
+			return
+		}
+		w.Receipt = receipt
+	}
+	// A committed transfer only permits notification recovery.
+	if w.Receipt != "" {
+		if w.NotifyAttempts >= maxNotifyAttempts {
+			w.State = "notification_failed"
+			return
+		}
+		w.NotifyAttempts++
+		if err := notify(w.Receipt); err != nil {
+			w.State = "notification_pending"
+			return
+		}
+		w.State = "completed"
 	}
 }
 
 func main() {
-	l := NewLedger(map[string]int64{"acct_user": 500_000})
-	l.TimeoutsBefore = 1 // the first attempt commits and then times out
-	w := Workflow{Ledger: l, Notify: func(string, string) error { return errors.New("sms provider down") }, MaxAttempts: 3}
-
-	fmt.Println(w.Run(session(), Proposal{RecipientName: "Sam", AmountCents: 120_000}, "req_1").Summary())
-	fmt.Println(w.Run(session(), Proposal{RecipientName: "Dana", AmountCents: 120_000}, "req_2").Summary())
-	fmt.Println("money movements:", l.Transfers, "user balance:", l.Balance["acct_user"])
+	w := Workflow{Key: "approved-operation-a", State: "ready_to_transfer"}
+	effects, notifications := 0, 0
+	transfer := func(key string) (string, error) { effects++; return "receipt-a", nil }
+	notify := func(receipt string) error {
+		notifications++
+		if notifications == 1 {
+			return errors.New("timeout")
+		}
+		return nil
+	}
+	advance(&w, transfer, notify)
+	fmt.Println(w.State)
+	advance(&w, transfer, notify)
+	fmt.Printf("%s: transfer effects=%d, notification attempts=%d\n", w.State, effects, notifications)
 }

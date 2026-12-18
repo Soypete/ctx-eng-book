@@ -1,0 +1,22 @@
+line  uses  def?  term  —  first-use context
+  11     1    -   the pipeline  —  The warranty policy never went anywhere. The new retriever misses its deadline and returns an empty list inste
+  19     1    -   Ritchie  —  The UNIX lesson is focused programs that work together; Ritchie and Thompson's [1974 system paper](https://www
+  19     1    -   Thompson  —  The UNIX lesson is focused programs that work together; Ritchie and Thompson's [1974 system paper](https://www
+  23     1   yes  contract  —  A **contract** is a written, tested agreement about what crosses a boundary. A method signature tells me what 
+  25     1   yes  Provenance  —  Here is the contract I would want beside a retriever interface. **Provenance** means the record of where a res
+  40     1    -   retrieval adapter  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   Validation and policy  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   context envelope  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   model gateway  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  40     1    -   tool executor  —  The **retrieval adapter** wraps a search backend and returns typed candidates with provenance. **Validation an
+  42     1   yes  Failing closed  —  **Failing closed** means stopping a request that cannot safely proceed and recording why. For this warranty lo
+  48     1    -   Authorized  —  “Authorized sources” describes the intended input boundary, not a reason to trust every result. The adapter mu
+  58     1    -   `req`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  58     1    -   `scores`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  58     2   yes  `ErrDeadline`  —  Here is the corrected adapter's core. `req` carries the query, allowed sources, and a time budget; `scores` ho
+  82     2    -   the example  —  The example's embeddings are word counts, and its latency is a simulated budget comparison. It does not exerci
+  88     1    -   shadow mode  —  Then I would run the replacement in **shadow mode**: it receives real traffic alongside the old component, but
+  96     1    -   Split at an enforceable boundary  —  1. **Split at an enforceable boundary.** Name the responsibility, contract, scaling or security need, or failu
+  97     1    -   Write meanings beside types  —  2. **Write meanings beside types.** Specify score semantics, ordering, scope, versions, deadlines, and empty-r
+  98     1    -   Test incomplete searches explicitly  —  3. **Test incomplete searches explicitly.** Make deadline errors visible and define whether partial results ma
+ 101     1    -   Exercise failure before cutover  —  6. **Exercise failure before cutover.** Shadow the replacement, inject timeouts and malformed responses, and v

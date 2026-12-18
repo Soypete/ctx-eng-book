@@ -1,0 +1,20 @@
+flowchart LR
+ M[Source records]:::source --> C[Candidate generation]:::system
+ C --> D{Identity decision by evidence tier}:::focus
+ D -- verified link --> I[Reversible identity assertion]:::ok
+ D -- weak signals only --> H[Review or unresolved]:::neutral
+ D -- no match --> K[Keep records separate]:::denied
+ I --> T[Authorized typed traversal]:::system
+ T -- other tenant or type --> X[Excluded with reason]:::denied
+ T --> P[Bounded paths with provenance]:::ok
+ P --> A[Context for the model]:::model
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

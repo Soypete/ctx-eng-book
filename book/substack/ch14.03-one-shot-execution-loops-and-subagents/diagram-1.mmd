@@ -1,0 +1,22 @@
+flowchart TD
+ Q[Task with a success condition]:::neutral --> D{What earns another call?}:::focus
+ D -- sufficient input, testable output --> O[One-shot call]:::model
+ D -- a new observation changes the next step --> L[Bounded loop]:::model
+ D -- independent slices with a merge rule --> W[Delegated workers]:::model
+ W --> H[Parent validates handoffs and merges]:::system
+ O --> V[Validate result]:::system
+ L --> V
+ H --> V
+ L -- same observation again --> X[Stop: no progress]:::denied
+ V -- pass --> F[Successful outcome]:::ok
+ V -- fail --> R[Recovery or terminal failure]:::denied
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

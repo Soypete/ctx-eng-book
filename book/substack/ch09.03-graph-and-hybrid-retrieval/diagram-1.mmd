@@ -1,0 +1,21 @@
+flowchart TD
+ Q[Validated question and caller]:::neutral --> S{What shape is the evidence?}:::focus
+ S -- wording or paraphrase --> T[Lexical and dense candidates]:::source
+ S -- relationship path --> G[Typed graph traversal: allowed edges, depth limit]:::source
+ S -- both --> B[Only the generators the task needs]:::source
+ T --> A[Authorized candidates only]:::system
+ G --> A
+ B --> A
+ G -. restricted node .-> D[Denied: never takes a rank]:::denied
+ A --> F[Fuse ranks, dedupe by ID, keep lineage]:::system
+ F --> C[Context with paths and sources]:::ok
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

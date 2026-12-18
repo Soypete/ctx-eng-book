@@ -1,0 +1,27 @@
+line  uses  def?  term  —  first-use context
+  13     1    -   context engineering  —  I treat **context engineering**, the work of controlling and checking the information, rules, and tools a mode
+  21     1    -   evaluator  —  Then check the **evaluator**, the human or automated grader deciding whether an answer is correct. Compare its
+  25     1    -   boundaries  —  Now inspect the places where application code controls what the model receives or may do. I'll call those **bo
+  27     1    -   Sources  —  - **Sources:** which policy is authoritative, whether it is fresh, whether it is eligible for this request, an
+  27     1    -   provenance  —  - **Sources:** which policy is authoritative, whether it is fresh, whether it is eligible for this request, an
+  28     1    -   Schema and meaning  —  - **Schema and meaning:** whether the refund window is an explicit field, which customer identifiers apply, an
+  29     1    -   Purpose and permissions  —  - **Purpose and permissions:** whether the system may answer, offer a refund, or execute one, and what output 
+  30     1    -   Workflow  —  - **Workflow:** which state the request is in and how the code assembles its context.
+  36     1   yes  ablation  —  An **ablation** is a controlled experiment that changes an input while holding the rest fixed. Evaluate it on 
+  36     1    -   held-out cases  —  An **ablation** is a controlled experiment that changes an input while holding the rest fixed. Evaluate it on 
+  36     1    -   evidence packet  —  An **ablation** is a controlled experiment that changes an input while holding the rest fixed. Evaluate it on 
+  38     2    -   the example  —  Here's a hypothetical refund diagnosis. These are illustrative observations, not measured results or the outpu
+  43     1    -   window  —  | Make `refund_window_days` an explicit field | Window misreads stop | Window answers become correct; unauthor
+  43     1    -   `refund_window_days`  —  | Make `refund_window_days` an explicit field | Window misreads stop | Window answers become correct; unauthor
+  46     1   yes  typed tool  —  A **typed tool** is an application operation the model can request through a defined input structure. Its auth
+  50     1   yes  run manifest  —  To make the source experiment reproducible, keep the run's source versions and provenance with the assembled c
+  52     1    -   the repository  —  Keep the packet with versioned data and evaluation artifacts in the repository that runs the experiments. The 
+  62     1   yes  slice  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  62     2    -   `Boundary`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  62     2    -   `Lexicon`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  62     2    -   `Semantics`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  62     2    -   `Pragmatics`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  62     2    -   `Orchestration`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.04-context-engineer
+  79     1    -   `tol`  —  The function's `tol` argument is a supplied tolerance: it counts an improvement only when the before-minus-aft
+  85     1    -   regression suite  —  When the next model arrives, reuse the packet's cases and contracts. For our refund example, check source elig
+  89     1    -   weights  —  That also explains where the refund policy belongs. Model **weights** are the learned parameters changed by tr

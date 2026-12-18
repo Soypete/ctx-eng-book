@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   8     3    -   API  —  A customer asks the support assistant how to rotate an API key. The vector search returns a near-perfect match
+  12     1    -   is  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). In the previous post 
+  18     1   yes  embedding  —  An **embedding** is a list of numbers a model produces for a piece of text, arranged so that texts with simila
+  18     1   yes  Dense retrieval  —  An **embedding** is a list of numbers a model produces for a piece of text, arranged so that texts with simila
+  20     1    -   chunks  —  Those stored pieces are **chunks**: passages cut from larger documents so each one can be embedded and returne
+  20     1    -   cosine similarity  —  Those stored pieces are **chunks**: passages cut from larger documents so each one can be embedded and returne
+  20     1    -   top-k  —  Those stored pieces are **chunks**: passages cut from larger documents so each one can be embedded and returne
+  20     1    -   Closest  —  Those stored pieces are **chunks**: passages cut from larger documents so each one can be embedded and returne
+  24     1    -   Tuesday  —  But look at what the score measures: closeness in a learned representation. It does not measure truth. It does
+  26     1    -   candidates  —  So I treat the output of a vector search the way I treat the output of any query against a derived dataset: a 
+  26     1    -   pipeline  —  So I treat the output of a vector search the way I treat the output of any query against a derived dataset: a 
+  32     3    -   the pipeline  —  Chunk around meaningful units instead: a policy clause, a group of troubleshooting steps, a function, a sectio
+  36     1    -   Metadata  —  **Metadata** here means the structured fields you store next to each chunk: tenant (the customer account the c
+  38     1    -   before  —  These are constraints you know *before* similarity ranking. Apply them as filters before or during the search,
+  38     3    -   `acme`  —  These are constraints you know *before* similarity ranking. Apply them as filters before or during the search,
+  44     1    -   canonical source  —  A vector index is derived from your real documents. Call those the **canonical source**: the system that owns 
+  44     1    -   hydration  —  A vector index is derived from your real documents. Call those the **canonical source**: the system that owns 
+  56     2    -   `globex`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch09.02-vector-and-
+  72     1   yes  `qn`  —  Here `qn` is the question's vector. Because both vectors are normalized to length one, the dot product is the 
+  74     2    -   FAQ  —  Run it with no filter, and the top three for an `acme` user on version 3 asking how to rotate a key are: the v
+  78     1    -   the example  —  The example skips the parts that need real infrastructure: an embedding API, an authorization service, and a p
+  82     1    -   approximate nearest-neighbor (ANN)  —  Production indexes usually use **approximate nearest-neighbor (ANN)** search, which skips most of the comparis
+  82     1    -   ANN  —  Production indexes usually use **approximate nearest-neighbor (ANN)** search, which skips most of the comparis
+  84     1    -   judged workload  —  Tune against a **judged workload**: real questions paired with the chunks a person marked as correct. Measure 
+  90     1    -   Treat nearest neighbors as candidates  —  1. **Treat nearest neighbors as candidates.** Nothing reaches the prompt on similarity score alone.
+  91     1    -   Filter on scope before ranking  —  2. **Filter on scope before ranking.** Tenant, version, validity dates, and access belong in enforced metadata
+  92     1    -   Chunk around evidence units  —  3. **Chunk around evidence units.** Keep document ID, location, hierarchy, and neighbor links on every chunk.
+  93     1    -   Hydrate from the canonical source  —  4. **Hydrate from the canonical source.** Drop any candidate whose source is deleted, superseded, or not visib
+  94     1    -   Version the whole retrieval system  —  5. **Version the whole retrieval system.** Reject queries embedded with a different model than the index, and 
+  95     1    -   Beat a simpler baseline  —  6. **Beat a simpler baseline.** Keep dense retrieval only where it recovers evidence that keyword or structure

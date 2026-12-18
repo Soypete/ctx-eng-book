@@ -1,0 +1,27 @@
+flowchart LR
+  A[Authenticated task:<br/>tenant + task ID] --> NS[Host builds<br/>mount table]
+  M[Model proposes<br/>/evidence/policy.txt] --> R{Resolver:<br/>clean path?<br/>declared mount?}
+  NS --> R
+  R -->|ok| SB[Sandbox:<br/>process, files,<br/>network, limits]
+  SB --> B{Backend<br/>authorization}
+  ST[(Tenant data)] --> B
+  B -->|allowed| O[Scoped<br/>observation]
+  R -->|escape or<br/>undeclared| D[Deny, stop,<br/>audit]
+  SB -->|limit hit| D
+  B -->|denied| D
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;
+class A neutral;
+class M model;
+class NS,SB,B system;
+class R focus;
+class ST source;
+class O ok;
+class D denied;

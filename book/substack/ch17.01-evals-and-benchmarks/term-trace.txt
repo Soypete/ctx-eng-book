@@ -1,0 +1,38 @@
+line  uses  def?  term  —  first-use context
+  15     1    -   evaluation  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   eval  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   baseline  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  15     1    -   candidate  —  An **evaluation**, or **eval**, runs a system against cases and judges the results. The version we're comparin
+  17     1   yes  Context  —  **Context** is the information the model sees: instructions, retrieved documents, user data, and tool results.
+  23     1   yes  Found the right, permitted sources?  —  1. **Found the right, permitted sources?** (*Lexical coverage and authority.*) Check required sources and fact
+  23     1    -   Lexical coverage and authority  —  1. **Found the right, permitted sources?** (*Lexical coverage and authority.*) Check required sources and fact
+  24     1   yes  Kept the facts intact?  —  2. **Kept the facts intact?** (*Semantic correctness.*) Check identity, relationships, qualifiers, uncertainty
+  24     1    -   Semantic correctness  —  2. **Kept the facts intact?** (*Semantic correctness.*) Check identity, relationships, qualifiers, uncertainty
+  25     1    -   Pragmatic authorization and action validity  —  3. **Allowed for this user and purpose?** (*Pragmatic authorization and action validity.*) Check whether the r
+  26     1   yes  Produced a good answer?  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   Model quality  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   rubric  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  26     1    -   Given  —  4. **Produced a good answer?** (*Model quality.*) Given the admitted context and constraints, check the answer
+  27     1   yes  Actually delivered the result?  —  5. **Actually delivered the result?** (*Outcome reliability.*) Check whether the intended user-visible result 
+  27     1    -   Outcome reliability  —  5. **Actually delivered the result?** (*Outcome reliability.*) Check whether the intended user-visible result 
+  33     1    -   release gate  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1    -   Hard constraints  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1    -   trial  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  33     1   yes  guarded rollout  —  A **release gate** turns those results into release, reject, or investigate using rules written before the run
+  35     1    -   slice  —  The gate should name the failing case and its **slice**: a subset sharing a risk or concern, such as billing o
+  35     4    -   the gate  —  The gate should name the failing case and its **slice**: a subset sharing a risk or concern, such as billing o
+  53     1   yes  LLM judge  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  53     1    -   LLM  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  53     1    -   API  —  An **LLM judge** is a model grading another model's output. Compare it with trusted human judgments on the exa
+  57     1    -   paired comparison  —  A **paired comparison** gives baseline and candidate the same cases, inputs, and captured dependencies: record
+  78     2    -   `Lexical`  —  Here `Lexical` through `Outcome` are the checkpoint names introduced above. This method orders checkpoint resu
+  78     2    -   `Outcome`  —  Here `Lexical` through `Outcome` are the checkpoint names introduced above. This method orders checkpoint resu
+  80     1    -   `investigate`  —  The gate first checks whether enough trials exist under its predefined policy. If not, it returns `investigate
+  80     1    -   `reject`  —  The gate first checks whether enough trials exist under its predefined policy. If not, it returns `investigate
+  82     2    -   the example  —  In the example's invented data, the candidate's better answers still earn a rejection naming the security case
+  88     1    -   benchmark  —  A **benchmark** measures a defined capability under its own dataset and scoring protocol. It can screen models
+  94     1    -   Report each checkpoint separately  —  1. **Report each checkpoint separately.** Identify earlier failures that invalidate later scores before aggreg
+  96     1    -   Define the comparison boundary  —  3. **Define the comparison boundary.** Use paired cases and identify whether recorded dependencies actually ex
+  97     1    -   Predefine thresholds and hard constraints  —  4. **Predefine thresholds and hard constraints.** Reject blocking failures even when answer quality improves.
+  98     1    -   Characterize variation and validate judgment  —  5. **Characterize variation and validate judgment.** Report uncertainty and slice results; compare model judge
+  99     1    -   Confirm improvements under guarded rollout  —  6. **Confirm improvements under guarded rollout.** Treat benchmark gains and offline gate decisions as bounded

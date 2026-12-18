@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   8     7    -   API  —  The invoice for the model API goes down. The review queue goes up. Nobody connects the two for a month.
+  10     1    -   GPU  —  Here's an invented version of a story I keep seeing in different forms: a team moves document extraction from 
+  12     1    -   which model  —  This is part of my [context engineering series](https://substack.com/@soypetetech), where context means everyt
+  18     1   yes  Inference  —  **Inference** is the work of running a model to produce an output. An API provider sells it to you per token. 
+  18     1    -   lifecycle cost  —  **Inference** is the work of running a model to produce an output. An API provider sells it to you per token. 
+  20     1    -   your  —  Neither one wins in general. Low utilization can make owned capacity expensive. Steady high utilization can ma
+  20     1    -   total cost per successful outcome  —  Neither one wins in general. Low utilization can make owned capacity expensive. Steady high utilization can ma
+  24     1    -   Small  —  "Small models are fine for extraction" and "you need a frontier model (one of the largest, most capable models
+  26     1   yes  Quantization  —  **Quantization** (storing a model's weights at lower numeric precision so it fits in less memory and runs fast
+  30     1   yes  router  —  A **router** is the code that decides which model handles a task. It's predicting which route can do the job a
+  32     1    -   host  —  The router runs inside the **host**: the application code that owns the data, enforces permissions, and decide
+  32     1    -   eligibility  —  The router runs inside the **host**: the application code that owns the data, enforces permissions, and decide
+  32     2    -   the host  —  The router runs inside the **host**: the application code that owns the data, enforces permissions, and decide
+  34     1    -   cascade  —  The common pattern is a **cascade**: try the cheaper route first, and move to a more expensive one only if the
+  34     1    -   acceptance test  —  The common pattern is a **cascade**: try the cheaper route first, and move to a more expensive one only if the
+  34     1    -   escalate  —  The common pattern is a **cascade**: try the cheaper route first, and move to a more expensive one only if the
+  34     1    -   original  —  The common pattern is a **cascade**: try the cheaper route first, and move to a more expensive one only if the
+  42     2    -   `Accept`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.04-local-model
+  42     2    -   `Route`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.04-local-model
+  42     1    -   `t`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.04-local-model
+  42     1   yes  `chain`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.04-local-model
+  42     1   yes  `rec`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch14.04-local-model
+  63     1    -   more  —  The fun test is the cost one. On a mostly English batch, the cascade beats the API-only baseline on cost per s
+  63     1    -   English  —  The fun test is the cost one. On a mostly English batch, the cascade beats the API-only baseline on cost per s
+  69     1    -   routing regret  —  So record, for every task: the route decision, the model and its precision, the acceptance result, any escalat
+  74     1    -   Benchmark on your workload's slices  —  2. **Benchmark on your workload's slices.** Test the deployed model, precision, and hardware on rare inputs, m
+  75     1    -   Check eligibility before routing  —  3. **Check eligibility before routing.** Test that protected context never reaches an unapproved endpoint, and

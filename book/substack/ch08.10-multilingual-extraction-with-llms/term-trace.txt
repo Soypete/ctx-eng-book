@@ -1,0 +1,26 @@
+line  uses  def?  term  —  first-use context
+   9     4    -   English  —  Imagine a support ticket that switches between English and Spanish, and a model that turns its refund amount i
+   9     3    -   Spanish  —  Imagine a support ticket that switches between English and Spanish, and a model that turns its refund amount i
+  11     1   yes  Extraction  —  That is an invented failure, but it illustrates the problem I care about: a system can accept the shape of an 
+  19     1   yes  slice  —  A **slice** is a defined group of cases you evaluate together: German contract parties, Japanese dates, or amo
+  19     1    -   code-switching  —  A **slice** is a defined group of cases you evaluate together: German contract parties, Japanese dates, or amo
+  19     1    -   German  —  A **slice** is a defined group of cases you evaluate together: German contract parties, Japanese dates, or amo
+  19     2    -   Japanese  —  A **slice** is a defined group of cases you evaluate together: German contract parties, Japanese dates, or amo
+  23     1    -   Promotion  —  **Promotion** is accepting an extracted fact into the store your application reads. For the refund example, I 
+  25     1    -   review set  —  That requires a **review set**: source documents and extraction results that people have checked. Build it aro
+  31     1    -   language-neutral identifier  —  To compare results across languages, you need stable identities for the concepts being extracted. A **language
+  31     1    -   `ex:locatedIn`  —  To compare results across languages, you need stable identities for the concepts being extracted. A **language
+  45     1    -   output schema  —  The **output schema** defines the fields and types the extractor returns. Its version belongs with the fact be
+  49     1   yes  route  —  A **route** is the processing path for a document: direct extraction, language-aware preprocessing, specialize
+  55     1   yes  threshold  —  A **threshold** is the minimum performance you require before allowing a slice's facts to promote. Make it str
+  55     1   yes  Fallback  —  A **threshold** is the minimum performance you require before allowing a slice's facts to promote. Make it str
+  57     1    -   the gate  —  Here is the opening ticket's path: retain its original amount expression, evaluate locale-specific normalizati
+  67     2    -   `Gate`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  67     1    -   `group`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  67     1    -   `policy`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  67     2   yes  `MinCases`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  67     2   yes  `MinRate`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  67     2    -   `Decision`  —  This excerpt is the decision loop from `Gate`. The helper `group` collects cases by language and field; `polic
+  94     1    -   Shadow  —  **Shadow** an upgrade by running it beside the current version without promoting its output. Compare every sup
+ 101     1    -   Set promotion thresholds by consequence  —  - **Set promotion thresholds by consequence.** Require a stricter bar for fields that drive money or policy de
+ 104     1    -   Test mixed-language and unknown-language routing  —  - **Test mixed-language and unknown-language routing.** Verify that the chosen path retains the complete messa

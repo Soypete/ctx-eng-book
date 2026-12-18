@@ -1,0 +1,23 @@
+line  uses  def?  term  —  first-use context
+   8     5    -   `SELECT *`  —  A customer asks the support assistant whether her last three orders qualify for a refund. The assistant runs `
+   8     5    -   SELECT  —  A customer asks the support assistant whether her last three orders qualify for a refund. The assistant runs `
+  16     1    -   agent  —  An **agent** here is a model that proposes tool calls, such as a database query, in a loop. The **host** is th
+  16     1   yes  host  —  An **agent** here is a model that proposes tool calls, such as a database query, in a loop. The **host** is th
+  18     2    -   the host  —  The host has to answer two different questions before context reaches the model.
+  20     1    -   Authorization  —  **Authorization** asks whether retrieval is permitted for this actor, purpose, resource, action, and time. It 
+  22     1    -   Data minimization  —  **Data minimization** asks whether the task needed the fields and records actually retrieved. It is a question
+  28     1    -   the book  —  I need something I can put in a test, so the book this series comes from uses a term for the overlap. It is my
+  35     1    -   item  —  An **item** is whatever unit you choose to count: a field, a row, a passage, a graph path, a context block. Pi
+  37     1    -   task plan  —  "Task-necessary" has to come from somewhere, and it cannot be the model's opinion. It comes from a **task plan
+  37     1    -   Task  —  "Task-necessary" has to come from somewhere, and it cannot be the model's opinion. It comes from a **task plan
+  39     1    -   Report unauthorized inclusion separately  —  One rule matters more than the formula. **Report unauthorized inclusion separately.** If a forbidden item gets
+  41     1    -   policy gate  —  And the metric is an evaluation, not a decision. The decision belongs to the **policy gate**: the host check t
+  51     1    -   totals(customer, last  —  Tool design and authorization work together here. A narrow query interface reduces accidental breadth: `order_
+  51     1    -   `order_totals(customer, last_n)`  —  Tool design and authorization work together here. A narrow query interface reduces accidental breadth: `order_
+  61     1    -   coverage  —  So pair necessary-access precision with **coverage**: the share of the plan's required slots that actually mad
+  71     1    -   `p`  —  `SELECT *` is fully authorized and complete, and 197 of its 200 items had no business in the prompt. The starv
+  71     1    -   `plan`  —  `SELECT *` is fully authorized and complete, and 197 of its 200 items had no business in the prompt. The starv
+  71     1    -   `r`  —  `SELECT *` is fully authorized and complete, and 197 of its 200 items had no business in the prompt. The starv
+  85     1    -   the gate  —  The tests check all three runs, plus a case where the task plan requires a payroll field the policy forbids. T
+  87     1    -   the example  —  The example is deliberately small. It simulates projection on an in-memory list rather than in a real query, a
+ 104     1    -   UNIX  —  Least privilege decides what a system may touch. Necessary access decides what it actually puts in front of th

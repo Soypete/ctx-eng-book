@@ -1,0 +1,38 @@
+line  uses  def?  term  —  first-use context
+  15     1    -   knowledge graph  —  A **knowledge graph** represents entities as nodes and relationships as edges. It is one way to carry that mea
+  19     1   yes  semantics  —  When I say **semantics**, I mean the agreed meaning of the things your system talks about: what counts as a ve
+  23     1    -   API  —  A schema defines record shape; a taxonomy defines controlled categories; an ontology defines concepts, relatio
+  27     1    -   Identity  —  - **Identity:** Are “Harbor Logistics” and “Harbor Logistics LLC” the same vendor? Resolving that identity bel
+  27     1    -   Harbor Logistics  —  - **Identity:** Are “Harbor Logistics” and “Harbor Logistics LLC” the same vendor? Resolving that identity bel
+  27     1    -   Harbor Logistics LLC  —  - **Identity:** Are “Harbor Logistics” and “Harbor Logistics LLC” the same vendor? Resolving that identity bel
+  28     1    -   Provenance  —  - **Provenance:** Who asserted the relationship, and which document supports it?
+  29     1    -   Time  —  - **Time:** Does the agreement apply at the time being asked about?
+  30     1    -   Scope and authority  —  - **Scope and authority:** Which contract or region does it cover, and who may see it?
+  31     1    -   Coverage  —  - **Coverage:** Were the relevant sources actually processed and validated?
+  33     1    -   open-world assumption  —  Coverage changes how I interpret an empty result. Under an **open-world assumption**, missing information does
+  33     1    -   closed-world assumption  —  Coverage changes how I interpret an empty result. Under an **open-world assumption**, missing information does
+  35     5    -   `no`  —  There is another distinction hiding in the question: “never signed” and “no agreement currently in force” are 
+  35     4    -   the example  —  There is another distinction hiding in the question: “never signed” and “no agreement currently in force” are 
+  53     1   yes  assertion  —  An **assertion** is a subject, a named relationship, and an object, plus its source document and validity date
+  53     1    -   predicate  —  An **assertion** is a subject, a named relationship, and an object, plus its source document and validity date
+  53     1    -   signed  —  An **assertion** is a subject, a named relationship, and an object, plus its source document and validity date
+  53     1   yes  `has_signed_dpa`  —  An **assertion** is a subject, a named relationship, and an object, plus its source document and validity date
+  55     2    -   `Covered`  —  The store keeps coverage separately: `Covered` maps a vendor identifier to a predicate and then to a boolean i
+  57     1    -   `Ask`  —  The `Ask` method answers whether a subject has that relationship at time `t`. Here is its core, verbatim; `exp
+  57     1    -   `t`  —  The `Ask` method answers whether a subject has that relationship at time `t`. Here is its core, verbatim; `exp
+  57     1    -   `expired`  —  The `Ask` method answers whether a subject has that relationship at time `t`. Here is its core, verbatim; `exp
+  75     1    -   `go run .`  —  Run `go run .` from the example directory. Ridgeline returns `yes` with its source document. Harbor returns `n
+  75     2    -   `yes`  —  Run `go run .` from the example directory. Ridgeline returns `yes` with its source document. Harbor returns `n
+  75     4    -   `unknown`  —  Run `go run .` from the example directory. Ridgeline returns `yes` with its source document. Harbor returns `n
+  77     2    -   `Answer`  —  The returned `Answer` has `Status`, `Reason`, and `Evidence` fields. For Copperleaf, those are `unknown`, “sou
+  77     2    -   `Status`  —  The returned `Answer` has `Status`, `Reason`, and `Evidence` fields. For Copperleaf, those are `unknown`, “sou
+  77     2    -   `Reason`  —  The returned `Answer` has `Status`, `Reason`, and `Evidence` fields. For Copperleaf, those are `unknown`, “sou
+  77     2    -   `Evidence`  —  The returned `Answer` has `Status`, `Reason`, and `Evidence` fields. For Copperleaf, those are `unknown`, “sou
+  79     1    -   `go test ./...`  —  Run `go test ./...` to check the store's behavior, including that Harbor's agreement returns `yes` while it is
+  79     1    -   Harbor  —  Run `go test ./...` to check the store's behavior, including that Harbor's agreement returns `yes` while it is
+  79     1    -   Copperleaf  —  Run `go test ./...` to check the store's behavior, including that Harbor's agreement returns `yes` while it is
+  85     1    -   Processed  —  I would make the processing and validation boundary responsible for coverage in an application. “Processed” ne
+  95     1    -   BM25  —  For questions answered from documents, here is a comparison protocol, not a reported win: build a strong basel
+  97     1    -   multi-hop questions  —  Focus on questions that require several relationships chained together, often called **multi-hop questions**. 
+ 102     1    -   Record coverage separately from assertions  —  2. **Record coverage separately from assertions.** State its source snapshot, scope, and cutoff; test that unp
+ 103     1    -   Keep evidence and qualifications attached  —  3. **Keep evidence and qualifications attached.** Require a source and applicable dates, and check identity an

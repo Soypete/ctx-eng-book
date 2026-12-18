@@ -1,0 +1,22 @@
+line  uses  def?  term  —  first-use context
+  19     1    -   knowledge graph  —  A **knowledge graph** represents entities as nodes and relationships as edges. Following those edges is **trav
+  19     1    -   traversal  —  A **knowledge graph** represents entities as nodes and relationships as edges. Following those edges is **trav
+  21     1    -   API  —  But your existing systems already encode meaning in relational schemas, API contracts, validation, and policy 
+  23     1    -   competency questions  —  Before choosing a store, write **competency questions**: specific questions the system must answer, paired wit
+  23     1    -   Which  —  Before choosing a store, write **competency questions**: specific questions the system must answer, paired wit
+  25     3    -   SQL  —  Then implement the simplest interface backed by the authoritative sources that answers it. That might be SQL o
+  27     1    -   Recursive SQL  —  Make the comparison fair. Recursive SQL, which repeatedly follows relationships, may handle a modest dependenc
+  33     1    -   derived state  —  Unless the graph owns the authoritative data, it is **derived state**: a copy built from the systems that do. 
+  33     1    -   graph projection  —  Unless the graph owns the authoritative data, it is **derived state**: a copy built from the systems that do. 
+  47     1    -   Correctness  —  - **Correctness:** precision asks how much of what you returned is correct; recall asks how much of the expect
+  48     1    -   Freshness  —  - **Freshness:** measure how far the projection lags its sources. Apply source corrections and deletions, rebu
+  49     1    -   Access  —  - **Access:** measure unauthorized expansion, meaning traversal reaching records the caller may not access. In
+  50     1    -   Operating value  —  - **Operating value:** measure latency, operator effort, and whether the downstream task succeeds. Better retr
+  58     1    -   not  —  Its join is deliberately limited to two hops. That makes the depth limitation visible; it does **not** demonst
+  60     2    -   `Source`  —  The useful implementation detail is the rebuild. In this excerpt, `Source` holds the authoritative dependency 
+  60     2    -   `Projection`  —  The useful implementation detail is the rebuild. In this excerpt, `Source` holds the authoritative dependency 
+  77     2    -   `Decide`  —  The program's `Decide` function is also limited: it checks recall improvement and compares rebuilt precision w
+  77     1    -   the example  —  The program's `Decide` function is also limited: it checks recall improvement and compares rebuilt precision w
+  83     1    -   Domain ownership  —  - **Domain ownership:** who maintains terms, source ownership, identity matching, and correction workflows?
+  84     1    -   Lifecycle ownership  —  - **Lifecycle ownership:** who handles synchronization, deletion propagation, schema and query changes, backup
+  85     1    -   Governance ownership  —  - **Governance ownership:** who maintains authorization, provenance, validity periods, and the evaluation case

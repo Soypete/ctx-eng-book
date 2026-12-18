@@ -1,0 +1,24 @@
+flowchart LR
+ E[Extractor: rule, tagger, or LLM]:::model --> X[Proposal + cited span]:::neutral
+ X --> S[Structure]:::system
+ S --> M[Types and direction]:::system
+ M --> P[Does the span support it?]:::focus
+ P --> I[Identity in tenant]:::system
+ I --> A[Source authority]:::system
+ A --> D{Promotion by consequence}:::system
+ D -- accept --> G[Graph that retrieval reads]:::ok
+ D -- review --> H[Human or policy review]:::neutral
+ D -- reject --> Q[Quarantine + decision record]:::denied
+ S -. fail .-> Q
+ P -. fail .-> Q
+ A -. fail .-> Q
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

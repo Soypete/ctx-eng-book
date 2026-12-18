@@ -1,0 +1,26 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   Evidence  —  The fetch step failed. Two turns later, the research agent wrote "Evidence verified, ready to publish," and th
+  12     1    -   ReAct  —  Last time in my [context engineering series](https://substack.com/@soypetetech), I argued that ReAct-style age
+  16     1    -   agent  —  An **agent** here is a model that proposes actions, sees the results, and continues in a loop. The **harness**
+  16     1   yes  harness  —  An **agent** here is a model that proposes actions, sees the results, and continues in a loop. The **harness**
+  18     8    -   the harness  —  It is tempting to think of the harness as packaging around the intelligence. I think that gets it backwards. T
+  38     1    -   state machine  —  You can model an agent as a **state machine** once its operational modes and the allowed moves between them ar
+  38     1    -   transitions  —  You can model an agent as a **state machine** once its operational modes and the allowed moves between them ar
+  40     1    -   terminal states  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  40     2    -   `READY`  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  40     4    -   `EXECUTING`  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  40     2    -   `VALIDATING`  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  40     7    -   `COMPLETE`  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  40     4    -   `FAILED`  —  Take the research workflow from the opening: search, fetch, extract, synthesize. Collapse it to five states. `
+  50     1    -   `Run`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.02-harness
+  50     2   yes  `evidence_verified`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.02-harness
+  50     1   yes  `approved`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.02-harness
+  50     2   yes  `ALLOWED`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.02-harness
+  50     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch13.02-harness
+  68     1    -   optimistic concurrency  —  Three boundaries live in those lines. Invalid transitions fail closed. Terminal states stay terminal. And the 
+  70     1    -   `python3 harness.py`  —  Run `python3 harness.py` and you get the opening scene with a different ending. The model proposes `complete` 
+  70     1    -   `evidence_verified: true`  —  Run `python3 harness.py` and you get the opening scene with a different ending. The model proposes `complete` 
+  70     1    -   `published`  —  Run `python3 harness.py` and you get the opening scene with a different ending. The model proposes `complete` 
+  72     1    -   the example  —  What the example doesn't do: persist anything. A real system would write the transition and an outbox event in
+  84     1    -   failed` into `evidence  —  Every answer belongs somewhere concrete: in state, in a transition guard, or in an outcome policy. The model c
+  84     1    -   `fetch_failed`  —  Every answer belongs somewhere concrete: in state, in a transition guard, or in an outcome policy. The model c

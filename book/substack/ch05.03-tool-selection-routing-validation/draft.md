@@ -1,100 +1,91 @@
 ---
-title: A Timeout Doesn't Mean the Transfer Failed
-subtitle: Multi-step tool workflows need endings defined in code, side effects that are safe to retry, and steps that can't undo each other.
+title: A Failed Notification Is Not a Failed Transfer
 module: ch05.03-tool-selection-routing-validation
-mood: broken
 scheduled: 2026-11-30
+mood: broken
 ---
 
-"Send Dana $1,200 for rent." The assistant finds Dana in the saved payees, calls the transfer tool, and waits. The payment service times out. The model sees an error and does the reasonable thing: it tries again. This time it works.
+The transfer succeeds. The notification times out. The assistant apologizes and tries the whole task again.
 
-Dana now has $2,400. The first transfer went through; only the reply got lost.
+This is an invented failure, but it is the kind I want a workflow test to catch before a customer does. Every individual tool can have valid arguments and correct permissions while the sequence still repeats a committed effect. Your schema validator will not save you from a workflow that has forgotten what happened.
 
-I made up that scenario, but nothing about it is exotic. The model behaved sensibly with what it could see. The workflow around it never said what a timeout means or what a retry is allowed to do.
+In the previous post in my [context engineering series](https://substack.com/@soypetetech), “5 Tests Every Tool Needs Before an Agent Can Call It,” the boundary was an individual tool. A **tool** is an application operation the model can propose calling. Now the boundary is the sequence: which operation may happen next, given what has already committed?
 
-This is part of my [context engineering series](https://substack.com/@soypetetech). Last time I wrote about the tests a single tool needs before an agent can call it. This post is about chains of tool calls, where one result feeds the next step and a failure can land halfway through.
+My argument is that recovery belongs in explicit workflow state. Asking the model to “try again carefully” leaves the most important decision in prose.
 
-## A few terms first
+## Give the sequence a contract
 
-A **tool** is an operation your application lets a language model request, like `transfer_funds` or `send_message`. The model's structured request to use one is a **tool call**, and I treat it as a proposal: nothing happens until code approves it. The **harness** is that code, the application logic that receives proposals, checks them, runs the approved ones, and returns results. An **agent** is a model calling tools in a loop through a harness.
+An **agent** is a model that proposes actions, receives their results, and continues in a loop. The **host** is the application code that controls what actually executes. **Routing** is the decision about which operation comes next and which values it receives.
 
-**Routing** is deciding which tool calls happen, in what order, and what each one passes to the next. A **side effect** is a change in the outside world, like money moving or a message being sent.
+A transfer request might need to resolve a recipient, confirm an amount, execute the transfer, and send a notification. Those are different decisions with different evidence. A name in a chat message is not yet a resolved recipient. A resolved recipient is not yet approval to transfer. A transfer receipt is not proof that the notification arrived.
 
-## Routing is a pipeline problem
+I want a **state machine** here: named states with allowed transitions enforced by software. That can be a small switch statement. It does not require a new orchestration platform or a diagram with enough boxes to qualify as municipal planning.
 
-One tool call is simple. A workflow that resolves a payee, checks a limit, moves money, and sends a confirmation is a pipeline. Each stage needs typed input, produces typed output, and needs to know when the whole thing is finished.
+Useful states include `needs_clarification`, `ready_to_transfer`, `transfer_unknown`, `notification_pending`, and `completed`. The application enters each state using checked evidence. A model can propose a transition, but it cannot declare a transfer committed merely by writing “done.”
 
-Agents make that a loop: the model proposes a call, gets a result, and proposes the next one. The same problem shows up in extraction pipelines and ordinary workflow systems. Every step from one state to the next needs explicit state, explicit **scope** (which accounts and payees this user may act on), and exit criteria.
+The distinction matters when the user says “send it to the usual account.” If identity remains ambiguous, the next state is clarification. Searching repeatedly until one candidate happens to look convincing is not an identity-resolution policy.
 
-The key word there is *typed*. Each result can become input to the next stage, but not every value belongs back in the model's context. I want the harness to keep the workflow's state in its own structures, record where each value came from and when (a payee list loaded yesterday may miss today's change), pass along only the fields the next step needs, and keep credentials out of the prompt entirely.
+## A timeout is an observation about your connection
 
-And who and what the request is about gets settled first. Identity and scope have to be resolved before any result is allowed to authorize something downstream.
+A timeout tells you that a response did not arrive within the allotted time. It does not establish whether the remote service committed the operation. Treat that as an unknown outcome until the service can resolve it.
 
-## Define "done" in code
+A terminal state ends automatic execution for this workflow.
 
-"The task is complete when the request is fulfilled" sounds like an exit condition. It just restates the problem. Without endings the software can enforce, agent loops and workflow transitions can keep going.
+An **idempotency key** identifies one intended operation so repeated requests can resolve to the same effect. Its behavior depends on the receiving service's contract. The host should retain the key with the approved operation, rather than ask the model to invent a new one on each retry.
 
-For this workflow, every run ends in exactly one of five **terminal states**:
+For an unknown transfer outcome, recovery uses the same operation identity to query status or retry under the service's documented guarantees. If the service cannot resolve the ambiguity safely, stop for reconciliation. “I didn't see a receipt” is not a reason to create a second payment.
 
-- `completed`, with the transaction ID
-- `needs_clarification`: two saved payees are named Sam, so ask
-- `denied`: an unknown payee, or an amount over the user's limit
-- `failed_retryable`: the payment service never answered, so it's unknown whether money moved
-- `failed_terminal`: the service refused, for example for insufficient funds
+Once the transfer is confirmed, its receipt becomes workflow state. Notification has a separate retry policy. If notification fails permanently, the product should report that the transfer completed and the message did not. That is an uncomfortable partial success, but it is an accurate one.
 
-Bound the attempts per tool and per kind of error, so a retry policy can't become an infinite loop.
+![An approved transfer either needs reconciliation or produces a receipt; notification retries return only to the notification step.](https://raw.githubusercontent.com/Soypete/ctx-eng-book/main/book/substack/ch05.03-tool-selection-routing-validation/diagram-1.png)
 
-## A timeout is "unknown," not "failed"
+*Notice that a notification retry has no route back to creating the transfer.*
 
-Here's the part that would have saved Dana from getting paid twice. A timeout after `transfer_funds` doesn't prove the transfer failed. Retrying without protection may charge twice.
+## Make the retry boundary executable
 
-The protection is an **idempotency key**: a unique value the caller sends with a request so the service performs it at most once. If the same key arrives again, the service returns the original result instead of moving money again. The key has to come from the user's request, not from the attempt, so every retry carries the same one. A request ID assigned when the user hits send works. Next month's rent is a new request with a new key.
+The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.03-tool-selection-routing-validation) starts after identity, amount, and permission have been checked. It uses fake transfer and notification services. It does not move money or call a model.
 
-![Two timelines of the same transfer. Both time out and retry. Without an idempotency key the ledger debits twice and Dana gets $2,400; with the key, the retry returns the first transaction and Dana gets $1,200.](https://raw.githubusercontent.com/Soypete/ctx-eng-book/main/book/substack/ch05.03-tool-selection-routing-validation/visual-1.png)
-
-*Both runs make the same two attempts. Only the key decides whether the second one moves money.*
-
-The companion Go example has a fake payment service that commits a transfer and then times out, which is exactly the failure in the opener. In the code, `Ledger` is that fake service, `s` is the signed-in session, `p` is the model's proposal, and `key` comes from the request. The retry loop reuses the key:
+The workflow holds an operation key, a confirmed receipt, and a notification-attempt count. In this excerpt, `w` is that workflow and `notify` is the fake notification function. Once a receipt exists, recovery enters this branch:
 
 ```go
-for attempts < w.MaxAttempts {
-	attempts++
-	txn, err = w.Ledger.Transfer(key, s.Account, to, p.AmountCents) // same key every attempt
-	if !errors.Is(err, ErrTimeout) {
-		break
+// A committed transfer only permits notification recovery.
+if w.Receipt != "" {
+	if w.NotifyAttempts >= maxNotifyAttempts {
+		w.State = "notification_failed"
+		return
 	}
+	w.NotifyAttempts++
+	if err := notify(w.Receipt); err != nil {
+		w.State = "notification_pending"
+		return
+	}
+	w.State = "completed"
 }
-switch {
-case errors.Is(err, ErrTimeout):
-	// Unknown whether it committed. A later run with the same key can't double-charge.
-	return Result{Outcome: FailedRetryable, Attempts: attempts, Reason: "ledger timed out; retry with the same key"}
-case err != nil:
-	return Result{Outcome: FailedTerminal, Attempts: attempts, Reason: err.Error()}
-}
-// otherwise: completed with txn, then notify
 ```
 
-The fake service only deduplicates when it gets a key. With the key, `TestTimeoutThenRetryChargesOnce` shows one transfer and one transaction ID after two attempts. In `TestRetryWithoutKeyChargesTwice`, the identical loop with an empty key moves money twice. Same code, same model behavior, one missing string.
+Run the program to see a failed notification followed by a successful retry, with one transfer effect. The tests assert that an unknown transfer result reuses the operation key, a notification failure never creates another transfer, and both unknown-outcome retries and notification retries eventually stop at their respective budgets. Completed workflows also stay completed.
 
-The [full program and tests](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch05.03-tool-selection-routing-validation) cover all five terminal states and check that no money moves on any run that doesn't complete.
+The example keeps state in memory to isolate routing. A real crash can erase that state, so this is not a durable payment implementation. Production recovery requires a persisted checkpoint and a remote operation identity that survives the crash window between effect and local receipt. Local storage alone cannot make two services commit atomically.
 
-## Each side effect gets its own retry policy
+That limitation is part of the lesson. A test proving “we didn't call the transfer function again after recording a receipt” is useful. It does not prove “we can never duplicate a transfer under every network and process failure.” Be precise about which property you tested.
 
-After the transfer, the workflow sends the user a confirmation. Say the SMS provider is down.
+## Pass evidence, not the entire conversation
 
-A message failure must not roll back a committed transfer, and it must not cause the model to try the transfer again. In the example, the run still ends `completed` with the transaction ID, and the result's `Notified` field is false, so the notification can be retried on its own. The transfer and the message are separate side effects with separate retry policies.
+Each transition should receive the fields it needs: the resolved recipient, approved amount, operation identity, or authoritative receipt. **Provenance** is the record of where a value came from. Preserve that record so a later step can distinguish a service receipt from the model's interpretation of a response.
 
-When a workflow touches more than one system and something fails after a commit, you need **compensation**: an explicit follow-up action that offsets the committed step, like a refund. That's a deliberate business decision, not something the model should improvise by calling tools until the numbers look right. My example doesn't implement compensation; it just refuses to pretend a failed message undoes a transfer.
+Credentials remain in the host. The model may need to know that an operation is permitted; it does not need the secret that makes it possible. Likewise, a notification step needs a message destination and receipt reference, not every document retrieved while resolving the recipient.
 
-The last thing the harness controls is what the model sees afterward. The example returns a one-line summary: outcome, transaction ID, whether the notification went out, and a reason. No account numbers. The model needs enough to tell the user what happened, not the keys to do it again.
+Freshness matters before an action too. An old approval may no longer apply to a changed amount or recipient. Bind approval to the exact operation being executed and recheck permission at the action boundary. An old checkpoint records history; it does not grant perpetual authority.
+
+I would log the failed stage, operation identity, attempt, resulting state, and service receipt reference. Keep protected payloads behind access-controlled references. That gives an operator enough evidence to recover without turning every workflow trace into a second customer database.
 
 ## Guidelines
 
-1. **Name every terminal state in code.** `completed` (with an ID), `needs_clarification`, `denied`, `failed_retryable`, `failed_terminal`.
-2. **Derive one idempotency key per user request and send it on every retry.** Test that a timeout followed by a retry charges once.
-3. **Treat a timeout on a side effect as unknown.** Never as failed.
-4. **Give each side effect its own retry policy.** A failed notification never re-runs a transfer.
-5. **Resolve identity and scope before anything can authorize an effect.** Ambiguous payees end in `needs_clarification` with nothing moved.
-6. **Return a summary to the model, not the workflow state.** Leave account numbers and credentials out.
+1. **Define terminal states in code.** Test that completed, denied, and permanently failed workflows cannot drift into new execution.
+2. **Resolve identity and bind approval before effects.** Reject a changed recipient or amount under an old approval.
+3. **Persist one operation identity per intended effect.** Test an unknown outcome without generating a fresh idempotency key.
+4. **Give each side effect its own retry policy.** Assert that notification recovery never repeats a confirmed transfer.
+5. **Bound retries by operation and error class.** Route unresolved outcomes to reconciliation instead of an endless loop.
+6. **Retain authoritative receipts and their provenance.** Recover from service evidence, not the assistant's success message.
 
-Reliable systems don't hope for good behavior. They make unsafe proposals rejectable, repeated side effects idempotent, failures observable, and recovery deterministic. Next in the series: once your tools leave records like these outcomes and attempt counts, how to read the patterns in them as evidence for redesigning the tools.
+A reliable tool sequence remembers which effects happened and which decisions remain open. That is an application contract you can inspect and test. Next in the [series](https://substack.com/@soypetetech), I'll look at the traces these workflows leave behind—and why a frequent tool sequence is a design hypothesis, not permission to automate it.

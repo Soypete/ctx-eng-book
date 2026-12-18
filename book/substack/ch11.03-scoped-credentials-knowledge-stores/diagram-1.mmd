@@ -1,0 +1,18 @@
+flowchart TD
+ M[Model proposes operation]:::model --> H[Host checks actor and task]:::system
+ H --> P{Policy allows exact call?}:::system
+ P -- deny or down --> D[Fail closed, audit]:::denied
+ P -- allow --> B[Broker issues bound handle]:::focus
+ B --> E[Executor redeems and calls]:::system
+ E --> S[(Resource server)]:::source
+ E --> R[Result only, no secret]:::ok
+ E --> X[Handle spent or revoked]:::neutral
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

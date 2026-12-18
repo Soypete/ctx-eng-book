@@ -1,0 +1,29 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   JSON  —  This is an invented failure, but it's an easy one to build. The policy service returned well-formed JSON with 
+  16     1    -   context  —  A language model answers from its **context**: everything the application puts in front of it for one request,
+  16     1   yes  Retrieval  —  A language model answers from its **context**: everything the application puts in front of it for one request,
+  18     1    -   CRM  —  Most retrieval monitoring counts calls. Did the CRM respond? Did search return results? Did the policy service
+  26     1    -   slot  —  The fix is to write down what the task requires before retrieval runs, then measure against that list. I call 
+  26     1   yes  authority  —  The fix is to write down what the task requires before retrieval runs, then measure against that list. I call 
+  35     1    -   plan version  —  That list belongs to a **plan version**, so when you add a slot next quarter, you know which requests were mea
+  37     1    -   hydrated  —  A slot is **hydrated**, meaning actually filled, only when a result meets its contract: the right customer, th
+  39     1   yes  Hydration coverage  —  **Hydration coverage** is the share of declared slots that were hydrated. To be clear about its status: this i
+  50     1    -   policy gate  —  Then a **policy gate**, a few lines of application code, reads those pairs and makes the call. A missing requi
+  50     1    -   degrade  —  Then a **policy gate**, a few lines of application code, reads those pairs and makes the call. A missing requi
+  54     2    -   the gate  —  *Notice that the gate reads coverage of the declared slots, not the count of calls that returned.*
+  60     1    -   `satisfied`  —  - `satisfied`: a valid result met the contract.
+  61     3    -   `empty`  —  - `empty`: a valid query established that no matching data exists.
+  62     1    -   `not_found`  —  - `not_found`: an expected record was absent.
+  63     3    -   `denied`  —  - `denied`: the current user or service wasn't allowed to read it.
+  64     2    -   `stale`  —  - `stale`: the result was older than the slot allows.
+  65     2    -   `timeout`  —  - `timeout` or `error`: the dependency didn't produce a usable result.
+  65     1    -   `error`  —  - `timeout` or `error`: the dependency didn't produce a usable result.
+  66     3    -   `invalid`  —  - `invalid`: the result failed schema or semantic validation.
+  67     2    -   `excluded`  —  - `excluded`: a usable result was dropped to fit the context budget (the cap on how much you send the model) o
+  73     1    -   assembly manifest  —  Coverage should come from the **assembly manifest**: a record, built alongside the model's input, of each plan
+  75     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.04-hydrati
+  93     1    -   `stop`  —  On that plan, call success is 4/4, required coverage is 2/3, and the decision is `stop`. The tests inject the 
+ 101     1    -   host  —  The model doesn't need your infrastructure diagnostics. It needs to know what it can and can't rely on. If opt
+ 115     1    -   Declare slots before retrieval  —  1. **Declare slots before retrieval.** Each plan version lists its required and optional slots and the authori
+ 118     1    -   `2/3 required, 1/1 optional`  —  4. **Report coverage as pairs, split by required and optional.** Show `2/3 required, 1/1 optional`, never a si
+ 123     1    -   Wikipedia  —  A green retrieval dashboard says your services answered. Coverage says whether the task got what it asked for,

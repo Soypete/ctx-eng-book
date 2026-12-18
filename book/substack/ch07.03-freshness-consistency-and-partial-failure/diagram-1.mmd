@@ -1,0 +1,19 @@
+flowchart TD
+ I[Planned input]:::neutral --> V[Read the authority; check effective time and version]:::source
+ V --> F{Fresh and consistent enough for this task?}:::focus
+ F -- yes --> A[Include and proceed]:::ok
+ F -- no --> K{What does the policy allow?}:::system
+ K -- transient failure --> R[Retry within the one assembly deadline]:::system
+ R --> V
+ K -- optional input --> D[Degrade, record outcome in manifest]:::neutral
+ K -- required input --> S[Stop or ask for clarification]:::denied
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

@@ -1,0 +1,22 @@
+flowchart TD
+ Q[Task: access review, schema v3]:::neutral --> R[Required properties for this task and entity state]:::system
+ R --> C{Classify each property}:::focus
+ C -- present --> P[Counts in numerator]:::ok
+ C -- not applicable --> N[Leaves the denominator]:::neutral
+ C -- unknown, accepted by task --> A[Accepted absence]:::ok
+ C -- withheld --> W[Access decision: do not widen access]:::system
+ C -- absent, stale, invalid --> D[Defect: fix the source or pipeline]:::denied
+ P --> M[Report 3/4, schema version, ready or not]:::system
+ A --> M
+ W --> M
+ D --> M
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

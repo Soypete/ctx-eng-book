@@ -1,0 +1,37 @@
+line  uses  def?  term  —  first-use context
+   9     6    -   OAuth  —  A valid access token can still open the wrong customer's report. “It's fine, the assistant uses OAuth” ends th
+  11     1    -   access token  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  11     1    -   scope  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  11     2    -   `reports.read`  —  [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is a delegation framework: an application obtains an **acc
+  13     1    -   `globex/q3`  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     3    -   `acme/q3`  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     2    -   Acme  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  13     1    -   Globex  —  Here is an invented failure. A reporting assistant summarizes quarterly reports for analysts at Acme. An analy
+  17     1   yes  Least privilege  —  **Least privilege** means giving a component only the authority the current task needs, for only as long as it
+  21     1   yes  agent  —  By **agent**, I mean a model that proposes actions such as tool calls, sees the results, and keeps going in a 
+  25     1    -   Role-based access control (RBAC)  —  - **Role-based access control (RBAC)** maps roles to permissions. May an analyst start a report-summary task?
+  25     1    -   RBAC  —  - **Role-based access control (RBAC)** maps roles to permissions. May an analyst start a report-summary task?
+  26     1    -   Attribute-based access control (ABAC)  —  - **Attribute-based access control (ABAC)** evaluates facts about the actor, resource, action, and environment
+  26     1    -   ABAC  —  - **Attribute-based access control (ABAC)** evaluates facts about the actor, resource, action, and environment
+  27     1   yes  A capability  —  - **A capability** is an unforgeable reference to authority. Here, a short-lived **grant** gives a caller perm
+  27     1    -   grant  —  - **A capability** is an unforgeable reference to authority. Here, a short-lived **grant** gives a caller perm
+  29     1    -   enforcement point  —  These mechanisms are useful for batch jobs and search services too. The protected service remains the **enforc
+  37     1   yes  host  —  The **host** is the trusted application around the model. A **broker** is a trusted component that evaluates p
+  37     1   yes  broker  —  The **host** is the trusted application around the model. A **broker** is a trusted component that evaluates p
+  41     6    -   the host  —  1. The host establishes the actor and tenant from authenticated session information and resolves the requested
+  59     1    -   ID token  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) adds user authentication to OAuth. Its
+  59     1   yes  OpenID Connect  —  [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) adds user authentication to OAuth. Its
+  63     1    -   audience  —  An **audience** names the service a token is intended for. A grant intended for billing should fail at the rep
+  65     1   yes  reference token  —  A **reference token** is an opaque identifier the service looks up to find its authority. That supports centra
+  65     1    -   self-contained token  —  A **reference token** is an opaque identifier the service looks up to find its authority. That supports centra
+  73     1    -   `case`  —  This is the server's check, verbatim. In Go, each empty `case` exits the switch and reaches the deny path; onl
+  73     1    -   `default`  —  This is the server's check, verbatim. In Go, each empty `case` exits the switch and reaches the deny path; onl
+  92     3    -   the example  —  The direct map access is an in-process lookup. Moving that lookup to a separate broker introduces the latency 
+  94     1    -   `go run .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  94     1    -   `go test .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  94     1    -   `go vet .`  —  Run `go run .`, `go test .`, and `go vet .` from the linked folder. The tests contrast a scope-only check with
+  96     2    -   `ErrDenied`  —  The limits matter. There is no real OAuth server, model call, or persistence. The actor and verified task are 
+ 102     1    -   Test beyond scope matching  —  1. **Test beyond scope matching.** Try another tenant's report, another report in the same tenant, and another
+ 104     1    -   Establish attribute provenance and freshness  —  3. **Establish attribute provenance and freshness.** Identify the trusted source for tenant, role, purpose, an
+ 105     1    -   Keep credentials in the host  —  4. **Keep credentials in the host.** Give the model an interface and scoped results; reject ID tokens offered 
+ 107     1    -   Log decisions without secrets  —  6. **Log decisions without secrets.** Record the example's decision ID, policy version, subject, resource, and

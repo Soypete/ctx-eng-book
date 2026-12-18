@@ -1,0 +1,26 @@
+line  uses  def?  term  —  first-use context
+  17     1    -   retriever  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  17     1    -   candidates  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  17     1    -   reranker  —  A **retriever** searches a store and returns **candidates**: pieces of evidence that might answer the question
+  21     1    -   query plan  —  I want a **query plan**: an inspectable contract for retrieving evidence, rather than a database's execution p
+  25     1    -   required slot  —  - A **required slot**, meaning a fact the answer cannot proceed without: `refund_policy`.
+  25     5    -   `refund_policy`  —  - A **required slot**, meaning a fact the answer cannot proceed without: `refund_policy`.
+  26     1    -   principal  —  - Eligible sources and authority rules: which source owns that fact, and which sources the **principal**, the 
+  28     1    -   context window  —  - A deadline and candidate limits, plus an evidence budget within the **context window**, the text the model c
+  35     1    -   fusion  —  When several retrievers return lists, **fusion** merges them into a shared ordering. The diagram shows an elig
+  41     3   yes  the gate  —  The gate is a policy boundary, not a claim that every filter must wait until retrieval finishes. I would evalu
+  43     1    -   Reciprocal rank fusion  —  Eligible candidates still need ordering. Don't add raw scores from different retrievers: a word-match score an
+  45     1    -   lineage  —  Keep **lineage**, the record of how evidence reached its position: per-retriever ranks, the fused order, and t
+  45     1    -   Near  —  Keep **lineage**, the record of how evidence reached its position: per-retriever ranks, the fused order, and t
+  53     1    -   `p`  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  53     1    -   `c`  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  53     3    -   the example  —  The example's plan requires `refund_policy`, allows named sources, and limits the number of selected candidate
+  70     2    -   `Source`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     2    -   `Slot`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     2    -   `Authoritative`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  70     4    -   `SupersededBy`  —  `Source` identifies the store; `Slot` identifies the fact the candidate can supply. `Authoritative` says the s
+  74     1    -   `p.Sources`  —  The access boundary matters too. This example checks source scope only. It does not authenticate a principal o
+  80     1    -   `go run .`  —  From the example directory, run `go run .` to see the selection change and `go test .` to check the behavior. 
+  80     1    -   `go test .`  —  From the example directory, run `go run .` to see the selection change and `go test .` to check the behavior. 
+  85     1    -   `insufficient`  —  | Only the old policy, team note, and background are returned | `refund_policy` | Return `insufficient`, meani
+  97     1    -   Normalize scores or fuse ranks  —  4. **Normalize scores or fuse ranks.** Preserve per-retriever ranks and the orders before and after reranking 

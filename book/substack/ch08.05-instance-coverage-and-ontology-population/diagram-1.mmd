@@ -1,0 +1,18 @@
+flowchart LR
+ S[Authoritative source<br/>enrollment records]:::source --> E[Eligible records<br/>tenant + cutoff]:::neutral
+ E -- population coverage --> P[Accepted graph paths<br/>Student to due date]:::focus
+ P --> Q[Query result]:::system
+ Q -- hydration --> C[Included context]:::ok
+ C --> M[Model]:::model
+ M --> T[Task outcome]:::neutral
+ S -. correction or deletion .-> P
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

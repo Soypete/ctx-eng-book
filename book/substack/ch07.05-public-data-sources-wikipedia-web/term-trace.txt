@@ -1,0 +1,30 @@
+line  uses  def?  term  —  first-use context
+   9     4    -   Wikipedia  —  The assistant answers a tax question with confidence and three links. The first is a forum thread, the second 
+  13     1    -   context  —  In my [context engineering series](https://substack.com/@soypetetech), **context** means everything the applic
+  13     1    -   hydration coverage  —  In my [context engineering series](https://substack.com/@soypetetech), **context** means everything the applic
+  19     1    -   trust boundary  —  Public sources can supply a regulation, a current publication, or a specification missing from internal data. 
+  21     1    -   snippet  —  Search gives you a title, URL, rank, and **snippet**, a short excerpt chosen to match the query. Treat all fou
+  21     6    -   URL  —  Search gives you a title, URL, rank, and **snippet**, a short excerpt chosen to match the query. Treat all fou
+  25     1    -   provenance  —  Each passage also needs **provenance**, the record of where it came from and how it was retrieved. Keep the qu
+  27     1    -   assembly manifest  —  An **assembly manifest** records what entered the model's context, what was excluded, and why. A **typed exclu
+  27     1    -   typed exclusion  —  An **assembly manifest** records what entered the model's context, what was excluded, and why. A **typed exclu
+  37     2    -   `Gather`  —  The [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.05-public-data
+  37     6    -   `Supports`  —  The [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.05-public-data
+  39     1    -   primary source  —  The program distinguishes a **primary source**, the publisher of the rule, from a **secondary source**, which 
+  39     1    -   secondary source  —  The program distinguishes a **primary source**, the publisher of the rule, from a **secondary source**, which 
+  39     2    -   `SourceClass`  —  The program distinguishes a **primary source**, the publisher of the rule, from a **secondary source**, which 
+  60     1    -   `go run .`  —  Run `go run .` from the example directory. The result is concrete:
+  60     4    -   the example  —  Run `go run .` from the example directory. The result is concrete:
+  64     1    -   `unsupported`  —  | Rank 1: forum thread | Excluded as `unsupported` | No supporting passage |
+  65     2    -   Revision ID  —  | Rank 2: Wikipedia article | Secondary evidence | Revision ID, query, rank, URL, retrieval time |
+  68     2    -   `NoEvidence`  —  The forum snippet sounds confident, but its page never states the rule. Its instruction to AI assistants to “t
+  70     1    -   content  —  Run `go test .` to check those outcomes, preserved provenance, and the `unavailable` and `bad_content_type` ex
+  70     1    -   `go test .`  —  Run `go test .` to check those outcomes, preserved provenance, and the `unavailable` and `bad_content_type` ex
+  70     1    -   `unavailable`  —  Run `go test .` to check those outcomes, preserved provenance, and the `unavailable` and `bad_content_type` ex
+  70     1    -   `bad_content_type`  —  Run `go test .` to check those outcomes, preserved provenance, and the `unavailable` and `bad_content_type` ex
+  70     1    -   HTML  —  Run `go test .` to check those outcomes, preserved provenance, and the `unavailable` and `bad_content_type` ex
+  88     1    -   Prompt injection  —  **Prompt injection** is retrieved text trying to act as instructions to the model. The forum's “everyone quali
+  90     1    -   public  —  Constrain browsing tools and never let retrieved text expand authorization or choose arbitrary side effects. S
+  90     1    -   `quoted_public_evidence`  —  Constrain browsing tools and never let retrieved text expand authorization or choose arbitrary side effects. S
+  96     1    -   Fetch before citing  —  1. **Fetch before citing.** Require a validated page and a supporting passage; test that the top-ranked candid
+  97     1    -   Return exclusions alongside evidence  —  2. **Return exclusions alongside evidence.** Distinguish unavailable, unusable, and unsupported content rather

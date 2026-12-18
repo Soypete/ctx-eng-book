@@ -1,0 +1,30 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   Portuguese  —  The small model beat the big one on average. It still failed the Portuguese support tickets badly enough to bl
+  11     1    -   LoRA  —  The previous post treated fine-tuning, which changes model weights, and LoRA adapters, which train small add-o
+  17     1    -   Knowledge distillation  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Hinton  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Vinyals  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  17     1    -   Dean  —  **Knowledge distillation** trains a student model using targets produced by a larger teacher model; its founda
+  19     1    -   target distribution  —  The useful boundary is the behavior you want to transfer. Before generating training examples, define the **ta
+  19     1    -   Route  —  The useful boundary is the behavior you want to transfer. Before generating training examples, define the **ta
+  21     1    -   teacher workflow  —  The teacher's errors and omissions can enter the student's training data. That makes the comparison baseline i
+  27     1   yes  system contract  —  A **system contract** is the set of measurable requirements a replacement must satisfy. For ticket routing, I 
+  29     1    -   slice  —  - A success floor for each required **slice**, a subset evaluated separately, such as a language or a rare tic
+  30     1    -   tail latency  —  - A budget for **tail latency**, the slow end of response times. This post uses p95, the response time at the 
+  31     1    -   Cost per success  —  - **Cost per success**, the expense per correctly handled request, including serving, rather than the price of
+  33     1    -   held-out evaluation set  —  Use the same **held-out evaluation set**, examples excluded from training, for every candidate. The contract a
+  39     1    -   shadow run  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   bounded canary  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   fallback  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  39     1    -   abstains  —  A passing candidate enters a **shadow run**, where it sees live requests without serving its answers, or a **b
+  41     1    -   release record  —  Promotion also needs a **release record**: the evidence and configuration stored together for that version.
+  49     1    -   classifier  —  The [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch15.03-distillatio
+  60     1    -   pooled success rate  —  The distilled student is the small model from the opening. Its **pooled success rate**, the average across all
+  62     1    -   `k`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   `bySlice`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   `v.Reasons`  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  62     1    -   the gate  —  This excerpt is the gate that catches both failures. Here `k` holds the contract, `bySlice` maps slice names t
+  80     1    -   `go run .`  —  The full program also rejects candidates over the p95 budget, then ranks passing candidates by cost per succes
+  80     1    -   `go test .`  —  The full program also rejects candidates over the p95 budget, then ranks passing candidates by cost per succes
+  88     1    -   quantization  —  Measure the deployed configuration. For a hosted workflow, that includes its model, prompt, retrieval, tools, 
+  90     1    -   the example  —  Abstention belongs in that measurement. If the deployed candidate sends declined requests to the teacher, eval

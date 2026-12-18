@@ -1,0 +1,25 @@
+line  uses  def?  term  —  first-use context
+  12     1    -   Context  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** is everyt
+  18     1   yes  trace  —  A **trace** is a structured record of one run (one request, handled end to end), made of **spans**: named oper
+  18     1    -   spans  —  A **trace** is a structured record of one run (one request, handled end to end), made of **spans**: named oper
+  20     1    -   could  —  What a trace can't do is open the model. A model call is a probabilistic step; the span around it records what
+  28     1   yes  Context assembly  —  **Context assembly** is the step that decides what actually goes into the model's input, under a token budget.
+  28     1    -   candidates  —  **Context assembly** is the step that decides what actually goes into the model's input, under a token budget.
+  28     1    -   admitted  —  **Context assembly** is the step that decides what actually goes into the model's input, under a token budget.
+  38     1    -   Authorization  —  - **Authorization** records which sources were eligible for this actor and purpose.
+  39     1    -   Retrieval  —  - **Retrieval** records candidates with their versions.
+  40     1    -   Transformation  —  - **Transformation** records which schema, normalization, translation, or summarization version changed the re
+  41     1    -   Assembly  —  - **Assembly** records what was admitted and what was excluded, with a reason.
+  42     1    -   The model span  —  - **The model span** records the model you requested and the model that actually served the request. Those are
+  43     1    -   Validation  —  - **Validation** records whether the output satisfied the task and whether any proposed action was allowed.
+  47     1    -   span link  —  Work doesn't always fit one call stack. A retry, a queued job, or a fan-out to three retrievers needs a **span
+  47     1   yes  W3C Trace Context Recommendation  —  Work doesn't always fit one call stack. A retry, a queued job, or a fan-out to three retrievers needs a **span
+  49     2   yes  OpenTelemetry  —  [OpenTelemetry](https://opentelemetry.io/docs/specs/otel/) is the standard way to do that plumbing: it defines
+  53     1   yes  `refund-policy@v7#303874d7`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.01-tracing-con
+  53     2    -   `Sampled`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.01-tracing-con
+  53     2    -   `Diagnose`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch16.01-tracing-con
+  72     1    -   `assembly: retrieved but not admitted to the model input`  —  Run it and you get `assembly: retrieved but not admitted to the model input`. The tests drop the policy at eac
+  76     1    -   controlled replay  —  Only when every boundary carried the source does the model become the suspect, and even then the trace doesn't
+  82     1    -   the example  —  Record identifiers, versions, hashes, counts, and access-controlled references instead. The example's last tes
+  84     1    -   Head sampling  —  Sampling changes what you can claim, too. **Head sampling** decides at the start of a run whether to keep it, 
+  84     1    -   Tail sampling  —  Sampling changes what you can claim, too. **Head sampling** decides at the start of a run whether to keep it, 

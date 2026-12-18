@@ -1,0 +1,37 @@
+line  uses  def?  term  —  first-use context
+   8     4    -   `Basic`  —  A customer upgrades to Premium at 10:03. At 10:05 they ask the support assistant why a Premium feature is stil
+   8     4    -   Premium  —  A customer upgrades to Premium at 10:03. At 10:05 they ask the support assistant why a Premium feature is stil
+  10     2    -   authority  —  Billing knew about the upgrade. Billing is the **authority** for entitlements: the one system that owns that f
+  12     1    -   Context  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  12     1    -   context assembly pipeline  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  12     1   yes  retrieval plan  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  12     1    -   manifest  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  12     1    -   APIs  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  12     7    -   the pipeline  —  This post is part of my [context engineering series](https://substack.com/@soypetetech). **Context** here mean
+  14     1   yes  partial failure  —  My argument: freshness, consistency, and **partial failure** (some lookups worked, some didn't) are policy dec
+  14     1    -   before  —  My argument: freshness, consistency, and **partial failure** (some lookups worked, some didn't) are policy dec
+  22     1    -   event time  —  - **event time**: when the underlying thing happened;
+  23     1    -   effective time  —  - **effective time**: when a value became true in its domain (the upgrade took effect at 10:03);
+  24     1    -   source version or snapshot  —  - **source version or snapshot**: which database state, API version, or derived view you read;
+  24     1    -   API  —  - **source version or snapshot**: which database state, API version, or derived view you read;
+  25     1    -   indexed or transformed time  —  - **indexed or transformed time**: when a derived copy, such as a search index or cache, was built;
+  26     1    -   retrieval time  —  - **retrieval time**: when your pipeline got it.
+  30     1    -   freshness policy  —  Then write down a **freshness policy** for each input in the plan: how old, or how far behind, this task allow
+  30     1    -   required  —  Then write down a **freshness policy** for each input in the plan: how old, or how far behind, this task allow
+  30     1    -   optional  —  Then write down a **freshness policy** for each input in the plan: how old, or how far behind, this task allow
+  30     1    -   degrading  —  Then write down a **freshness policy** for each input in the plan: how old, or how far behind, this task allow
+  44     1    -   Partial  —  ## "Partial failure" is too coarse
+  50     2    -   `empty`  —  | `empty` | the query succeeded and found nothing | proceed if absence is valid evidence |
+  51     2    -   `denied`  —  | `denied` | the caller lacks permission | stop, narrow the task, or escalate |
+  52     3    -   `stale`  —  | `stale` | data violates this task's freshness policy | refresh, read the authority, or stop |
+  53     2    -   `timeout`  —  | `timeout` | the result is unknown within the deadline | retry within budget; degrade if optional, stop if re
+  54     2    -   `invalid`  —  | `invalid` | the response broke its schema or contract | quarantine it and surface an integration failure |
+  55     3    -   `conflict`  —  | `conflict` | sources disagree under the authority rule | resolve deterministically or stop |
+  57     1    -   Graceful degradation  —  **Graceful degradation** is not "answer with whatever arrived." It is a reduced behavior you defined ahead of 
+  61     1    -   newer  —  Reads are usually safe to retry, but retries cost latency, rate limits, and money, and they can return a *newe
+  67     4    -   the manifest  —  The pipeline already knows billing is the authority. It can keep the cache's answer in the manifest as diagnos
+  69     1    -   `res`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.03-freshness-c
+  89     1    -   the example  —  Some disagreements have no authority. Two human-written incident reports might give different start times. Nei
+  95     1    -   incorrect proceed decisions  —  Then measure it: stale-result rate, conflicts by source pair, required-source failures, how often you degrade,
+ 101     1    -   Classify every lookup outcome  —  3. **Classify every lookup outcome.** Keep `empty`, `denied`, `stale`, `timeout`, `invalid`, and `conflict` di
+ 104     1    -   Track incorrect proceed decisions  —  6. **Track incorrect proceed decisions.** Plant stale and conflicting inputs and count how often the pipeline 

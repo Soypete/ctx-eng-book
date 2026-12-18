@@ -1,42 +1,51 @@
-## Editor Review — book/substack/ch05.03-tool-selection-routing-validation/draft.md (Post mode)
+## Editor Review — ch05.03-tool-selection-routing-validation/post.md (Post mode)
 
 ### Verdict
-revise. The cohesion findings below are fixed in this draft. Overlap with an earlier post and two linking items remain.
 
-Sources: `term_trace.py`, a top-to-bottom read, and a cold-read subagent that saw only the draft. Line numbers refer to the draft after fixes.
+**ship** — Phase 3 rerun on the Astra rewrite, 2026-11-29. Two minor cohesion findings were fixed in place (below); no open cohesion, argument, or evidence findings.
 
 ### Concept trace
+
+Ran `.claude/skills/editor/scripts/term_trace.py post.md`; raw candidates are in `term-trace.txt`. Manual review below. Line numbers refer to `post.md`.
+
 | term | first use | explained at | status |
 |---|---|---|---|
-| transfer tool / payees | L9 | L9, L19 | fine |
-| tool / tool call / harness / agent | L19 | L19 | fine. Four definitions in one paragraph is dense but readable |
-| routing / side effect | L21 | L21 | fine |
-| scope | L27 | L27 | **fixed**. It was used three times and never defined |
-| freshness | L29 | L29 | **fixed**. It now has a one-clause example (a payee list loaded yesterday) |
-| terminal states | L41 | L41 | fine |
-| idempotency key | L55 | L55 | fine. How the key is derived is now explained (a request ID; next month's rent gets a new key) |
-| `Ledger`, `s`, `p`, `key` in the excerpt | L59 | L57 | **fixed**. The text said "payment service" and the code said `Ledger`; they're now tied together |
-| success path in the excerpt | L74 | L74 comment | **fixed**. A comment marks the fall-through to `completed` |
-| `Notified` flag | L85 | L85 | **fixed** ("a flag" was vague) |
-| compensation | L87 | L87 | fine |
-| traces (close) | L100 | — | **fixed**. It now says "records like these outcomes and attempt counts" |
+| tool | L13 | L13 ("an application operation the model can propose calling") | explained at introduction |
+| agent | L19 | L19 | explained at introduction |
+| host | L19 | L19 ("the application code that controls what actually executes") | explained at introduction |
+| routing | L19 | L19 | explained at introduction |
+| state machine | L23 | L23 | explained at introduction |
+| idempotency key / operation key | L33 / L42 | L33, now names the "operation key" alias | fixed (was two names for one thing) |
+| reconciliation | L35 | L35 | explained at introduction |
+| terminal state | L37 | L37 | explained at introduction |
+| attempt / recovery budget | L37 / L44 | L37, now introduced before the table uses it | fixed (was used before explained) |
+| state names (`ready_to_transfer`, `transfer_unknown`, `reconciliation_required`, `notification_pending`, `notification_failed`, `completed`, `denied`) | L42–47 | the table rows themselves, plus L49 for the two terminal failure states | explained in context |
+| companion example, `w`, `advance` | L61, L63 | L61–63 | explained at introduction |
+| checkpoint | L89 | L89 | explained at introduction |
+| provenance | L95 | L95 | explained at introduction |
 
-Introduction order: tool → tool call → harness → agent → routing → side effect → scope → terminal states → idempotency key → compensation.
+Introduction order: tool → agent/host/routing → state machine → idempotency (operation) key → reconciliation → terminal state + attempt budget → transition table → diagram → code → checkpoint → provenance → guidelines.
 
 ### Findings (most severe first)
-1. [argument] L39–49: terminal states and bounded attempts overlap ch01.02 ("Your Agent Doesn't Need a Better Prompt. It Needs a Stop Condition."). The new material here is idempotency, timeout-as-unknown, and per-side-effect retry. → Consider shortening the terminal-states section and linking ch01.02 for the stop-condition argument. → author / Astra
-2. [evidence] The opening numbers ($1,200, Dana, two payees named Sam) are invented, and the draft says so at L13. The module cites Santos-Grueiro (2026) on context-to-execution integrity. The draft leaves it out on purpose because its manifest/sink vocabulary would need its own introduction. → Miriah decides whether to add one sentence and a link. → author
-3. [cohesion] L15, L100: the bridge links the Substack profile, not the ch05.02 post. → Use the post URL once it's published. → author
-4. [altitude] L59–74: the excerpt is exactly 15 lines, the cap. There's no backoff between retries; the cold reader noticed. The example omits it on purpose. → Add one clause ("add backoff in production"), or leave it. → Astra
-5. [cohesion] L27: "extraction pipelines and ordinary workflow systems" is a passing mention with no example. → Cut it, or keep it as one clause. → Astra
+
+1. [cohesion, fixed] L33/L42: the post defined "idempotency key" and then used "operation key" in the table, code prose, and checkpoint section. L33 now says the key is called the operation key from there on.
+2. [cohesion, fixed] L44/L46: the table's "recovery budget" / "notification budget" arrived before any budget was mentioned (L81). L37 now introduces "a fixed attempt budget for each recovery path" before the table.
+3. [evidence, note] L89–97: checkpoints, atomic claims/version checks, key retention, and audit-record fields go beyond the module's prose. They are worded as the author's production requirements ("I would require…", "not properties the in-memory example demonstrates"), add no numbers or citations, and follow from the module's "recovery deterministic" and provenance requirements. Acceptable; keep the framing if edited.
+
+### Evidence and neighbor check
+
+- Module support: idempotency key on transfer, timeout ≠ failure, message failure must not roll back or repeat a committed transfer, terminal states in software (`completed`, `denied`, …), attempts bounded by tool and error class, identity/scope before authorization, provenance, credentials outside the prompt. All present in the module.
+- No numbers, benchmarks, or citations in the post; the failure is explicitly invented.
+- Bridges: opens from the published ch05.02 post ("5 Tests Every Tool Needs Before an Agent Can Call It"), ends pointing to ch05.04 (traces and frequent sequences as a design hypothesis), which matches the ch05.04 draft.
+- Code: 13-line excerpt matches `book/examples/ch05.03-tool-selection-routing-validation/main.go` verbatim; gofmt clean, `go vet .`, `go test .`, `go run .` pass (a `go.mod` was added so the post's `go run .` / `go test .` instructions work).
 
 ### What's working
-- The hook ("only the reply got lost") states the thesis in one sentence, and `TestRetryWithoutKeyChargesTwice` reproduces it.
-- The diagram puts the notification after the record, with a crossed edge back to the transfer, so readers see the separation before they read about it.
-- The excerpt matches `book/examples/ch05.03-tool-selection-routing-validation/workflow.go` L74–87, and `go test` passes.
+
+- One argument held from hook to close: recovery is a workflow-state decision, not a prompt.
+- The transition table plus the diagram caption make the "no route back to transfer" property concrete.
+- Honest scope limits on the example (in memory, fake services, no notification dedup).
+- Six imperative, testable guidelines, each traceable to a section.
 
 ### Next step
-Miriah decides on Findings 1 and 2 in her notes.
 
-### Visual
-Timeline (visual-1): the bug is ordering — the debit commits before the timeout, so a retry without a key charges twice. Replaces the flowchart; ch05.02 already led with one.
+Mark `ready`; Miriah schedules it on Substack.

@@ -1,27 +1,23 @@
-# Data engineer review — A Timeout Doesn't Mean the Transfer Failed
+# Data engineer review — A Failed Notification Is Not a Failed Transfer
 
-**Would I finish it?** yes. It's short, and "a timeout is unknown, not failed" is the same lesson I learned from at-least-once delivery.
-**Would I share it?** yes, with the platform team that keeps getting asked to "just expose the warehouse as a tool."
+**Would I finish it?** yes — the distinction between a committed effect and a failed downstream step maps directly to pipeline recovery.
+**Would I share it?** yes — with platform engineers designing resumable jobs and agent execution records.
 
 ## What lands
-- "Routing is a pipeline problem." Typed stages, explicit state and exit criteria are how I already think about a DAG.
-- "The key has to come from the user's request, not from the attempt." That's the distinction between a dedupe key and a run ID, and most people get it wrong.
-- The two tests, `TestTimeoutThenRetryChargesOnce` and `TestRetryWithoutKeyChargesTwice`. "One missing string" is a good line for a postmortem.
+- “Local storage alone cannot make two services commit atomically.” This is the right limit to state around the in-memory example.
+- Separate receipts, operation identities, and protected payload references give the data platform something concrete to retain.
 
 ## Where I got lost or rolled my eyes
-- "record where each value came from and when (a payee list loaded yesterday may miss today's change)". This is the most important data sentence in the post, and it's a parenthetical. What happens to it? Nothing later checks freshness. Is Dana resolved from a cache, a replica, or the source of record? A stale payee is a real way to pay the wrong person, and it never comes up again.
-- "A later run with the same key can't double-charge." Only if the key and the run state survive. Where is the key stored? For how long? Who replays `failed_retryable` runs: a person, a scheduler, the model? The post makes durability sound free, and it's the actual design work.
-- "executed once" in the diagram caption. The service dedupes. Your side is still at-least-once. Say that.
+- “The host should retain the key with the approved operation, rather than ask the model to invent a new one on each retry.” Retain when? Persisting the identity after dispatch leaves the crucial crash window open. The later durability caveat identifies the problem but never specifies the write-before-dispatch ordering.
+- “I would log the failed stage, operation identity, attempt, resulting state, and service receipt reference.” This lacks a workflow identifier and event ordering; multiple notifications or parallel attempts could be difficult to reconstruct.
 
 ## Missing for me
-- The record schema. The diagram has a "recorded" step, and the next post promises to mine "these outcomes and attempt counts," but I never see the columns: request_id, idempotency key, outcome, attempts, txn_id, notified, timestamps, source version of the payee. If that's the future evidence, show the table now.
-- A name for the notification pattern. A separately retried side effect after a commit is a transactional outbox. Naming it gives readers like me something to search for.
-- Retention and access for that record. It holds payees and amounts, so who can read it?
+- A tiny durable record and recovery sequence: persist approved payload/version and operation identity, dispatch, reconcile unknown outcomes, persist receipt. Include what happens when the remote service's idempotency retention expires.
 
 ## Top 3 edits (ranked)
-1. Answer where the idempotency key and run state are persisted, how long the dedupe window is, and who retries `failed_retryable`. Without that, "a later run can't double-charge" is a promise and not a design.
-2. Turn the provenance parenthetical into a step: resolve the payee from a source with a known freshness, record that version, and treat stale data as `needs_clarification`.
-3. Show the outcome record's schema and call the notification step an outbox.
+1. Show exactly when the operation identity is durably committed relative to the external call, including the crash between those steps.
+2. Add workflow ID, event ID/sequence, and timestamps to the proposed trace contract so retries remain reconstructable.
+3. Explain what ends reconciliation eligibility when the remote service no longer recognizes the operation key; do not let an expired key silently become a new effect.
 
 ## Miriah's notes
 

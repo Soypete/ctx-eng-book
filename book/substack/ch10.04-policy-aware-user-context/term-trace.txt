@@ -1,0 +1,24 @@
+line  uses  def?  term  —  first-use context
+  16     1   yes  context  —  By **context** I mean everything the application places in front of the model for one request: instructions, r
+  18     1   yes  purpose  —  The same address can be fine for resolving a shipment and off-limits for marketing, for inferring income, or f
+  22     1    -   Lexicon  —  - **Lexicon:** which records exist and which source is authoritative for them.
+  23     1    -   Semantics  —  - **Semantics:** what a record is allowed to mean here. An address is a delivery location, not an income signa
+  24     1    -   Pragmatics  —  - **Pragmatics:** what the system may do with it: show it, infer from it, keep it, act on it.
+  30     1    -   host  —  The fix starts before retrieval. The **host**, meaning the application code around the model that decides what
+  30     1   yes  principal  —  The fix starts before retrieval. The **host**, meaning the application code around the model that decides what
+  32     1    -   `purpose: marketing`  —  The model does not supply any of those values. If the model can write `purpose: marketing` into a request to o
+  34     1    -   agent  —  A purchasing **agent**, a model that proposes actions such as buying something and lets the host carry them ou
+  34     1   yes  policy decision point  —  A purchasing **agent**, a model that proposes actions such as buying something and lets the host carry them ou
+  34     4    -   the host  —  A purchasing **agent**, a model that proposes actions such as buying something and lets the host carry them ou
+  38     1    -   API  —  You won't get one universal policy layer in front of every store, and you may not want one. Define one decisio
+  40     1   yes  assembler  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  40     1   yes  adapter  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  40     1    -   enforced  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  40     2    -   unsupported  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  40     1    -   failed  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  40     1    -   failing closed  —  The **assembler** is the host code that gathers records from your stores and builds the model's context. Each 
+  48     1    -   `b`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.04-policy-awar
+  48     1    -   `p`  —  The [companion Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch10.04-policy-awar
+  68     1    -   the example  —  The tests check four things. The same address is admitted for shipment support and dropped for marketing. Perm
+  85     1    -   Check purpose and use together  —  2. **Check purpose and use together.** Test that a field admitted for one purpose is dropped for another.
+  87     1    -   Decide context and retention separately  —  4. **Decide context and retention separately.** Test that a field permitted in context is not written to memor

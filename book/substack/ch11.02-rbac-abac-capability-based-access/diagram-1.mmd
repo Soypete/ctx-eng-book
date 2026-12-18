@@ -1,0 +1,20 @@
+flowchart TD
+  A[Authenticated actor and verified task]:::neutral --> R[RBAC: may this role start this task?]:::system
+  A --> X[ABAC: tenant, purpose, classification]:::system
+  R --> D[Policy decision outside the model]:::system
+  X --> D
+  D --> G[Short-lived grant for one report and one action]:::focus
+  M[Model proposes a read]:::model -.-> S
+  G --> S[Report server checks the exact call]:::source
+  S -->|within the grant| O[Scoped result back to the model]:::ok
+  S -->|other tenant, action, audience, or expired| N[Deny and audit]:::denied
+
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

@@ -1,0 +1,29 @@
+line  uses  def?  term  —  first-use context
+  10     1    -   token budget  —  Here's the invented setup. A customer asks for a refund. The assistant's context builder searches past tickets
+  12     1    -   Result  —  Nobody wrote "tickets matter more than policy." Result order and string length made that decision, and nothing
+  26     1   yes  retrieval plan  —  The fix starts before the first query. A **retrieval plan** is a list the application writes for one task, say
+  26     1    -   required  —  The fix starts before the first query. A **retrieval plan** is a list the application writes for one task, say
+  26     1    -   optional  —  The fix starts before the first query. A **retrieval plan** is a list the application writes for one task, say
+  26     1    -   Query  —  The fix starts before the first query. A **retrieval plan** is a list the application writes for one task, say
+  41     5    -   the manifest  —  *Notice that the manifest takes input from three stages, not just the final context: it records what was missi
+  45     1    -   `ok`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     2    -   `empty`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     1    -   `denied`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     2    -   `stale`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     2    -   `timeout`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     1    -   `invalid`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     1    -   `error`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  45     1    -   `[]`  —  Every source returns a labeled outcome instead of a bare string: `ok`, `empty`, `denied`, `stale`, `timeout`, 
+  47     4    -   the pipeline  —  Typed outcomes make the decision mechanical. If a required source is unavailable, the pipeline stops. If only 
+  51     1    -   top-k  —  Successful retrieval gives you candidates, not a prompt. A common shortcut is a fixed **top-k** per source: ta
+  55     1    -   `res`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.02-context
+  55     1    -   `spec`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.02-context
+  55     1    -   `entry`  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.02-context
+  55     1    -   Python  —  The [companion Python example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch07.02-context
+  71     2    -   the example  —  The tests show naive concatenation dropping the policy and making a timeout indistinguishable from an empty re
+  75     1    -   prompt injection  —  Retrieved documents are untrusted, even when they come from your own index. Treating them that way is the firs
+  79     1    -   `authoritative`  —  Be picky about which metadata reaches the model. Give it categorical labels the system can defend, like `autho
+  79     1    -   `historical`  —  Be picky about which metadata reaches the model. Give it categorical labels the system can defend, like `autho
+  83     1   yes  manifest  —  The model-facing context should communicate meaningful gaps ("ticket history was unavailable") without exposin
+  97     1    -   Reserve budget by role  —  3. **Reserve budget by role.** Test that a large optional search can't push a required policy out of the conte
+  98     1    -   Record every exclusion  —  4. **Record every exclusion.** If an item was cut for space, the manifest says which one and why.

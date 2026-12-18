@@ -1,0 +1,19 @@
+flowchart LR
+ T[Task class and success contract]:::neutral --> P[Candidate context policies]:::system
+ P --> E[Versioned evaluation set]:::source
+ E --> M[Outcomes and resource vector per policy]:::neutral
+ M --> H{Meets every hard constraint?}:::system
+ H -- no --> X[Infeasible: removed, whatever it costs]:::denied
+ H -- yes --> D{Dominated by another feasible policy?}:::system
+ D -- yes --> Y[Removed: never the right choice]:::denied
+ D -- no --> F[Frontier of real tradeoffs]:::focus
+ F --> C[Operational choice, documented]:::ok
+%% SoyPeteTech diagram roles — paste at the end of every diagram, then `class NodeId role;`
+classDef system  fill:#6f2d5f,stroke:#000,stroke-width:3px,color:#fff;
+classDef source  fill:#26abe7,stroke:#000,stroke-width:3px,color:#000;
+classDef model   fill:#f18d2b,stroke:#000,stroke-width:3px,color:#000;
+classDef ok      fill:#00c89a,stroke:#000,stroke-width:3px,color:#000;
+classDef neutral fill:#ffffff,stroke:#000,stroke-width:3px,color:#1b0b17;
+classDef denied  fill:#c72e2e,stroke:#000,stroke-width:3px,color:#fff;
+classDef focus   fill:#00cfff,stroke:#000,stroke-width:3px,color:#000;
+linkStyle default stroke:#000,stroke-width:3px;

@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   `Acme — acquires → Beta`  —  A board memo says: “Dana said Acme may acquire Beta after regulatory approval.” The ingestion job turns that s
+   8     4    -   Dana  —  A board memo says: “Dana said Acme may acquire Beta after regulatory approval.” The ingestion job turns that s
+   8     5    -   Acme  —  A board memo says: “Dana said Acme may acquire Beta after regulatory approval.” The ingestion job turns that s
+   8     6    -   Beta  —  A board memo says: “Dana said Acme may acquire Beta after regulatory approval.” The ingestion job turns that s
+  12     2    -   the pipeline  —  The previous post in my [context engineering series](https://substack.com/@soypetetech) kept public web pages 
+  16     1    -   Information extraction  —  Documents are already usable context. You can retrieve a passage and hand it to the model as text. **Informati
+  18     1    -   entities  —  Extraction converts passages into structured records: the **entities** a passage names (people, companies, pro
+  18     1    -   relations  —  Extraction converts passages into structured records: the **entities** a passage names (people, companies, pro
+  18     1    -   events  —  Extraction converts passages into structured records: the **entities** a passage names (people, companies, pro
+  18     1    -   derived state  —  Extraction converts passages into structured records: the **entities** a passage names (people, companies, pro
+  20     1    -   proposed  —  The word I care about is *proposed*. If a support ticket says “The customer claims the package never arrived,”
+  26     1    -   Mention detection  —  - **Mention detection** finds a span of text that refers to something: “Jordan,” “Beta,” “the account.”
+  26     2    -   Jordan  —  - **Mention detection** finds a span of text that refers to something: “Jordan,” “Beta,” “the account.”
+  27     1    -   Entity resolution  —  - **Entity resolution** links that mention to a known identity, or deliberately leaves it unresolved.
+  28     1    -   Relation extraction  —  - **Relation extraction** proposes a typed relationship between two entities.
+  29     1    -   Event extraction  —  - **Event extraction** records something that happened, with participants, time, and outcome.
+  35     1    -   triple  —  The usual shape for extracted relations is a **triple**: subject, predicate, object. `Acme — acquires → Beta`.
+  37     1    -   modality  —  - **modality**: *may* acquire, not acquired;
+  37     1    -   may  —  - **modality**: *may* acquire, not acquired;
+  38     1    -   condition  —  - **condition**: after regulatory approval;
+  39     1    -   attribution  —  - **attribution**: Dana said it, and Dana is not Acme's board;
+  40     1    -   identity  —  - **identity**: “Beta” has not been resolved to a known company.
+  42     1    -   provenance  —  A safer record carries those distinctions, plus **provenance**: the record of where the value came from, down 
+  42     1    -   source span  —  A safer record carries those distinctions, plus **provenance**: the record of where the value came from, down 
+  65     1    -   promoted  —  The fix is a boundary in the pipeline. Extractors propose records. A validation step decides whether each prop
+ 101     1   yes  knowledge graph  —  When extracted relations feed a **knowledge graph** (a store of entities connected by typed relationships), ex
+ 105     1    -   should  —  Score recall per relation type, not as one aggregate. Keep a reviewed sample of passages that *should* have pr
+ 114     1    -   Allow unresolved entities  —  4. **Allow unresolved entities.** Quarantine records with unresolved identities instead of guessing a match.
+ 115     1    -   Version extractors and keep sources  —  5. **Version extractors and keep sources.** Rebuild derived records and indexes from retained documents when t
+ 116     1    -   Measure recall per relation type  —  6. **Measure recall per relation type.** Check missing edges before tuning graph traversal.

@@ -1,29 +1,25 @@
-# Full-stack engineer review — A Timeout Doesn't Mean the Transfer Failed
+# Full-stack engineer review — A Failed Notification Is Not a Failed Transfer
 
-**Would I finish it?** yes. The Dana opener is a bug I could ship next sprint, and the Go snippet showed up before I got bored.
-**Would I share it?** yes, with the teammate wiring tool calls into our checkout assistant, once the retry-ownership gap below is closed.
+**Would I finish it?** yes — the opening describes a failure I can turn into a service regression test.
+**Would I share it?** yes — with the engineer implementing our agent's retry loop.
 
 ## What lands
-- "The first transfer went through; only the reply got lost." That's every flaky-webhook postmortem I've sat through, and it's a great hook.
-- The five terminal states map straight onto an enum and a `status` column. That's an actual Monday change.
-- `TestRetryWithoutKeyChargesTwice`: "Same code, same model behavior, one missing string." That's the line I'd paste in Slack.
-- The diagram caption, "If it fails, the transfer stays done," sums up the whole section in one sentence.
+- Separating transfer recovery from notification recovery gives me a concrete code boundary.
+- The explanation of the crash window is unusually useful: the draft explicitly avoids claiming that a stored receipt alone prevents duplicate effects.
+- Approval binding and keeping credentials in the host translate directly to service responsibilities.
 
 ## Where I got lost or rolled my eyes
-- "the model sees an error and does the reasonable thing: it tries again." In the opener it's the *model* that retries. The fix is a retry loop inside the *harness*. After you return `FailedRetryable`, what stops the model from proposing `transfer_funds` again on the next turn? And if the user types "try again," that's a new message. Doesn't "a request ID assigned when the user hits send" give it a new key and charge Dana twice anyway? That's the hole I'd actually fall into.
-- "Every step from one state to the next needs explicit state, explicit scope… and exit criteria," plus the next two paragraphs. This is the abstract stretch. Provenance, staleness, and credentials all go by with no code, and I skimmed it.
-- `failed_retryable` is defined as "unknown whether money moved." Calling it "retryable" made me think it's safe to retry blindly. What does my UI show, "pending"?
-- The loop has no backoff or context deadline. Copy that into a request handler and you've blown your latency budget.
+- “Once a receipt exists, recovery enters this branch:” introduces a snippet that can call notification again even when `w.State` is already `completed`. The later claim that completed workflows stay completed presumably depends on a guard outside the excerpt. The standalone code should show that guard.
+- “A terminal state ends automatic execution for this workflow.” lands between timeout handling and idempotency without showing which states are terminal. I have to assemble that contract myself.
 
 ## Missing for me
-- Where the key lives: a Postgres table with a unique constraint on `(user_id, request_id)` and a stored result, so a repeat call (from the harness *or* the model) returns the first outcome.
-- What to do when the payment API *doesn't* accept idempotency keys. Do I look up status by reference and reconcile?
-- Three lines on how `failed_retryable` gets resolved: a background job, a status poll, or a user prompt.
+- A small transition table naming permitted events, next states, and terminal states, including `notification_failed` and reconciliation.
+- One sentence about concurrent recovery workers: how the application prevents two workers from advancing the same workflow together.
 
 ## Top 3 edits (ranked)
-1. Close the opener's loop. Show the harness deduping a *model-proposed* retry (and a "try again" from the user) against the same key, not just its own internal loop.
-2. Add a short storage sketch for the idempotency key (table + unique constraint + cached result), and say what to do when the downstream service has no key support.
-3. Cut or compress the provenance and scope paragraphs in "Routing is a pipeline problem," or tie them to a field in the Go `Result`. Add backoff and a context deadline to the snippet.
+1. Include the terminal-state guard in the excerpt so copying it does not undermine the advertised completed-workflow invariant.
+2. Add a compact transition table, including the stop condition for unresolved transfer outcomes.
+3. State that concurrent recovery needs an atomic claim or versioned transition, alongside the already clear persistence caveat.
 
 ## Miriah's notes
 

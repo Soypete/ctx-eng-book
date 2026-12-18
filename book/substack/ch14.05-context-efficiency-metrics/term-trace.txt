@@ -1,0 +1,27 @@
+line  uses  def?  term  —  first-use context
+  15     1    -   Context  —  **Context** is everything the application puts in front of the model for a request: instructions, retrieved do
+  15     1    -   context policy  —  **Context** is everything the application puts in front of the model for a request: instructions, retrieved do
+  21     1    -   task class  —  Start with a **task class**, a group of requests with the same success criteria, such as support answers or in
+  21     1    -   success contract  —  Start with a **task class**, a group of requests with the same success criteria, such as support answers or in
+  23     1    -   hard constraints  —  Then write the **hard constraints**, the limits no saving can buy back. These might include authorization conf
+  23     1   yes  success floor  —  Then write the **hard constraints**, the limits no saving can buy back. These might include authorization conf
+  25     1    -   resource vector  —  Only then record the **resource vector**, the resources consumed: input and output tokens, model and tool call
+  31     1    -   versioned evaluation set  —  Run candidate policies against the same **versioned evaluation set**: a representative collection of tasks and
+  31     1    -   task slices  —  Run candidate policies against the same **versioned evaluation set**: a representative collection of tasks and
+  33     1    -   held-out tasks  —  Establish a baseline before optimizing. Include injected failures, such as a slow or empty source, and **held-
+  37     1    -   Gate on hard constraints  —  1. **Gate on hard constraints.** A policy that breaks one is **infeasible**. Remove it regardless of how cheap
+  37     3    -   infeasible  —  1. **Gate on hard constraints.** A policy that breaks one is **infeasible**. Remove it regardless of how cheap
+  38     1    -   Remove dominated policies  —  2. **Remove dominated policies.** A policy is **dominated** when another feasible policy is no worse on every 
+  38     1    -   dominated  —  2. **Remove dominated policies.** A policy is **dominated** when another feasible policy is no worse on every 
+  40     1    -   Pareto frontier  —  The survivors form a **Pareto frontier**: policies whose measured advantages come with tradeoffs. This is cons
+  50     1   yes  p95 latency  —  Here are its inputs. Success is the share of tasks meeting the success contract. Authorization violations coun
+  54     3    -   `full-context`  —  | `full-context` | 0.94 | 0 | 2900 | 3.1 | 12000 | 0.4 |
+  55     3    -   `trimmed-prompt`  —  | `trimmed-prompt` | 0.93 | 3 | 1800 | 0.7 | 3500 | 0.9 |
+  56     4    -   `scoped-retrieval`  —  | `scoped-retrieval` | 0.95 | 0 | 2600 | 1.6 | 5200 | 0.3 |
+  57     3    -   `cached-summary`  —  | `cached-summary` | 0.90 | 0 | 1200 | 0.9 | 2800 | 1.2 |
+  61     1    -   `ms`  —  The constraint gate requires zero authorization violations, p95 latency no greater than 3000 milliseconds, and
+  61     1    -   `c`  —  The constraint gate requires zero authorization violations, p95 latency no greater than 3000 milliseconds, and
+  61     1    -   `removed`  —  The constraint gate requires zero authorization violations, p95 latency no greater than 3000 milliseconds, and
+  61     1    -   `feasible`  —  The constraint gate requires zero authorization violations, p95 latency no greater than 3000 milliseconds, and
+  74     1    -   the gate  —  The gate rejects `trimmed-prompt`. The dominance check compares exactly the six numeric columns in the table. 
+ 104     1    -   Report uncertainty beside measured outcomes  —  3. **Report uncertainty beside measured outcomes.** Use repeated runs or confidence intervals before treating 

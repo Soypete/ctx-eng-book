@@ -1,0 +1,26 @@
+line  uses  def?  term  —  first-use context
+  19     1   yes  agent  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19     1   yes  tool  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19     1   yes  host  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  19    11    -   the host  —  An **agent** is a language model running in a loop: read context, propose an operation, receive the result, co
+  23     1    -   read grant  —  A **read grant** defines which evidence an actor may retrieve for the task. An **execution grant** permits a s
+  23     1    -   execution grant  —  A **read grant** defines which evidence an actor may retrieve for the task. An **execution grant** permits a s
+  25     1    -   Refund  —  “Refund approved” in a ticket is retrieved text. Whether a refund is approved requires confirmation evidence t
+  27     1    -   prompt injection  —  If the model follows instructions embedded in that note, that's **prompt injection**: retrieved content steeri
+  31     1    -   Ranking  —  **Ranking** scores candidate records for relevance. Authorization must first decide which records can enter th
+  39     1    -   all  —  The model can decide it needs more information. The host still decides what the next retrieval may expose. A t
+  39     1    -   `search_all_company_data(query)`  —  The model can decide it needs more information. The host still decides what the next retrieval may expose. A t
+  45     1    -   Explain  —  The host must validate what the user actually wants. “Explain this charge” is not a refund request, however co
+  53     1    -   resource version  —  At commit, check the authenticated actor, exact action and payment, amount, task, purpose, current policy, cur
+  53     1    -   Idempotency  —  At commit, check the authenticated actor, exact action and payment, amount, task, purpose, current policy, cur
+  63     2    -   `Retrieve`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  63     2   yes  `Executor`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  63     6    -   `Commit`  —  The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch11.04-retrieval-execut
+  65     6    -   `Effect`  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  65     4    -   `Approval`  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  65     2    -   the example  —  The example's `Effect` holds the task, action, payment, amount, and resource version. `Approval` holds the con
+  95     1    -   Separate read and execution grants  —  1. **Separate read and execution grants.** Test that read access alone cannot issue a refund.
+  96     1    -   Filter before scoring  —  2. **Filter before scoring.** Assert that out-of-scope records never reach the scoring function.
+  97     1    -   Validate approval provenance and intent  —  3. **Validate approval provenance and intent.** Require confirmation of the exact effect; reject retrieved tex
+  98     1    -   Bind approval to protected fields  —  4. **Bind approval to protected fields.** Reject changes to the amount, payment, action, version, or task.
+  99     1    -   Re-check at commit  —  5. **Re-check at commit.** Test changed policy, stale state, replay, and changes between checking and writing.

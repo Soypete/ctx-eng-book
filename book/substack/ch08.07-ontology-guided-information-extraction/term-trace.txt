@@ -1,0 +1,36 @@
+line  uses  def?  term  —  first-use context
+   8     2    -   `reports_to(Priya, Sam)`  —  The meeting note says, "Priya is no longer reporting to Sam." The extraction model reads it and writes `report
+   8     8    -   Priya  —  The meeting note says, "Priya is no longer reporting to Sam." The extraction model reads it and writes `report
+   8     4    -   Sam  —  The meeting note says, "Priya is no longer reporting to Sam." The extraction model reads it and writes `report
+  10     6    -   `mentors`  —  The same note mentions that Priya is mentoring two interns. There is no `mentors` relationship in the graph's 
+  18     1    -   knowledge graph  —  A **knowledge graph** stores facts as typed entities connected by typed relationships: `Priya —works_on→ Atlas
+  18     1   yes  ontology  —  A **knowledge graph** stores facts as typed entities connected by typed relationships: `Priya —works_on→ Atlas
+  18     1   yes  Information extraction  —  A **knowledge graph** stores facts as typed entities connected by typed relationships: `Priya —works_on→ Atlas
+  18     1    -   `Priya —works_on→ Atlas`  —  A **knowledge graph** stores facts as typed entities connected by typed relationships: `Priya —works_on→ Atlas
+  18     1    -   Atlas  —  A **knowledge graph** stores facts as typed entities connected by typed relationships: `Priya —works_on→ Atlas
+  20     1    -   domain  —  Each relationship in an ontology has a direction. `reports_to` goes from a Person to a Person. The allowed sub
+  20     1    -   range  —  Each relationship in an ontology has a direction. `reports_to` goes from a Person to a Person. The allowed sub
+  20     2    -   `reports_to`  —  Each relationship in an ontology has a direction. `reports_to` goes from a Person to a Person. The allowed sub
+  20     4    -   Person  —  Each relationship in an ontology has a direction. `reports_to` goes from a Person to a Person. The allowed sub
+  24     1    -   candidate  —  An ontology can help a model extract better structure. Telling it which entity types and relationships exist n
+  28     1    -   Tuesday  —  There's a second trap in the other direction. A closed list of allowed relationships improves consistency, but
+  34     1    -   extraction contract  —  Instead, compile an **extraction contract**: the subset of the ontology one kind of document and one task actu
+  37     1    -   March  —  - required qualifiers, like time ("in March") and negation ("no longer");
+  38     1    -   source span  —  - a requirement that every fact carries the exact **source span**, the text it came from;
+  39     1    -   of  —  - explicit `unknown`, `ambiguous`, and `out_of_scope` outcomes, so the model is allowed to say "I can't tell";
+  39     2    -   `unknown`  —  - explicit `unknown`, `ambiguous`, and `out_of_scope` outcomes, so the model is allowed to say "I can't tell";
+  39     2    -   `ambiguous`  —  - explicit `unknown`, `ambiguous`, and `out_of_scope` outcomes, so the model is allowed to say "I can't tell";
+  39     2    -   `out_of_scope`  —  - explicit `unknown`, `ambiguous`, and `out_of_scope` outcomes, so the model is allowed to say "I can't tell";
+  46     1    -   promotion decision  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     1   yes  accept  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     1   yes  review  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     1   yes  quarantine  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     2    -   `Decide`  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     1    -   `c`  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  46     1    -   `x`  —  Once the model proposes candidates, code checks them. In the [companion Go example](https://github.com/Soypete
+  68     1    -   Entity resolution  —  Be careful with what "accept" means there: valid shape, with a span that exists in the source. It doesn't mean
+  68     1    -   Source entailment  —  Be careful with what "accept" means there: valid shape, with a span that exists in the source. It doesn't mean
+  68     1    -   the example  —  Be careful with what "accept" means there: valid shape, with a span that exists in the source. It doesn't mean
+  78     1    -   of`, and `is  —  What you don't want is the model's output creating relationship types on its own. That turns the model's varia
+  78     1    -   `mentor_of`  —  What you don't want is the model's output creating relationship types on its own. That turns the model's varia
+  78     1    -   `is_mentoring`  —  What you don't want is the model's output creating relationship types on its own. That turns the model's varia
