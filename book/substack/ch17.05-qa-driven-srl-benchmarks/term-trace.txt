@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   9     6    -   Billing  —  “Billing may refund the deposit after an audit.”
+  15     1    -   Your Failure Budget Can  —  In *Your Failure Budget Can't Buy an Unauthorized Refund*, the last post in my [context engineering series](ht
+  15     1    -   Buy  —  In *Your Failure Budget Can't Buy an Unauthorized Refund*, the last post in my [context engineering series](ht
+  15     1    -   Unauthorized Refund  —  In *Your Failure Budget Can't Buy an Unauthorized Refund*, the last post in my [context engineering series](ht
+  17     1    -   extractor  —  If you've ever asked a model to “return the key facts as JSON,” you've built an **extractor**, software that r
+  17     2    -   JSON  —  If you've ever asked a model to “return the key facts as JSON,” you've built an **extractor**, software that r
+  21     1    -   semantic role labeling  —  Working out who did what to whom for each verb in a sentence is called **semantic role labeling**. I like a ve
+  21     2   yes  QA-SRL  —  Working out who did what to whom for each verb in a sentence is called **semantic role labeling**. I like a ve
+  26     1    -   the deposit  —  - What may someone refund? *the deposit*
+  27     1    -   after an audit  —  - When may someone refund something? *after an audit*
+  33     1    -   conversion  —  The next step is **conversion**, where we turn those questions and answers into a record. Give me a table with
+  33     1    -   `Billing, refund, the deposit`  —  The next step is **conversion**, where we turn those questions and answers into a record. Give me a table with
+  47     1   yes  `r`  —  In the code, `r` is a record. Its `Modal` field holds “may” and `When` holds “after an audit.” The first funct
+  47     4    -   `Modal`  —  In the code, `r` is a record. Its `Modal` field holds “may” and `When` holds “after an audit.” The first funct
+  47     1    -   `When`  —  In the code, `r` is a record. Its `Modal` field holds “may” and `When` holds “after an audit.” The first funct
+  65     2    -   `happened`  —  | | Every refund row | Only rows that `happened` |
+  68     1    -   0  —  | With "may" and "when" | 1 | **0** |
+  82     1   yes  slot  —  To match an extracted question to one I wrote for the test, I compare the verb, the **slot** (who, what or whe
+  84     2    -   Northwind  —  I also count invented questions separately. Consider “Northwind bought the warehouse that Contoso leased.” The
+  84     2    -   Contoso  —  I also count invented questions separately. Consider “Northwind bought the warehouse that Contoso leased.” The
+ 101     1    -   Support  —  In “Support closed the ticket,” I marked “the ticket” as the answer to “What was closed?” The extractor picked
+ 101     1    -   Exact  —  In “Support closed the ticket,” I marked “the ticket” as the answer to “What was closed?” The extractor picked
+ 105     1    -   offsets  —  For that review, keep the original sentence and the **offsets**, the start and end positions of the answer in 
+ 109     1   yes  benchmark  —  A **benchmark** is a set of examples with reference answers you can use to evaluate a system. Alongside QA-SRL
+ 109     1    -   Alongside QA-SRL  —  A **benchmark** is a set of examples with reference answers you can use to evaluate a system. Alongside QA-SRL
+ 109     1   yes  QAMR  —  A **benchmark** is a set of examples with reference answers you can use to evaluate a system. Alongside QA-SRL
+ 109     1   yes  LSOIE  —  A **benchmark** is a set of examples with reference answers you can use to evaluate a system. Alongside QA-SRL

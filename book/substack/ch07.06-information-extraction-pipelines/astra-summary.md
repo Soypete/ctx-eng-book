@@ -1,3 +1,3 @@
-Rewrote `post.md` around the proposal-to-promotion boundary, clarifying evidence checks and quarantine outcomes.
-Added source lifecycle and evaluation guidance; preserved the diagram and verified the 15-line Go excerpt.
-Kept the post within 900–1,600 words with six guidelines; companion tests pass.
+Traced a successful retrieval back to the board memo and restored the publication-order bridges.
+Showed why the accurate Dana proposal and the unsupported acquisition both stay in quarantine for different reasons.
+Contrasted the Gamma test and clarified what exact quote matching can establish.

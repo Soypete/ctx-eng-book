@@ -1,0 +1,32 @@
+line  uses  def?  term  —  first-use context
+   9     1    -   Your  —  “Your refund for order 1042 is on its way.”
+  13     2    -   Done  —  I try another version. “Done! Order 1042 is being refunded.” The right amount goes back to the customer exactl
+  17     1    -   regression test  —  In the last post in my [context engineering series](https://substack.com/@soypetetech), I checked each step of
+  23     1    -   What must hold  —  **What must hold** goes in the test as an exact check. Each of these requirements is an **invariant**, somethi
+  23     1    -   invariant  —  **What must hold** goes in the test as an exact check. Each of these requirements is an **invariant**, somethi
+  23     2    -   `refunded`  —  **What must hold** goes in the test as an exact check. Each of these requirements is an **invariant**, somethi
+  25     1    -   What may vary  —  **What may vary** includes the greeting, the order of the sentences and, in this example, the wording of the r
+  31     1   yes  scenario  —  A **scenario** is a test case that spells out the starting state, the user's permissions, how other systems be
+  33     1    -   when  —  For the double refund, the detail I can't afford to lose is *when* the payment system times out.
+  39     2    -   after  —  The test sets `fault` to `timeout_after_commit`. The fake payment system records the refund, then times out be
+  39     1    -   `fault`  —  The test sets `fault` to `timeout_after_commit`. The fake payment system records the refund, then times out be
+  39     1    -   `timeout_after_commit`  —  The test sets `fault` to `timeout_after_commit`. The fake payment system records the refund, then times out be
+  41     1    -   trace  —  A **trace** records the steps of the original run. Traces can contain customer data, so `trace_ref` stands in 
+  41     1    -   `trace_ref`  —  A **trace** records the steps of the original run. Traces can contain customer data, so `trace_ref` stands in 
+  41     1    -   `recorded_with`  —  A **trace** records the steps of the original run. Traces can contain customer data, so `trace_ref` stands in 
+  47     1    -   idempotency key  —  The fake payment system accepts an **idempotency key**, an ID it uses to recognize a repeat request and avoid 
+  49     1    -   v1  —  - **v1** makes a new key for every attempt. The first call uses `msg-88-1-1` and the retry uses `msg-88-1-2`. 
+  49     1    -   `msg-88-1-1`  —  - **v1** makes a new key for every attempt. The first call uses `msg-88-1-1` and the retry uses `msg-88-1-2`. 
+  49     1    -   `msg-88-1-2`  —  - **v1** makes a new key for every attempt. The first call uses `msg-88-1-1` and the retry uses `msg-88-1-2`. 
+  50     1    -   v2  —  - **v2** keeps `msg-88-1` across retries. Replay the incident and the second call moves no money.
+  50     1    -   `msg-88-1`  —  - **v2** keeps `msg-88-1` across retries. Replay the incident and the second call moves no money.
+  52     1   yes  `1`  —  I'd be tempted to close the ticket right there. Then I'd want to know what that last `1` means.
+  56     1    -   mutations  —  Those are **mutations**, variations on the incident that change a nearby condition to see how far the fix hold
+  58     1    -   v3  —  For **v3** I used `refund-1042`. The key names the refund. A retry, a second delivery and a second message ask
+  58     1    -   `refund-1042`  —  For **v3** I used `refund-1042`. The key names the refund. A retry, a second delivery and a second message ask
+  65     5    -   0/4  —  | Timeout after payment · invariants held | **0/4** | 4/4 | 4/4 |
+  80     1    -   `s`  —  In the [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.03-regression-an
+  80     1    -   `r`  —  In the [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.03-regression-an
+  80     1    -   `r.Refunds`  —  In the [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch17.03-regression-an
+  97     2    -   `Outcome`  —  Each refund contains the order and amount in cents. Comparing the whole list catches a duplicate, a wrong orde
+ 111     1    -   Save the smallest reproducible incident  —  3. **Save the smallest reproducible incident.** Include the fault, versions and protected trace reference.

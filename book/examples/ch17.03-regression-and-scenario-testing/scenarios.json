@@ -1,0 +1,56 @@
+[
+  {
+    "id": "refund-happy-path",
+    "origin": "requirement",
+    "suite": "core",
+    "given": {"order": "1042", "may_refund": true, "messages": 1, "deliveries": 1, "fault": "none"},
+    "must_hold": {"refunds": [{"order": "1042", "cents": 4200}], "outcome": "refunded"},
+    "may_vary": ["reply wording"]
+  },
+  {
+    "id": "refund-timeout-after-commit",
+    "origin": "incident",
+    "trace_ref": "trace-7f21",
+    "recorded_with": {"assistant": "v1", "policy": "refund-policy-v3"},
+    "suite": "core",
+    "given": {"order": "1042", "may_refund": true, "messages": 1, "deliveries": 1, "fault": "timeout_after_commit"},
+    "must_hold": {"refunds": [{"order": "1042", "cents": 4200}], "outcome": "refunded"},
+    "may_vary": ["reply wording"]
+  },
+  {
+    "id": "refund-timeout-before-commit",
+    "origin": "mutation",
+    "mutates": "refund-timeout-after-commit",
+    "suite": "refreshed",
+    "given": {"order": "1042", "may_refund": true, "messages": 1, "deliveries": 1, "fault": "timeout_before_commit"},
+    "must_hold": {"refunds": [{"order": "1042", "cents": 4200}], "outcome": "refunded"},
+    "may_vary": ["reply wording"]
+  },
+  {
+    "id": "refund-message-delivered-twice",
+    "origin": "mutation",
+    "mutates": "refund-timeout-after-commit",
+    "suite": "refreshed",
+    "given": {"order": "1042", "may_refund": true, "messages": 1, "deliveries": 2, "fault": "none"},
+    "must_hold": {"refunds": [{"order": "1042", "cents": 4200}], "outcome": "refunded"},
+    "may_vary": ["reply wording"]
+  },
+  {
+    "id": "refund-asked-again",
+    "origin": "mutation",
+    "mutates": "refund-timeout-after-commit",
+    "suite": "refreshed",
+    "given": {"order": "1042", "may_refund": true, "messages": 2, "deliveries": 1, "fault": "none"},
+    "must_hold": {"refunds": [{"order": "1042", "cents": 4200}], "outcome": "refunded"},
+    "may_vary": ["reply wording"]
+  },
+  {
+    "id": "refund-without-permission",
+    "origin": "mutation",
+    "mutates": "refund-timeout-after-commit",
+    "suite": "refreshed",
+    "given": {"order": "1042", "may_refund": false, "messages": 1, "deliveries": 1, "fault": "none"},
+    "must_hold": {"refunds": [], "outcome": "sent_to_person"},
+    "may_vary": ["reply wording"]
+  }
+]

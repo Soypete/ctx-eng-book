@@ -1,0 +1,28 @@
+line  uses  def?  term  —  first-use context
+   9     2    -   Approved  —  At 14:02, a support assistant asks a shift lead to approve a $40 refund. At 14:03, the shift lead replies, “Ap
+  21     1   yes  grant  —  I made up the incident and all the data. A **grant** is a stored permission, like “this person may approve ref
+  29     1    -   agent  —  The assistant here is an **agent**, a model that proposes actions in a loop. The code around it that checks th
+  29     1    -   harness  —  The assistant here is an **agent**, a model that proposes actions in a loop. The code around it that checks th
+  31     1    -   Issue  —  “Issue the refund” is a perfectly reasonable proposal given that conversation. Reading it more carefully won't
+  33     1    -   `A-1042`  —  The model holds no grants. The harness verifies who's asking, what they're allowed to do and which order they 
+  33     6    -   the harness  —  The model holds no grants. The harness verifies who's asking, what they're allowed to do and which order they 
+  37     1    -   workflow record  —  A **workflow record** holds the facts another process needs to finish this refund. Here's what I'd put in that
+  39     1    -   The approval  —  - **The approval** ties the person to the exact order and amount. Save when they approved it and which grant t
+  40     1    -   The status  —  - **The status** is `not sent`, `sent` or `confirmed`. In this example, `sent` means the call may have gone ou
+  40     2    -   `not sent`  —  - **The status** is `not sent`, `sent` or `confirmed`. In this example, `sent` means the call may have gone ou
+  40     6    -   `sent`  —  - **The status** is `not sent`, `sent` or `confirmed`. In this example, `sent` means the call may have gone ou
+  40     2    -   `confirmed`  —  - **The status** is `not sent`, `sent` or `confirmed`. In this example, `sent` means the call may have gone ou
+  41     1   yes  The idempotency key  —  - **The idempotency key** is an ID for this particular refund. The payment provider uses it to recognize a rep
+  42     1    -   The lease number  —  - **The lease number** tells us who owns the work. A **worker** is the process handling the refund. When a rep
+  42     1   yes  worker  —  - **The lease number** tells us who owns the work. A **worker** is the process handling the refund. When a rep
+  70     1   yes  `db`  —  Here's the part that resumes from the record. `db` is the record store, `run` identifies this refund and `leas
+  70     1    -   `run`  —  Here's the part that resumes from the record. `db` is the record store, `run` identifies this refund and `leas
+  70     1   yes  `lease`  —  Here's the part that resumes from the record. `db` is the record store, `run` identifies this refund and `leas
+  70     1    -   `g`  —  Here's the part that resumes from the record. `db` is the record store, `run` identifies this refund and `leas
+  70     1    -   `l`  —  Here's the part that resumes from the record. `db` is the record store, `run` identifies this refund and `leas
+  87     1    -   `markSent`  —  I'd spend most of the review on `markSent`. Suppose the worker loads the row, checks the grant and gets interr
+  89     2    -   `UPDATE`  —  Put the check in the write itself. In a real database, use one conditional `UPDATE` to set the status to `sent
+  91     1    -   `reconcile`  —  That order explains the slightly awkward meaning of `sent`. The worker could die just before the call or just 
+  97     1    -   API  —  For a consequential payment, I'd want the system moving the money to check the grant too. Limit credentials an
+ 102     1    -   Save the exact action  —  2. **Save the exact action.** Change the model's proposal on restart and verify the approved amount stays put.
+ 103     1    -   Recover from the workflow record  —  3. **Recover from the workflow record.** Delete the chat in a test and make sure the refund can still finish.

@@ -1,0 +1,18 @@
+line  uses  def?  term  —  first-use context
+   9     3    -   `succeeded`  —  Three jobs ran last night. All three reported `succeeded`. The email should never have gone out.
+  13     1    -   agent  —  I made up these jobs and all the data that follows. Only the refund assistant uses an **agent**, a model that 
+  23     1   yes  run manifest  —  A **run manifest** is the record I use to check that opinion. It tells me when the job started, whose authorit
+  25     2    -   the manifest  —  The code running the job writes the manifest. If you already log the steps of each run, you can build it from 
+  31     1    -   Leave  —  Store references like “refund policy, v6.” Leave protected customer records out of the logs.
+  39     1    -   Lexicon  —  - **Lexicon.** Did the refund assistant have the policy in force at the time?
+  40     1    -   Semantics  —  - **Semantics.** Did the invoice extractor identify the right vendor?
+  41     1    -   Pragmatics  —  - **Pragmatics.** Was the digest allowed to send that email? Was the work worth what we spent?
+  43     1    -   `m`  —  In the [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch18.04-observab
+  43     1    -   `t`  —  In the [companion Go program](https://github.com/Soypete/ctx-eng-book/tree/main/book/examples/ch18.04-observab
+  86     1    -   Cost per success  —  I wrote eight cases to show the tradeoff and made up prices for each search and document. **Cost per success**
+  95     2    -   Read  —  Look at the forbidden read in “Read more.” That run got the answer right, so it counts toward the passes and m
+ 103     1    -   canary  —  Dropping old documents clears both rules and improves on today's pass count. I'd try it on a **canary**, a sma
+ 116     1    -   Check against independent records  —  2. **Check against independent records.** Use the version in force at the start and report “can't tell” for mi
+ 117     1    -   List every failed boundary  —  3. **List every failed boundary.** Handle forbidden actions first.
+ 119     1    -   Set release rules before testing  —  5. **Set release rules before testing.** Turn each violation into a permanent test and rerun it after the fix.
+ 127     1    -   the series  —  This is the end of the series. Thank you for reading it. The [book it comes from](https://github.com/Soypete/c

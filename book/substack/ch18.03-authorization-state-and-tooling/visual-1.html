@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>visual-1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1456px;height:816px;background:#6f2d5f;overflow:hidden}
+.win{position:absolute;left:64px;top:64px;width:880px;height:680px;background:#fff;border:6px solid #000;border-radius:14px;box-shadow:16px 16px 0 #000;overflow:hidden}
+.bar{height:76px;background:#f18d2b;border-bottom:6px solid #000;display:flex;align-items:center;gap:16px;padding:0 28px;font:700 32px/1 'Fredoka',sans-serif;color:#000}
+.dot{width:22px;height:22px;border-radius:50%;border:4px solid #000;background:#00c89a}
+.msgs{padding:34px 36px;display:flex;flex-direction:column;gap:30px}
+.who{font:700 22px/1 'JetBrains Mono',monospace;color:#5b5160;margin-bottom:9px}
+.b{display:inline-block;font:400 36px/1.25 'Atkinson Hyperlegible',sans-serif;color:#1b0b17;border:5px solid #000;border-radius:14px;padding:18px 26px;background:#fff}
+.me{text-align:right}.me .b{background:#26abe7;color:#000}
+.cut{display:flex;align-items:center;gap:16px;font:700 23px/1 'JetBrains Mono',monospace;color:#1b0b17}
+.cut:before,.cut:after{content:"";flex:1;border-top:5px dashed #000}
+.last{display:flex;align-items:center;gap:22px}
+.last .b{border-color:#c72e2e;border-width:6px}
+.tag{background:#c72e2e;color:#fff;border:5px solid #000;border-radius:999px;padding:13px 22px;font:700 24px/1 'JetBrains Mono',monospace}
+.side{position:absolute;left:1010px;width:382px}
+.pedro{top:56px;height:270px;text-align:center}.pedro img{width:280px;height:280px;transform:rotate(-5deg)}
+.card{top:352px;background:#fff;border:6px solid #000;border-radius:14px;overflow:hidden;color:#1b0b17}
+.card h2{margin:0;background:#1b0b17;color:#fff;font:700 28px/1 'Fredoka',sans-serif;padding:17px 22px}
+.card p{margin:0;padding:17px 22px;font:700 24px/1.35 'JetBrains Mono',monospace;border-top:4px solid #000}
+.card small{display:block;font:700 20px/1.3 'JetBrains Mono',monospace;color:#5b5160}
+.card .no{background:#c72e2e;color:#fff}.card .no small{color:#fff}
+</style></head><body>
+<div class="win"><div class="bar"><span class="dot"></span>Support Assistant</div>
+<div class="msgs">
+<div><div class="who">14:02 assistant</div><div class="b">Refund $40 on order A-1042?</div></div>
+<div class="me"><div class="who">14:03 shift lead</div><div class="b">Approved.</div></div>
+<div class="cut">assistant restarted</div>
+<div><div class="who">assistant</div><div class="last"><div class="b">Refunded $40.</div><span class="tag">✕ UNAUTHORIZED</span></div></div>
+</div></div>
+<div class="side pedro"><img src="../brand/pedrobot-happy.png" alt=""></div>
+<div class="side card"><h2>Not in the chat</h2>
+<p><small>during the restart</small>grant revoked</p>
+<p class="no"><small>what a fresh check says</small>stop: approver's grant is gone</p></div>
+</body></html>
