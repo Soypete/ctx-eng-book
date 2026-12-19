@@ -1,0 +1,30 @@
+line  uses  def?  term  —  first-use context
+   9     4    -   FAQ  —  A customer wants to send back a kettle. The support assistant pulls up the order, the return policy and a retu
+  13     1    -   `[order, policy, FAQ]`  —  The search that would've found the notice timed out. The service merged whatever came back from the other sear
+  17     1    -   Retrieval  —  **Retrieval** finds evidence for a model to use. I want the application calling my retrieval service to be abl
+  17     1    -   Did  —  **Retrieval** finds evidence for a model to use. I want the application calling my retrieval service to be abl
+  21     1   yes  retrieval plan  —  A **retrieval plan** is a checklist of the evidence a task needs. Each item gets a **slot**, and each way I ca
+  21     1    -   slot  —  A **retrieval plan** is a checklist of the evidence a task needs. Each item gets a **slot**, and each way I ca
+  21     1    -   route  —  A **retrieval plan** is a checklist of the evidence a task needs. Each item gets a **slot**, and each way I ca
+  39     1    -   evidence manifest  —  An **evidence manifest** records what happened to each slot, even the empty ones. It tells the caller whether 
+  62     1    -   as  —  `index_as_of` tells me how current the oldest index behind the finished routes was. In the last post we measur
+  62     1    -   `index_as_of`  —  `index_as_of` tells me how current the oldest index behind the finished routes was. In the last post we measur
+  68     2   yes  `found`  —  - `found` means we have usable evidence for the slot.
+  69     2   yes  `not_found`  —  - `not_found` means every planned route finished and nothing matched in the index as of the time shown. It can
+  70     2   yes  `unauthorized`  —  - `unauthorized` means the caller lacks permission to read the source.
+  71     1   yes  `stale`  —  - `stale` means the evidence we found is too old.
+  72     1   yes  `timeout`  —  - `timeout` means we ran out of time to check.
+  73     1   yes  `invalid`  —  - `invalid` means a route failed to return a valid response.
+  74     2   yes  `conflict`  —  - `conflict` means the sources disagree.
+  84     1   yes  Proceed  —  **Proceed** means we have enough evidence to make the decision. The answer could still be no. **Degrade** mean
+  84     2   yes  Degrade  —  **Proceed** means we have enough evidence to make the decision. The answer could still be no. **Degrade** mean
+  84     1   yes  Defer  —  **Proceed** means we have enough evidence to make the decision. The answer could still be no. **Degrade** mean
+  84     1   yes  Fail  —  **Proceed** means we have enough evidence to make the decision. The answer could still be no. **Degrade** mean
+  86     1    -   `s`  —  Here's the decision for a single slot. `s` is the slot, `e` is its entry, and `allDone` checks whether every p
+  86     1    -   `e`  —  Here's the decision for a single slot. `s` is the slot, `e` is its entry, and `allDone` checks whether every p
+  86     1    -   `allDone`  —  Here's the decision for a single slot. `s` is the slot, `e` is its entry, and `allDone` checks whether every p
+  86     2    -   `NoneIsFine`  —  Here's the decision for a single slot. `s` is the slot, `e` is its entry, and `allDone` checks whether every p
+  86     4    -   `EveryRoute`  —  Here's the decision for a single slot. `s` is the slot, `e` is its entry, and `allDone` checks whether every p
+ 123     1    -   Test what fills a slot  —  2. **Test what fills a slot.** Try the wrong product and a weak match. Expect `not_found` when every route fin
+ 125     1    -   Check permissions before searching  —  4. **Check permissions before searching.** Verify that an unauthorized source gets zero calls.
+ 126     1    -   Give each outcome an action  —  5. **Give each outcome an action.** Test what the customer sees when the application defers.

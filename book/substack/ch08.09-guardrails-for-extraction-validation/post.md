@@ -3,7 +3,7 @@ title: Validated Is Not the Same as True
 subtitle: Treat extracted statements as proposals, and make every acceptance decision carry its evidence and policy.
 module: ch08.09-guardrails-for-extraction-validation
 mood: professor
-scheduled: 2027-01-15
+scheduled: 2027-01-20
 ---
 
 A support ticket says, “Acme is not renewing with Globex this cycle.” The extractor reads it and emits `Acme renews_with Globex`. The JSON is valid, both companies exist, and the application allows that relation—so a pipeline checking only those things accepts a false statement.
@@ -104,4 +104,4 @@ Keep rejected high-risk proposals when policy permits, so recurring failures rem
 5. **Set acceptance policy by consequence and measured uncertainty.** Require the specified authority or approval regardless of confidence.
 6. **Preserve and test the decision history.** Record evidence, rule versions, decisions, and replacement state; exercise stale evidence, conflicts, deletion, duplicate delivery, and replay.
 
-I want a graph whose statements were accepted under named policies, with evidence and limitations that retrieval preserves. That is a claim we can inspect and test. “Validated, therefore true” is not. Next in my [context engineering series](https://substack.com/@soypetetech), I'll take this boundary across languages, where aggregate accuracy can hide an extractor's failures in a particular language.
+I want a graph whose statements were accepted under named policies, with evidence and limitations that retrieval preserves. That is a claim we can inspect and test. “Validated, therefore true” is not. Next in my [context engineering series](https://substack.com/@soypetetech), I'll turn to retrieval, and to the questions an application should answer with a lookup instead of a search.

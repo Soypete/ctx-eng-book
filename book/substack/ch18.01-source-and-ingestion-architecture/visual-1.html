@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>*{box-sizing:border-box}
+:root{--plum:#6f2d5f;--cyan:#00cfff;--teal:#00c89a;--sky:#26abe7;--orange:#f18d2b;--danger:#c72e2e;--ink:#1b0b17;--o:#000}
+html,body{margin:0;width:1456px;height:816px;background:#fff;overflow:hidden;color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:700}
+.abs{position:absolute}
+h1{position:absolute;left:64px;top:40px;margin:0;font:700 44px/1 'Fredoka',sans-serif}
+.lane{position:absolute;left:64px;width:196px;font-size:23px;line-height:1.25}
+.card{position:absolute;width:256px;height:112px;border:6px solid #000;border-radius:14px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:23px;line-height:1.3}
+.sky{background:var(--sky);color:#000}.teal{background:var(--teal);color:#000}.red{background:var(--danger);color:#fff}.cyan{background:var(--cyan);color:#000}
+.axis{position:absolute;left:290px;top:290px;width:1102px;height:8px;background:#000}
+.tick{position:absolute;top:276px;width:8px;height:36px;background:#000}
+.t{position:absolute;top:318px;width:120px;text-align:center;font-size:28px}
+.band{position:absolute;height:52px;background:#ffd9d9;border:6px solid var(--danger);color:#8f1616;font-size:21px;display:flex;align-items:center;padding-left:18px}
+.sh{box-shadow:16px 16px 0 #000}
+</style></head><body>
+<h1>One document: escalation-notes</h1>
+<div class="lane" style="top:148px">SOURCE</div>
+<div class="card sky" style="left:290px;top:124px">readers:<br>support</div>
+<div class="card cyan" style="left:560px;top:124px">readers: hr<br>text: same</div>
+<div class="axis"></div>
+<div class="tick" style="left:414px"></div><div class="tick" style="left:684px"></div><div class="tick" style="left:960px"></div><div class="tick" style="left:1254px"></div>
+<div class="t" style="left:358px">09:00</div><div class="t" style="left:628px">09:30</div><div class="t" style="left:904px">10:00</div><div class="t" style="left:1198px">10:05</div>
+
+<div class="lane" style="top:420px">JOB 1<br>compares text</div>
+<div class="card" style="left:290px;top:400px">indexed</div>
+<div class="band" style="left:560px;top:430px;width:600px">SUPPORT CAN READ IT</div>
+<div class="card" style="left:836px;top:400px">unchanged<br>status: OK</div>
+<div class="card red sh" style="left:1120px;top:400px">✕ support<br>still finds it</div>
+
+<div class="lane" style="top:610px">JOB 2<br>compares text and readers</div>
+<div class="card" style="left:290px;top:600px">indexed</div>
+<div class="band" style="left:560px;top:630px;width:300px;padding-left:12px;">SUPPORT CAN READ IT</div>
+<div class="card teal" style="left:836px;top:600px">readers<br>updated</div>
+<div class="card teal" style="left:1120px;top:600px">✓ support<br>can't find it</div>
+</body></html>

@@ -1,0 +1,31 @@
+line  uses  def?  term  —  first-use context
+   9     3    -   `escalation-notes`  —  At 9:30, someone moves `escalation-notes` from support to HR. They change who can read it without editing a wo
+  11     1    -   Did  —  My first question would be, “Did the 10:00 job run?”
+  13     4    -   `OK`  —  It did. It compared the text with the copy in the assistant's search index, found no difference, skipped the d
+  27     1   yes  source  —  A **source** is the system that owns the information, like the team wiki. **Ingestion** is the work of reading
+  27     1   yes  Ingestion  —  A **source** is the system that owns the information, like the team wiki. **Ingestion** is the work of reading
+  27     1    -   derived data  —  A **source** is the system that owns the information, like the team wiki. **Ingestion** is the work of reading
+  29     1    -   ingestion contract  —  I want an **ingestion contract**, a written agreement about what the index has to keep in sync with the source
+  31     1    -   Identity and history  —  - **Identity and history.** Keep the source name, the document's ID there, its version and the time we saw tha
+  32     1    -   Content  —  - **Content.** Keep a **digest**, a short fingerprint computed from the text, so we can tell when the text cha
+  32     1    -   digest  —  - **Content.** Keep a **digest**, a short fingerprint computed from the text, so we can tell when the text cha
+  33     1    -   Processing  —  - **Processing.** Record the versions of the parser that reads the file, the schema that defines the layout of
+  34     1    -   Access  —  - **Access.** Record the tenant, meaning the customer whose data this is, and the group allowed to read it.
+  35     1    -   Lifecycle  —  - **Lifecycle.** Record when the document must be deleted and what the job did with it on this run.
+  56     2    -   `check`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     1   yes  `d`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     1   yes  `rec`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     1    -   `held`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     2    -   `Gone`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     2   yes  `Scope`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  56     1    -   `pipeline`  —  In `check`, `d` is the source document, `rec` is the indexed copy and `held` says whether we found a copy. `Go
+  74     1   yes  Quarantined  —  **Quarantined** means the job sets the empty export aside. It keeps the last good text available, reports `NEE
+  74     2    -   `NEEDS ATTENTION`  —  **Quarantined** means the job sets the empty export aside. It keeps the last good text available, reports `NEE
+  80     1    -   `readersMoved`  —  Look at where `readersMoved` gets set. It's already decided before the code looks at the body. The caller gets
+  82     3    -   the example  —  Run the job again with the same inputs and it writes nothing. That's useful when you need to retry. The exampl
+  88     1    -   complete  —  To find the deletion, compare the documents in the index with a complete listing from the source. Emphasis on 
+  94     1    -   chunks  —  A document can turn into **chunks**, smaller passages cut for search, an embedding for each chunk and a summar
+  96     1    -   `drift`  —  The Go example gives each document a chunk and a summary. A separate function called `drift` compares the inde
+ 106     1    -   Write the ingestion contract  —  1. **Write the ingestion contract.** Name the owner and the fields you'll compare for each source.
+ 108     1    -   Change the embedding model  —  3. **Change the embedding model.** Verify that unchanged documents get rebuilt.
+ 109     1    -   Interrupt a listing  —  4. **Interrupt a listing.** Check that the job reports the problem and removes nothing.

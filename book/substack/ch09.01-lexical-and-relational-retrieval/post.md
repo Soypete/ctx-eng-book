@@ -3,14 +3,14 @@ title: Don't Search for What You Can Look Up
 subtitle: Route each question to the source that can answer it before you start ranking results.
 module: ch09.01-lexical-and-relational-retrieval
 mood: confused
-scheduled: 2027-01-20
+scheduled: 2027-01-22
 ---
 
 A support assistant gets asked, “What plan is Acme on?” It searches account notes, finds a discussion about upgrading to Enterprise, and answers “Enterprise.” The billing system says Pro.
 
 That exchange is invented. The failure is concrete: a note about a possible change became an answer about current state. Better ranking doesn't fix the decision to search for a fact the application could look up.
 
-This is part of my [context engineering series](https://substack.com/@soypetetech), where context engineering means deciding what information a model sees before it answers. Last time I argued that one accuracy score can hide the languages where an extractor fails; retrieval has a similar trap, where one mechanism gets asked to answer every kind of question. My rule for retrieval is simple: decide what kind of answer the task requires before choosing how to fetch it.
+This is part of my [context engineering series](https://substack.com/@soypetetech), where context engineering means deciding what information a model sees before it answers. Last time, in “Validated Is Not the Same as True,” I argued that passing a check doesn't make an extracted statement true. Retrieval has a similar trap: finding a passage that mentions a fact doesn't make it the current answer. My rule for retrieval is simple: decide what kind of answer the task requires before choosing how to fetch it.
 
 Search can find the upgrade discussion. Billing owns the current plan. I want both available, with different jobs.
 
