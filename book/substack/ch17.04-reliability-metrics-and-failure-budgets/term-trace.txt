@@ -1,0 +1,14 @@
+line  uses  def?  term  —  first-use context
+  21     1    -   indicator  —  An **indicator** is something we measure about the service. Here I'm measuring the share of customer requests 
+  21     1    -   objective  —  An **indicator** is something we measure about the service. Here I'm measuring the share of customer requests 
+  23     1    -   failure budget  —  That leaves a **failure budget**, the amount we can fall short and still meet the objective. At 1,000 customer
+  47     1    -   consumption rate  —  I care about how fast we're spending. Spread 100 evenly across ten days and we can spend 10 a day. Divide the 
+  49     1    -   the example  —  The rule I picked for the example says to restore the last good version when we hit twice the even pace. So we
+  53     1    -   denominator  —  It's tempting to leave those requests out until we know. Look what that does to the **denominator**, the numbe
+  72     1    -   `o`  —  Here `o` holds the objective, `d` holds the day's counts and `left` is the remaining budget. On the original d
+  72     1    -   `d`  —  Here `o` holds the objective, `d` holds the day's counts and `left` is the remaining budget. On the original d
+  72     1   yes  `left`  —  Here `o` holds the objective, `d` holds the day's counts and `left` is the remaining budget. On the original d
+  72     1    -   `o.Rate(d)`  —  Here `o` holds the objective, `d` holds the day's counts and `left` is the remaining budget. On the original d
+  72     1    -   `o.FastRate`  —  Here `o` holds the objective, `d` holds the day's counts and `left` is the remaining budget. On the original d
+ 106     1    -   Audit completed payments independently  —  2. **Audit completed payments independently.** Test that a missing permission stops refunds even with budget l
+ 109     1    -   Test overlapping alarms  —  5. **Test overlapping alarms.** Verify that every required action comes back and name who can authorize recove

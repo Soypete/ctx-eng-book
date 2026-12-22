@@ -1,6 +1,6 @@
 ---
 name: substack-prep
-description: Turn book modules into Substack posts for @soypetetech — keep a three-times-weekly (Mon/Wed/Fri) publishing schedule (one post per module), condense a module into a standalone draft with a visual (scene, annotated artifact, timeline, comparison, comic, chart, or flowchart), code, and a Guidelines section, get three reader reviews (full-stack, AI, and data engineer personas) for Miriah to annotate, then one-shot the rewrite with Codex on the gpt-6-astra model and verify the result. Use whenever the user mentions Substack, the newsletter, posting chapters, a publishing/post schedule, "get chapter N ready to post", persona or audience reviews of a post, or rewriting a post with Astra/Codex — even if they don't say "substack-prep".
+description: Turn book modules into Substack posts for @soypetetech — keep a three-times-weekly (Mon/Wed/Fri) publishing schedule (one post per module), condense a module into a standalone draft with a visual (scene, annotated artifact, timeline, comparison, comic, chart, or flowchart), code, and a Guidelines section, get three reader reviews (full-stack, AI, and data engineer personas) for Miriah to annotate, then one-shot the rewrite with Codex on the gpt-6.3-astra model and verify the result. Use whenever the user mentions Substack, the newsletter, posting chapters, a publishing/post schedule, "get chapter N ready to post", persona or audience reviews of a post, or rewriting a post with Astra/Codex — even if they don't say "substack-prep".
 ---
 
 # Substack Prep Skill
@@ -9,7 +9,7 @@ description: Turn book modules into Substack posts for @soypetetech — keep a t
 Ship the book as a Substack series, one post per module, without losing the author's
 voice or the book's evidence discipline. The skill does the mechanical and editorial
 legwork; Miriah stays in the loop at exactly one point — adding notes to the three
-reader reviews — and Astra (Codex `gpt-6-astra`) does the final rewrite from those notes.
+reader reviews — and Astra (Codex `gpt-6.3-astra`) does the final rewrite from those notes.
 
 Everything lives under `book/substack/`:
 
@@ -123,7 +123,7 @@ The work is resumable and status-driven; read `book/substack/SCHEDULE.md` first.
 1. Confirm at least one `## Miriah's notes` section has content (see above).
 2. Fill `references/astra-prompt.md` into `book/substack/{module}/astra-prompt.md`. The
    prompt must be self-contained: Astra sees nothing from this conversation.
-3. Set status `rewriting`, then run the `codex exec -m gpt-6-astra …` command from the
+3. Set status `rewriting`, then run the `codex exec -m gpt-6.3-astra …` command from the
    template. It can take several minutes: run it in the background (or with a 10-minute
    timeout) and do Phase 1 for another post meanwhile if the user asked for more.
 4. If Codex fails (auth, model unavailable, sandbox), report the exact error and stop —

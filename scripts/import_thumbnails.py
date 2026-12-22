@@ -12,7 +12,8 @@ files into a folder, then:
 Each board's markup is rendered as a static page in the same headless Chrome
 make_thumbnail.py uses. Images the board loads from the canvas asset store
 (/_blob/<id>) are swapped for the brand files listed in design-assets.json; add
-a row there when a new image is uploaded to the canvas.
+a row there when a new image is uploaded to the canvas. The eyebrow number is set
+to the module's chapter.section, whatever number the board carries.
 """
 
 import argparse
@@ -61,6 +62,15 @@ def static_page(board_html: str, assets: dict[str, str]) -> str:
     return re.sub(r"/_blob/([0-9a-f]{32})", local_asset, page)
 
 
+def label_chapter(page: str, module: str) -> str:
+    """Set the "Context Engineering · N" eyebrow to the module's chapter.section (ch08.01 -> 8.1)."""
+    m = re.match(r"ch(\d+)(?:\.(\d+))?", module)
+    if not m:
+        return page
+    label = ".".join(str(int(n)) for n in m.groups() if n)
+    return re.sub(r"(context engineering\s*·\s*)[\d.]+", lambda e: e.group(1) + label, page, flags=re.I)
+
+
 def png_size(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", path.read_bytes()[16:24])
 
@@ -106,7 +116,8 @@ def main() -> None:
             print(f"skip {board}: title must be {{module}} or {{module}}/visual-N")
             continue
         out = module_dir / f"{image or 'thumbnail'}.png"
-        render(static_page((project / board).read_text(encoding="utf-8"), assets), out)
+        page = static_page((project / board).read_text(encoding="utf-8"), assets)
+        render(label_chapter(page, module), out)
         print(f"wrote {out.relative_to(REPO_ROOT)}")
 
 

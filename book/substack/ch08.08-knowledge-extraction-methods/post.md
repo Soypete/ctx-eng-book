@@ -3,26 +3,28 @@ title: Pick an Extractor per Field, Not per Fashion
 subtitle: Choose methods by each field's errors and consequences, then make every proposal pass the same checks.
 module: ch08.08-knowledge-extraction-methods
 mood: professor
-scheduled: 2027-01-13
+scheduled: 2027-01-18
 ---
 
 The incident ticket says “the payments gateway certificate had expired.” The language model returns “expired TLS certificate on the payments gateway.” That sounds reasonable. The ticket never says TLS.
 
-This is an invented example, but the failure matters: an extractor can attach a real quote to a value the quote doesn't fully support. Meanwhile, the same pipeline could be spending model calls on a ticket ID that a regular expression—a rule for matching a text pattern—can read directly. Fancy plumbing, same leak.
+I can find the exact quote the model used. I still can't find those extra letters.
 
-**Extraction** means reading documents and proposing values from them. A **field** is one thing you want out: a ticket ID, a date, a company name, an incident cause. My argument is simple: choose an extractor per field, using evidence about its errors, and validate every method's output under the same rules.
+In *Your Ontology Is Not a Prompt*, the last post in my [context engineering series](https://substack.com/@soypetetech), we gave a model a list of relationships it could propose from meeting notes. The application still had to check each proposal against the note. Here's a question I like to ask before we even get that far. Why did we send the ticket ID to a language model?
 
-This post is part of my [context engineering series](https://substack.com/@soypetetech). Last time I argued that your domain's schema belongs in checks you can inspect, not just in the prompt. This time the question is which method should propose each value those checks see.
+**Extraction** means reading a document and proposing values for individual **fields**, the pieces of information the application wants. This invented ticket has an ID, an opening date and an incident cause. I can read the ID with a regular expression, a rule that matches a pattern in text. I'd like to see the regular expression for “what went wrong.”
+
+**Choose the method field by field. Make every method show its work.**
 
 ## Start with the field
 
 Dates in a controlled format and open-ended incident causes are different problems, even when they live in the same ticket. They differ in ambiguity, volume, and what happens when you get them wrong.
 
-I ask: what is the cheapest method I can inspect that meets this field's **error budget**? That's the amount of wrong or missing information I can tolerate given its downstream consequences. “Cheapest” is something to measure on our documents, not a universal promise about a category of tools.
+What is the cheapest method I can inspect that meets this field's **error budget**? That's the amount of wrong or missing information I can tolerate given its downstream consequences. I'd measure cost on our own documents, including how often somebody has to review the result.
 
 A few definitions make the choices easier to compare. A **supervised tagger** learns from labeled examples to mark text with types. Named-entity recognition, or **NER**, finds mentions such as “Acme Corp” and labels them as organizations. A classifier assigns a label to an input.
 
-**OpenIE**, short for open information extraction, proposes subject–relation–object triples without requiring a fixed schema: “gateway / had / expired certificate.” A **span** is the exact stretch of source text associated with a proposal. A **schema** specifies the types and relationships an application recognizes.
+A **schema** defines the types and relationships the application recognizes. **OpenIE**, short for open information extraction, lets you explore relationships before you've settled on a schema. It proposes a subject, relationship and object, like “gateway / had / expired certificate.”
 
 | Method | Useful when | Failure to test |
 |---|---|---|
@@ -31,7 +33,7 @@ A few definitions make the choices easier to compare. A **supervised tagger** le
 | OpenIE | You're discovering relations before settling the schema | Relations are noisy or inconsistently named |
 | Language model | Language varies and you can supply the schema at runtime | Unsupported additions, inconsistent results, and cost |
 
-These are tendencies, not rankings. A weak rule can accept garbage. A domain-trained classifier can outperform a general model. Benchmark representative documents before choosing.
+I wouldn't pick a winner from this table. A weak rule can accept garbage. A classifier trained on your documents can outperform a general model. Test them.
 
 Keep the jobs separate, too. NER finding “Acme” and “Acme Corp.” doesn't establish that they're the same company. OpenIE finding a relation doesn't define your domain's schema. A model doing several linguistic jobs in one call doesn't take responsibility for identity, validation, or retries away from your system.
 
@@ -39,17 +41,15 @@ Keep the jobs separate, too. NER finding “Acme” and “Acme Corp.” doesn't
 
 Call each proposed value a **candidate**. It isn't a fact yet. An **extraction contract** defines the fields, allowed values, and checks each candidate must pass. Give that contract a version so comparisons can identify which rules were applied.
 
-The shared checks include **normalization**, putting values into a consistent form, and **provenance**, the record of where a proposal came from. Here that includes its source span and the method version that produced it.
+The shared checks include **normalization**, putting values into a consistent form, and **provenance**, the record of where a proposal came from. Here that includes its **span**, the exact stretch of source text it cites, and the method version that produced it.
 
-If you're building a **knowledge graph**, a store of entities and typed relationships, **promotion** is the decision to make a candidate available as graph state for later queries. Other candidates stay unresolved, go to human review, or enter **quarantine**: rejected proposals retained with their rejection reasons.
-
-A constrained language-model extractor is one asked to produce candidates within the contract's schema. That restriction doesn't establish that its values are supported by the document. It still goes through the shared checks.
+If you're building a **knowledge graph**, a store of entities and typed relationships, **promotion** is the decision to make a candidate available as graph state for later queries. Other candidates stay unresolved, go to human review, or enter **quarantine**, where rejected proposals stay with their rejection reasons.
 
 ![Each field routes to a parser, tagger, OpenIE, or constrained language model; all routes pass through one shared contract before acceptance, review, or quarantine.](https://raw.githubusercontent.com/Soypete/ctx-eng-book/main/book/substack/ch08.08-knowledge-extraction-methods/diagram-1.png)
 
-*Notice the single validation box: every method passes through it, including rules.*
+*Follow the parser's arrow to the same validation checks the language model faces.*
 
-Call this a **cascade**: use parsers for stable formats, domain taggers for stable entity types, and a constrained model for ambiguous passages or complex events. The routing decision comes from evaluation. It isn't the model declaring itself qualified.
+In a **cascade**, I use parsers for stable formats, domain taggers for stable entity types, and a model limited to the contract's schema for ambiguous passages or complex events. The routing decision comes from evaluation. It isn't the model declaring itself qualified.
 
 That also doesn't mean every failed parser automatically calls a model. In the example below, routing is fixed per field. When the date parser encounters “opened last Tuesday,” it **abstains**, meaning it declines to answer, and the candidate goes to review. I want that uncertainty visible. Whether a different route is justified depends on measured errors, latency, cost, and review capacity.
 
@@ -59,10 +59,10 @@ The [full Go example](https://github.com/Soypete/ctx-eng-book/tree/main/book/exa
 
 Its `Candidate` record carries `Field`, `Value`, `Span`, `Method`, `MethodVersion`, and `Abstain`. Those are proposals and evidence, not just strings to insert into a graph.
 
-Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket text. The lookup retrieves the field's checks as `rule`; `ok` says whether the field exists in the contract.
+Here is the core of the shared validator. `k` is the contract, `c` is the candidate, and `doc` is the ticket text. Just above the switch, `rule, ok := k.Fields[c.Field]` looks up the field's checks. `ok` tells us whether that field exists in the contract.
 
 ```go
-rule, ok := k.Fields[c.Field] // The same checks run whether a rule or a model proposed c.
+// The same checks run whether a rule or a model proposed c.
 switch {
 case !ok:
 	return Reject, "field not in contract " + k.Version
@@ -79,32 +79,30 @@ case c.Method == Model && rule.ReviewModel:
 }
 ```
 
-The fake model proposes these causes:
+The fake model returns both of these proposals for the same ticket.
 
 | Proposed value | Claimed source span | Outcome |
 |---|---|---|
-| “expired TLS certificate on the payments gateway” | “the payments gateway certificate had expired” | Review: cause is a consequential field from a model |
-| “database failover” | “the primary database failed over” | Reject: the span isn't in the ticket |
+| “expired TLS certificate on the payments gateway” | “the payments gateway certificate had expired” | Review under the rule for model-proposed causes |
+| “database failover” | “the primary database failed over” | Reject because the span is missing |
 
-The first quote exists. The added “TLS” qualifier remains unsupported. The substring check misses that; the policy requiring review of model-generated causes keeps it from being accepted automatically. The second quote doesn't exist, so the validator rejects it earlier.
+Here's the line I'd put a breakpoint on for the TLS bug. `rule.Check(c.Value)` only checks that the cause isn't empty. The quote exists and the cause has text. Both checks pass. The only thing between that extra “TLS” and automatic acceptance is `ReviewModel`, which sends every model-proposed cause to a person.
+
+The database failover proposal never gets that far. Try finding “the primary database failed over” in the ticket. The validator can't either.
 
 The ticket ID and date pass. Tests also check that rule-routed fields never call the model and that a rule candidate with a fabricated span gets rejected. Rules don't get a backstage pass.
 
-This is a routing and validation example, not a production review service. It returns decisions and reasons; it doesn't implement a review inbox or persistent quarantine. Its substring check is a stand-in for checking whether the evidence actually supports the value.
+The program returns decisions and reasons. It leaves the review inbox, quarantine storage and the actual judgment about what the quote supports to you.
 
 ## Measure the choice, including its limits
 
 Build a reviewed collection of representative documents. Include rare entities, negation, uncertainty such as “may have been,” pronouns referring to earlier entities, conflicting claims, and adversarial text.
 
-I group the field-level measurements by the decision they inform:
+For each field, measure **precision** (how many proposed values were right) and **recall** (how many expected values we found). Check source support and identity errors separately. Then look at rejections, abstentions, review load, latency, cost and whether the application answers downstream questions correctly.
 
-- **Extraction quality:** precision, the share of extracted values that are right; recall, the share of expected values found; source support; and mistaken identities.
-- **Operational load:** rejected candidates, abstentions, review rate, latency, and cost.
-- **Usefulness:** whether downstream questions get answered correctly.
+Keep spans, method versions and the contract version so you can investigate differences. To replay a decision you'd also need the same ticket revision. The example doesn't pin it or decide what happens to old approvals and rejections when the contract changes.
 
-Preserve source spans and method versions, and report contract versions with results. Those records support investigation and replay—re-running extraction to examine how a value was produced. Don't read the toy record as a complete replay or freshness guarantee: it doesn't pin a source document revision. Nor does a contract version alone specify how previously accepted or quarantined candidates get reconsidered. The example doesn't implement that lifecycle.
-
-Run a new extractor in **shadow mode**: process the same documents without promoting its proposals. Compare versions document by document, especially where disagreements have serious consequences. That gives a contract or method change something concrete to answer for.
+Run a new extractor in **shadow mode** by processing the same documents without promoting its proposals. Compare versions document by document, especially where disagreements have serious consequences. That gives a contract or method change something concrete to answer for.
 
 **F1** combines precision and recall into one score. A lower F1 can accompany a safer system if it abstains on relationships that control access. A higher F1 can hide unsupported qualifiers. I want the evidence and operational measurements alongside that score, not buried beneath it.
 
@@ -112,8 +110,10 @@ Run a new extractor in **shadow mode**: process the same documents without promo
 
 1. **Assign a method to each field using representative errors.** Test that rule-routed fields never call the model.
 2. **Validate every method through the same versioned contract.** Check both that the span exists and that it supports the proposed value.
-3. **Retain source spans and method versions.** Include contract versions in comparisons; identify what your replay records cannot reconstruct.
+3. **Retain source spans and method versions.** Include contract versions in comparisons and identify what your replay records cannot reconstruct.
 4. **Make abstention an explicit outcome.** Test its route to review or unresolved state, and keep consequential uncertainty out of automatic promotion.
 5. **Compare changes in shadow mode.** Inspect high-consequence differences and report field-level quality, review load, latency, and cost.
 
-I want an extractor that earns its place field by field, with evidence I can inspect and a shared boundary between proposals and accepted facts. Next in the [context engineering series](https://substack.com/@soypetetech), I'll look at that promotion boundary: what validation can actually prove, and why model confidence isn't a reason to accept a fact.
+I'd keep the ID parser's test and the unsupported “TLS” in the same evaluation set. One tells me when I'm paying for a model call I can avoid. The other tells me when my checks would accept more than the ticket says.
+
+Next in the [series](https://substack.com/@soypetetech), *Validated Is Not the Same as True* asks what each check actually establishes before we let an application use a proposal as a fact.

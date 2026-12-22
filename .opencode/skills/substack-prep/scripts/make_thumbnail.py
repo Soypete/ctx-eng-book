@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render a SoyPeteTech-branded Substack thumbnail for one post.
 
-Fills book/substack/brand/thumbnail.html with the post's title, series number,
-and a PedroBot mood, then screenshots it with Puppeteer's headless Chrome at
+Fills book/substack/brand/thumbnail.html with the post's title, chapter.section
+number, and a PedroBot mood, then screenshots it with Puppeteer's headless Chrome at
 1456x816 (Substack's 16:9 header size).
 
 Usage:
@@ -11,6 +11,7 @@ Usage:
 
 If book/substack/MODULE/thumbnail.html exists (a per-post design), that page is
 rendered as-is instead of the shared template; it may reference ../brand/ assets.
+Its eyebrow should read "Context Engineering · 8.1" (chapter.section, not post number).
 
 Title comes from post.md front matter (falling back to draft.md) unless given.
 Mood comes from the front matter `mood:` key, else --mood, else professor.
@@ -35,13 +36,10 @@ def front_matter(path: Path) -> dict:
     return dict(re.findall(r"^(\w+):\s*(.+)$", m.group(1), re.M))
 
 
-def series_number(repo: Path, module: str) -> str:
-    sched = repo / "book/substack/SCHEDULE.md"
-    for line in sched.read_text().splitlines() if sched.exists() else []:
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) == 6 and cells[2].strip("`") == module:
-            return cells[0]
-    return ""
+def chapter_label(module: str) -> str:
+    """Book position shown on the thumbnail: ch08.01-... -> "8.1", ch08-... -> "8"."""
+    m = re.match(r"ch(\d+)(?:\.(\d+))?", module)
+    return ".".join(str(int(n)) for n in m.groups() if n) if m else ""
 
 
 def find_chrome() -> str:
@@ -84,8 +82,8 @@ def main():
         sys.exit(f"mood must be one of {sorted(MOODS)}")
     character = "gopher-question.png" if mood == "gopher" else f"pedrobot-{mood}.png"
 
-    n = series_number(repo, a.module)
-    eyebrow = f"Context Engineering · {int(n):02d}" if n.isdigit() else "Context Engineering"
+    n = chapter_label(a.module)
+    eyebrow = f"Context Engineering · {n}" if n else "Context Engineering"
     size = "76px" if len(title) <= 48 else "64px" if len(title) <= 72 else "54px"
 
     brand = repo / "book/substack/brand"

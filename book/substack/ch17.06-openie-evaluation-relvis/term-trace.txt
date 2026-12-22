@@ -1,0 +1,37 @@
+line  uses  def?  term  —  first-use context
+  13     1    -   not  —  The document says the vendor does *not* store card numbers.
+  21     1    -   open information extraction  —  Say you're reviewing vendor security documents and you want to pull out every claim so you can search them lat
+  21     2    -   OpenIE  —  Say you're reviewing vendor security documents and you want to pull out every claim so you can search them lat
+  23     1    -   extractor  —  An **extractor** reads the text and proposes records. Each record is a **tuple**, an ordered group of values. 
+  23     1    -   tuple  —  An **extractor** reads the text and proposes records. Each record is a **tuple**, an ordered group of values. 
+  23     3    -   the example  —  An **extractor** reads the text and proposes records. Each record is a **tuple**, an ordered group of values. 
+  25     1    -   `(The vendor | deletes | closed accounts | within 30 days)`  —  `(The vendor | deletes | closed accounts | within 30 days)`
+  29     1    -   reference set  —  Suppose your **reference set**, the claims we'll grade the extractor against, includes “the vendor encrypts th
+  29     1    -   `(vendor | encrypts | backups)`  —  Suppose your **reference set**, the claims we'll grade the extractor against, includes “the vendor encrypts th
+  33     1    -   matching rule  —  The grader's **matching rule** decides when two tuples say the same thing. It determines both scores.
+  35     1   yes  Precision  —  - **Precision** is the share of extracted claims that match a reference claim.
+  36     1   yes  Recall  —  - **Recall** is the share of reference claims the extractor found.
+  44     2   yes  `want`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  44     2   yes  `got`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  44     1    -   `text()`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  44     1    -   `drop`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  44     1    -   `sorted`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  44     1    -   `articles`  —  Here's the lenient grader next to the repair. `want` is the reference tuple and `got` is the extractor's outpu
+  64     1    -   `small`  —  Read to the end of `small`. There's “not.” There's “may.” We just decided those words were about as important 
+  68     3    -   Contoso  —  - Northwind audits Contoso.
+  69     2    -   Northwind  —  - Contoso audits Northwind.
+  81     1    -   `exact-v1`  —  | `exact-v1` | 0.20 | 0 of 2 |
+  82     1    -   `lenient-v2`  —  | `lenient-v2` | 0.80 | 2 of 2 |
+  83     2    -   `repaired-v3`  —  | `repaired-v3` | 0.40 | 0 of 2 |
+  87     1   yes  flip  —  A **flip** is a pair that one grader accepts and another rejects. Run `go run .` in the example directory and 
+  87     1    -   `go run .`  —  A **flip** is a pair that one grader accepts and another rejects. Run `go run .` in the example directory and 
+  93     1    -   IDs  —  The top line identifies the frozen output and the reference set version. Keep both IDs beside each score. If s
+  95     3    -   Support  —  Now I can account for the increase. Dropping “the” from the backups claim was fine. Losing “not” reversed what
+  97     1    -   I'd report 0.40 with `repaired-v3`  —  **I'd report 0.40 with `repaired-v3`.** That's the original exact match plus the backups claim, 2 of 5. The ex
+ 107     1    -   RelVis  —  In [their 2017 paper](https://arxiv.org/abs/1707.07499), Schneider and coauthors used a toolkit called **RelVi
+ 107     1    -   Schneider  —  In [their 2017 paper](https://arxiv.org/abs/1707.07499), Schneider and coauthors used a toolkit called **RelVi
+ 109     2    -   Auditors  —  Start with the claim every grader rejected. “Auditors review access every quarter” came back as “Auditors revi
+ 117     1    -   Freeze both inputs  —  1. **Freeze both inputs.** Print the output ID, reference set version and grader version beside every score.
+ 118     1    -   Write down the matching rules  —  2. **Write down the matching rules.** Include which words you remove, which positions must match and how you c
+ 119     1    -   Test opposite claims  —  3. **Test opposite claims.** Drop a “not” and swap who did what to whom. Reject both pairs.
+ 121     1    -   Report errors by type  —  5. **Report errors by type.** Keep disputed pairs and record who settled each one and which rule they used.
